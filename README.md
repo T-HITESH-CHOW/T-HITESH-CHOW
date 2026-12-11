@@ -2,9 +2,16 @@
   <img src="assets/hero.svg" alt="NEXUS // BLACKSITE — Hitesh. I build systems. I break assumptions." width="100%">
 </p>
 
-Security engineering. I explore the intersection of offensive security, artificial intelligence and security engineering.
+### About
+
+Cybersecurity engineer and researcher. I explore the intersection of offensive security, artificial intelligence and security engineering.
 
 Currently: autonomous security agents, AI red teaming, attack surface intelligence, vulnerability research.
+
+### Socials
+
+[![GitHub](https://img.shields.io/badge/GitHub-0A0A0B?style=flat-square&logo=github&logoColor=EDE7DE)](https://github.com/T-HITESH-CHOW)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A0A0B?style=flat-square&logo=linkedin&logoColor=EDE7DE)](https://www.linkedin.com/in/hitesh-talapanani-976890384/)
 
 ### Selected work
 
@@ -26,12 +33,8 @@ Currently: autonomous security agents, AI red teaming, attack surface intelligen
 | **Development** | React · Node.js · Vite · Tailwind CSS · HTML · CSS |
 | **Infrastructure** | Git · GitHub · Docker · Linux · PostgreSQL · SQLite · VS Code · Postman |
 
-### Activity
+### GitHub stats
 
-3 public repositories · 2 stars · building in public — [view profile →](https://github.com/T-HITESH-CHOW)
-
-### Contact
-
-[GitHub](https://github.com/T-HITESH-CHOW) · [LinkedIn](https://www.linkedin.com/in/hitesh-talapanani-976890384/)
+<img src="assets/stats.svg" alt="124 contributions, 4 public repositories, 2 stars, 1 follower. Python 65%, C 35%." width="100%">
 
 > "Control is an illusion." — Elliot Alderson, Mr. Robot
