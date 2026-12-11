@@ -1,5 +1,5 @@
 <p align="left">
-  <img src="assets/hero.svg?v=2" alt="Hitesh. Think like an attacker. Engineer like a defender." width="100%">
+  <img src="assets/hero.svg?v=3" alt="Hitesh. Think like an attacker. Engineer like a defender." width="100%">
 </p>
 
 ### About
