@@ -9,27 +9,6 @@
 <line x1="0" y1="288" x2="1600" y2="288" stroke="#FFFFFF" stroke-opacity=".035"/>
 <line x1="0" y1="384" x2="1600" y2="384" stroke="#FFFFFF" stroke-opacity=".035"/>
 <circle cx="1310" cy="224" r="290" fill="url(#glow)"><animate attributeName="opacity" values=".8;1;.8" dur="8s" repeatCount="indefinite"/></circle>
-<path d="M1297 172h12v12h-12zM1310 172h12v12h-12zM1336 172h12v12h-12zM1258 185h12v12h-12zM1271 185h12v12h-12zM1336 185h12v12h-12zM1258 237h12v12h-12zM1271 237h12v12h-12zM1323 276h12v12h-12z" fill="#D3122C" fill-opacity="0.11"/>
-<path d="M1271 133h12v12h-12zM1297 133h12v12h-12zM1323 133h12v12h-12zM1297 146h12v12h-12zM1310 146h12v12h-12zM1349 146h12v12h-12zM1271 159h12v12h-12zM1362 159h12v12h-12zM1258 172h12v12h-12zM1271 172h12v12h-12zM1323 172h12v12h-12zM1349 172h12v12h-12zM1375 172h12v12h-12zM1219 185h12v12h-12zM1232 185h12v12h-12zM1219 211h12v12h-12zM1388 211h12v12h-12zM1219 224h12v12h-12zM1219 237h12v12h-12zM1232 237h12v12h-12zM1219 250h12v12h-12zM1232 250h12v12h-12zM1232 263h12v12h-12zM1245 276h12v12h-12zM1271 276h12v12h-12zM1349 276h12v12h-12zM1245 289h12v12h-12zM1284 289h12v12h-12zM1297 289h12v12h-12zM1271 302h12v12h-12zM1284 302h12v12h-12zM1297 302h12v12h-12z" fill="#EDE7DE" fill-opacity="0.11"/>
-<path d="M1271 146h12v12h-12zM1323 146h12v12h-12zM1336 146h12v12h-12zM1284 159h12v12h-12zM1297 159h12v12h-12zM1323 159h12v12h-12zM1336 159h12v12h-12zM1349 159h12v12h-12zM1284 172h12v12h-12zM1245 185h12v12h-12zM1284 185h12v12h-12zM1297 185h12v12h-12zM1323 185h12v12h-12zM1362 185h12v12h-12zM1245 198h12v12h-12zM1258 198h12v12h-12zM1362 198h12v12h-12zM1375 198h12v12h-12zM1232 211h12v12h-12zM1245 211h12v12h-12zM1336 211h12v12h-12zM1349 211h12v12h-12zM1362 211h12v12h-12zM1375 211h12v12h-12zM1232 224h12v12h-12zM1245 224h12v12h-12zM1258 224h12v12h-12zM1362 224h12v12h-12zM1245 237h12v12h-12zM1245 250h12v12h-12zM1258 250h12v12h-12zM1362 250h12v12h-12zM1245 263h12v12h-12zM1271 263h12v12h-12zM1284 263h12v12h-12zM1297 263h12v12h-12zM1323 263h12v12h-12zM1336 263h12v12h-12zM1349 263h12v12h-12zM1362 263h12v12h-12zM1258 276h12v12h-12zM1284 276h12v12h-12zM1271 289h12v12h-12zM1310 289h12v12h-12zM1323 289h12v12h-12z" fill="#EDE7DE" fill-opacity="0.21"/>
-<path d="M1310 159h12v12h-12zM1349 185h12v12h-12zM1284 198h12v12h-12zM1297 198h12v12h-12zM1349 198h12v12h-12zM1310 211h12v12h-12zM1323 211h12v12h-12zM1284 224h12v12h-12zM1323 224h12v12h-12zM1336 224h12v12h-12zM1336 237h12v12h-12zM1349 237h12v12h-12zM1362 237h12v12h-12zM1284 250h12v12h-12zM1310 250h12v12h-12zM1323 250h12v12h-12zM1336 250h12v12h-12zM1310 263h12v12h-12zM1297 276h12v12h-12zM1310 276h12v12h-12z" fill="#EDE7DE" fill-opacity="0.32"/>
-<path d="M1310 185h12v12h-12zM1271 198h12v12h-12zM1336 198h12v12h-12zM1258 211h12v12h-12zM1297 211h12v12h-12zM1271 224h12v12h-12zM1349 224h12v12h-12zM1310 237h12v12h-12zM1271 250h12v12h-12z" fill="#EDE7DE" fill-opacity="0.42"/>
-<path d="M1310 198h12v12h-12zM1323 198h12v12h-12zM1271 211h12v12h-12zM1284 237h12v12h-12zM1297 237h12v12h-12zM1323 237h12v12h-12zM1297 250h12v12h-12z" fill="#EDE7DE" fill-opacity="0.53"/>
-<path d="M1284 211h12v12h-12zM1297 224h12v12h-12z" fill="#EDE7DE" fill-opacity="0.64"/>
-<path d="M1310 224h12v12h-12z" fill="#EDE7DE" fill-opacity="0.74"/>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;14 0;0 0;-9 0;0 0;0 0" keyTimes="0;.42;.46;.50;.54;.58;1" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
-<rect x="1206" y="166" width="161" height="4" fill="#D3122C" fill-opacity="0.34"/>
-<rect x="1289" y="244" width="114" height="3" fill="#D3122C" fill-opacity="0.26"/>
-<rect x="1190" y="308" width="187" height="5" fill="#D3122C" fill-opacity="0.3"/>
-</g>
-<rect x="1237" y="212" width="130" height="2" fill="#EDE7DE" fill-opacity=".3"/>
-<rect x="1268" y="290" width="109" height="2" fill="#EDE7DE" fill-opacity=".22"/>
-<path d="M1170 98 L1170 84 L1184 84" fill="none" stroke="#EDE7DE" stroke-opacity=".3"/>
-<path d="M1450 98 L1450 84 L1436 84" fill="none" stroke="#EDE7DE" stroke-opacity=".3"/>
-<path d="M1170 350 L1170 364 L1184 364" fill="none" stroke="#EDE7DE" stroke-opacity=".3"/>
-<path d="M1450 350 L1450 364 L1436 364" fill="none" stroke="#EDE7DE" stroke-opacity=".3"/>
-<text x="1170" y="390" class="m" font-size="10" letter-spacing="2.6" fill="#4E4F53">PIXEL SIGNAL / 20×20</text>
-<text x="1460" y="390" text-anchor="end" class="m" font-size="10" letter-spacing="2.6" fill="#4E4F53">NOISE 0.14</text>
 <rect x="0" y="0" width="1600" height="2" fill="url(#scan)" opacity=".75"><animateTransform attributeName="transform" type="translate" values="0 -10;0 470" dur="10s" repeatCount="indefinite"/></rect>
 <rect width="1600" height="460" fill="url(#vig)"/>
 </g>
