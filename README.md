@@ -35,8 +35,8 @@ Currently: autonomous security agents, AI red teaming, attack surface intelligen
 
 ### GitHub stats
 
-<img src="assets/stats.svg" alt="124 contributions, 4 public repositories, 2 stars, 1 follower. Python 65%, C 35%." width="100%">
+<img src="assets/stats.svg" alt="128 contributions, 4 public repositories, 2 stars, 1 follower. Python 65%, C 35%." width="100%">
 
-<img src="https://streak-stats.demolab.com?user=T-HITESH-CHOW&hide_border=true&background=0A0A0B&ring=D3122C&fire=D3122C&currStreakNum=EDE7DE&currStreakLabel=D3122C&sideNums=EDE7DE&sideLabels=8A8B8F&dates=55565A&stroke=26262A" alt="Contribution streak" width="100%">
+<img src="assets/streak.svg" alt="Contribution streak: 1 current day, 3 longest, 24 active days." width="100%">
 
 > "Control is an illusion." — Elliot Alderson, Mr. Robot
