@@ -38,8 +38,4 @@ Currently: autonomous security agents, AI red teaming, attack surface intelligen
 
 <img src="assets/streak.svg" alt="Contribution streak: 1 current day, 3 longest, 24 active days." width="100%">
 
-> "Control is an illusion." — Elliot Alderson, Mr. Robot
-
-> "A bug is never just a mistake. It represents something bigger. An error of thinking. That makes you who you are." — Mr. Robot
-
-> "What if changing the world was just about being here, by showing up no matter how many times we get told we don't belong, by staying true even when we're shamed into being false..." — Elliot Alderson
+<img src="assets/quotes.svg" alt="Mr. Robot quotes" width="100%">
