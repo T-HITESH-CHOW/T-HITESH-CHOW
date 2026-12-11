@@ -18,7 +18,13 @@ Currently: autonomous security agents, AI red teaming, attack surface intelligen
 
 ### Stack
 
-`Python` `C` `TypeScript` `FastAPI` `Next.js` `Supabase` `Nmap` `Semgrep` `LLM APIs`
+| AREA | TOOLS |
+| :-- | :-- |
+| **Programming** | Python · C · JavaScript · TypeScript · Bash |
+| **Offensive security** | Kali Linux · Nmap · Burp Suite · Metasploit · OWASP ZAP · Wireshark · SQLmap · Nuclei · Subfinder · FFUF · Gobuster |
+| **AI & AI security** | OpenRouter · LangChain · LangGraph · PyTorch · Hugging Face · FastAPI · OWASP LLM Top 10 |
+| **Development** | React · Node.js · Vite · Tailwind CSS · HTML · CSS |
+| **Infrastructure** | Git · GitHub · Docker · Linux · PostgreSQL · SQLite · VS Code · Postman |
 
 ### Activity
 
@@ -27,3 +33,5 @@ Currently: autonomous security agents, AI red teaming, attack surface intelligen
 ### Contact
 
 [GitHub](https://github.com/T-HITESH-CHOW) · [LinkedIn](https://www.linkedin.com/in/hitesh-talapanani-976890384/)
+
+> "Control is an illusion." — Elliot Alderson, Mr. Robot
