@@ -10,8 +10,8 @@ Currently: autonomous security agents, AI red teaming, attack surface intelligen
 
 ### Socials
 
-[![GitHub](https://img.shields.io/badge/GitHub-0A0A0B?style=flat-square&logo=github&logoColor=EDE7DE)](https://github.com/T-HITESH-CHOW)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A0A0B?style=flat-square&logo=linkedin&logoColor=EDE7DE)](https://www.linkedin.com/in/hitesh-talapanani-976890384/)
+[![GitHub](https://img.shields.io/badge/GitHub-26262A?style=flat-square&logo=github&logoColor=EDE7DE)](https://github.com/T-HITESH-CHOW)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-26262A?style=flat-square&logo=linkedin&logoColor=EDE7DE)](https://www.linkedin.com/in/hitesh-talapanani-976890384/)
 
 ### Selected work
 
