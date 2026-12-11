@@ -2,17 +2,17 @@
   <img src="assets/hero.svg" alt="Hitesh. Think like an attacker. Engineer like a defender." width="100%">
 </p>
 
-### Socials
-
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/hitesh_chow/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hitesh-talapanani-976890384/)
-[![Email](https://img.shields.io/badge/Email-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:talapanani.hitesh.chowdhury@gmail.com)
-
 ### About
 
 Cybersecurity engineer and researcher. I explore the intersection of offensive security, artificial intelligence and security engineering.
 
 Currently: autonomous security agents, AI red teaming, attack surface intelligence, vulnerability research.
+
+### Socials
+
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/hitesh_chow/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hitesh-talapanani-976890384/)
+[![Email](https://img.shields.io/badge/Email-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:talapanani.hitesh.chowdhury@gmail.com)
 
 ### Selected work
 

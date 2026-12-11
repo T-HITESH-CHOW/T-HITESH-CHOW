@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 460" width="1600" height="460" role="img" aria-label="Hitesh. Think like an attacker. Engineer like a defender.">
-<defs><style>.s{font-family:'Helvetica Neue',Helvetica,Arial,'Liberation Sans',sans-serif}.m{font-family:'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace}</style><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C9C2B8"/></linearGradient><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#D3122C" stop-opacity=".30"/><stop offset="55%" stop-color="#D3122C" stop-opacity=".07"/><stop offset="100%" stop-color="#D3122C" stop-opacity="0"/></radialGradient><linearGradient id="panel" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#101013" stop-opacity="0"/><stop offset="100%" stop-color="#101013" stop-opacity=".9"/></linearGradient><linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D3122C" stop-opacity=".22"/><stop offset="100%" stop-color="#D3122C" stop-opacity="0"/></linearGradient><linearGradient id="scan" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D3122C" stop-opacity="0"/><stop offset="50%" stop-color="#D3122C" stop-opacity=".5"/><stop offset="100%" stop-color="#D3122C" stop-opacity="0"/></linearGradient><radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset="55%" stop-color="#000000" stop-opacity="0"/><stop offset="100%" stop-color="#000000" stop-opacity=".55"/></radialGradient><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0V80M0 80H80" fill="none" stroke="#FFFFFF" stroke-opacity=".035" stroke-width="1"/></pattern><clipPath id="box"><rect width="1600" height="460"/></clipPath></defs>
+<defs><style>.s{font-family:'Helvetica Neue',Helvetica,Arial,'Liberation Sans',sans-serif}.m{font-family:'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace}</style><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C9C2B8"/></linearGradient><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0%" stop-color="#D3122C" stop-opacity=".26"/><stop offset="60%" stop-color="#D3122C" stop-opacity=".06"/><stop offset="100%" stop-color="#D3122C" stop-opacity="0"/></radialGradient><linearGradient id="panel" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#101013" stop-opacity="0"/><stop offset="100%" stop-color="#101013" stop-opacity=".9"/></linearGradient><linearGradient id="scan" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D3122C" stop-opacity="0"/><stop offset="50%" stop-color="#D3122C" stop-opacity=".5"/><stop offset="100%" stop-color="#D3122C" stop-opacity="0"/></linearGradient><radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset="55%" stop-color="#000000" stop-opacity="0"/><stop offset="100%" stop-color="#000000" stop-opacity=".55"/></radialGradient><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0V80M0 80H80" fill="none" stroke="#FFFFFF" stroke-opacity=".035" stroke-width="1"/></pattern><clipPath id="box"><rect width="1600" height="460"/></clipPath></defs>
 <rect width="1600" height="460" fill="#060607"/>
 <g clip-path="url(#box)">
 <rect x="760" y="0" width="840" height="460" fill="url(#panel)"/>
@@ -8,41 +8,28 @@
 <line x1="0" y1="192" x2="1600" y2="192" stroke="#FFFFFF" stroke-opacity=".035"/>
 <line x1="0" y1="288" x2="1600" y2="288" stroke="#FFFFFF" stroke-opacity=".035"/>
 <line x1="0" y1="384" x2="1600" y2="384" stroke="#FFFFFF" stroke-opacity=".035"/>
-<circle cx="1312" cy="224" r="300" fill="url(#glow)"><animate attributeName="opacity" values=".8;1;.8" dur="8s" repeatCount="indefinite"/></circle>
-<circle cx="1312" cy="224" r="232" fill="none" stroke="#D3122C" stroke-opacity="0.05"/>
-<circle cx="1312" cy="224" r="196" fill="none" stroke="#D3122C" stroke-opacity="0.13"/>
-<circle cx="1312" cy="224" r="158" fill="none" stroke="#D3122C" stroke-opacity="0.11"/>
-<circle cx="1312" cy="224" r="120" fill="none" stroke="#D3122C" stroke-opacity="0.09"/>
-<circle cx="1312" cy="224" r="82" fill="none" stroke="#D3122C" stroke-opacity="0.07"/>
-<line x1="1102" y1="224" x2="1522" y2="224" stroke="#D3122C" stroke-opacity=".07"/>
-<line x1="1312" y1="14" x2="1312" y2="434" stroke="#D3122C" stroke-opacity=".07"/>
-<circle cx="1312" cy="224" r="199" fill="none" stroke="#D3122C" stroke-opacity=".22" stroke-dasharray="1 16"/>
-<g transform="translate(1312 224)"><path d="M0 0 L196 0 A196 196 0 0 0 154.5 -120.7 Z" fill="url(#sweep)"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/></path></g>
-<circle cx="1449.0" cy="285.0" r="2.6" fill="#D3122C"><animate attributeName="opacity" values="1;.15;1" dur="3.4s" begin="0s" repeatCount="indefinite"/></circle>
-<circle cx="1266.9" cy="308.8" r="2.6" fill="#D3122C"><animate attributeName="opacity" values="1;.15;1" dur="3.4s" begin="1.2s" repeatCount="indefinite"/></circle>
-<circle cx="1159.7" cy="153.0" r="2.6" fill="#D3122C"><animate attributeName="opacity" values="1;.15;1" dur="3.4s" begin="2.1s" repeatCount="indefinite"/></circle>
-<circle cx="1372.0" cy="120.1" r="2.6" fill="#D3122C"><animate attributeName="opacity" values="1;.15;1" dur="3.4s" begin="3.0s" repeatCount="indefinite"/></circle>
-<line x1="1010" y1="120" x2="1080" y2="300" stroke="#EDE7DE" stroke-opacity=".10"/>
-<line x1="1010" y1="120" x2="1150" y2="80" stroke="#EDE7DE" stroke-opacity=".10"/>
-<line x1="1080" y1="300" x2="960" y2="360" stroke="#EDE7DE" stroke-opacity=".10"/>
-<line x1="1080" y1="300" x2="1210" y2="352" stroke="#EDE7DE" stroke-opacity=".10"/>
-<circle cx="1010" cy="120" r="2.2" fill="#EDE7DE" fill-opacity=".45"/>
-<circle cx="1010" cy="120" r="6" fill="none" stroke="#D3122C" stroke-opacity=".22"/>
-<circle cx="1080" cy="300" r="2.2" fill="#EDE7DE" fill-opacity=".45"/>
-<circle cx="1080" cy="300" r="6" fill="none" stroke="#D3122C" stroke-opacity=".22"/>
-<circle cx="960" cy="360" r="2.2" fill="#EDE7DE" fill-opacity=".45"/>
-<circle cx="960" cy="360" r="6" fill="none" stroke="#D3122C" stroke-opacity=".22"/>
-<circle cx="1150" cy="80" r="2.2" fill="#EDE7DE" fill-opacity=".45"/>
-<circle cx="1150" cy="80" r="6" fill="none" stroke="#D3122C" stroke-opacity=".22"/>
-<circle cx="1210" cy="352" r="2.2" fill="#EDE7DE" fill-opacity=".45"/>
-<circle cx="1210" cy="352" r="6" fill="none" stroke="#D3122C" stroke-opacity=".22"/>
-<g transform="translate(1312 224)">
-<path d="M-62 58 L62 -58" stroke="#D3122C" stroke-opacity=".35" stroke-width="1.4"/>
-<rect x="-40" y="-56" width="11" height="112" fill="#EDE7DE"/>
-<rect x="29" y="-56" width="11" height="112" fill="#EDE7DE"/>
-<rect x="-40" y="-5" width="80" height="10" fill="#D3122C"/>
-<circle cx="0" cy="-56" r="2.6" fill="#D3122C"><animate attributeName="opacity" values="1;.2;1" dur="2.6s" repeatCount="indefinite"/></circle>
+<circle cx="1310" cy="224" r="290" fill="url(#glow)"><animate attributeName="opacity" values=".8;1;.8" dur="8s" repeatCount="indefinite"/></circle>
+<path d="M1297 172h12v12h-12zM1310 172h12v12h-12zM1336 172h12v12h-12zM1258 185h12v12h-12zM1271 185h12v12h-12zM1336 185h12v12h-12zM1258 237h12v12h-12zM1271 237h12v12h-12zM1323 276h12v12h-12z" fill="#D3122C" fill-opacity="0.11"/>
+<path d="M1271 133h12v12h-12zM1297 133h12v12h-12zM1323 133h12v12h-12zM1297 146h12v12h-12zM1310 146h12v12h-12zM1349 146h12v12h-12zM1271 159h12v12h-12zM1362 159h12v12h-12zM1258 172h12v12h-12zM1271 172h12v12h-12zM1323 172h12v12h-12zM1349 172h12v12h-12zM1375 172h12v12h-12zM1219 185h12v12h-12zM1232 185h12v12h-12zM1219 211h12v12h-12zM1388 211h12v12h-12zM1219 224h12v12h-12zM1219 237h12v12h-12zM1232 237h12v12h-12zM1219 250h12v12h-12zM1232 250h12v12h-12zM1232 263h12v12h-12zM1245 276h12v12h-12zM1271 276h12v12h-12zM1349 276h12v12h-12zM1245 289h12v12h-12zM1284 289h12v12h-12zM1297 289h12v12h-12zM1271 302h12v12h-12zM1284 302h12v12h-12zM1297 302h12v12h-12z" fill="#EDE7DE" fill-opacity="0.11"/>
+<path d="M1271 146h12v12h-12zM1323 146h12v12h-12zM1336 146h12v12h-12zM1284 159h12v12h-12zM1297 159h12v12h-12zM1323 159h12v12h-12zM1336 159h12v12h-12zM1349 159h12v12h-12zM1284 172h12v12h-12zM1245 185h12v12h-12zM1284 185h12v12h-12zM1297 185h12v12h-12zM1323 185h12v12h-12zM1362 185h12v12h-12zM1245 198h12v12h-12zM1258 198h12v12h-12zM1362 198h12v12h-12zM1375 198h12v12h-12zM1232 211h12v12h-12zM1245 211h12v12h-12zM1336 211h12v12h-12zM1349 211h12v12h-12zM1362 211h12v12h-12zM1375 211h12v12h-12zM1232 224h12v12h-12zM1245 224h12v12h-12zM1258 224h12v12h-12zM1362 224h12v12h-12zM1245 237h12v12h-12zM1245 250h12v12h-12zM1258 250h12v12h-12zM1362 250h12v12h-12zM1245 263h12v12h-12zM1271 263h12v12h-12zM1284 263h12v12h-12zM1297 263h12v12h-12zM1323 263h12v12h-12zM1336 263h12v12h-12zM1349 263h12v12h-12zM1362 263h12v12h-12zM1258 276h12v12h-12zM1284 276h12v12h-12zM1271 289h12v12h-12zM1310 289h12v12h-12zM1323 289h12v12h-12z" fill="#EDE7DE" fill-opacity="0.21"/>
+<path d="M1310 159h12v12h-12zM1349 185h12v12h-12zM1284 198h12v12h-12zM1297 198h12v12h-12zM1349 198h12v12h-12zM1310 211h12v12h-12zM1323 211h12v12h-12zM1284 224h12v12h-12zM1323 224h12v12h-12zM1336 224h12v12h-12zM1336 237h12v12h-12zM1349 237h12v12h-12zM1362 237h12v12h-12zM1284 250h12v12h-12zM1310 250h12v12h-12zM1323 250h12v12h-12zM1336 250h12v12h-12zM1310 263h12v12h-12zM1297 276h12v12h-12zM1310 276h12v12h-12z" fill="#EDE7DE" fill-opacity="0.32"/>
+<path d="M1310 185h12v12h-12zM1271 198h12v12h-12zM1336 198h12v12h-12zM1258 211h12v12h-12zM1297 211h12v12h-12zM1271 224h12v12h-12zM1349 224h12v12h-12zM1310 237h12v12h-12zM1271 250h12v12h-12z" fill="#EDE7DE" fill-opacity="0.42"/>
+<path d="M1310 198h12v12h-12zM1323 198h12v12h-12zM1271 211h12v12h-12zM1284 237h12v12h-12zM1297 237h12v12h-12zM1323 237h12v12h-12zM1297 250h12v12h-12z" fill="#EDE7DE" fill-opacity="0.53"/>
+<path d="M1284 211h12v12h-12zM1297 224h12v12h-12z" fill="#EDE7DE" fill-opacity="0.64"/>
+<path d="M1310 224h12v12h-12z" fill="#EDE7DE" fill-opacity="0.74"/>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;14 0;0 0;-9 0;0 0;0 0" keyTimes="0;.42;.46;.50;.54;.58;1" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
+<rect x="1206" y="166" width="161" height="4" fill="#D3122C" fill-opacity="0.34"/>
+<rect x="1289" y="244" width="114" height="3" fill="#D3122C" fill-opacity="0.26"/>
+<rect x="1190" y="308" width="187" height="5" fill="#D3122C" fill-opacity="0.3"/>
 </g>
+<rect x="1237" y="212" width="130" height="2" fill="#EDE7DE" fill-opacity=".3"/>
+<rect x="1268" y="290" width="109" height="2" fill="#EDE7DE" fill-opacity=".22"/>
+<path d="M1170 98 L1170 84 L1184 84" fill="none" stroke="#EDE7DE" stroke-opacity=".3"/>
+<path d="M1450 98 L1450 84 L1436 84" fill="none" stroke="#EDE7DE" stroke-opacity=".3"/>
+<path d="M1170 350 L1170 364 L1184 364" fill="none" stroke="#EDE7DE" stroke-opacity=".3"/>
+<path d="M1450 350 L1450 364 L1436 364" fill="none" stroke="#EDE7DE" stroke-opacity=".3"/>
+<text x="1170" y="390" class="m" font-size="10" letter-spacing="2.6" fill="#4E4F53">PIXEL SIGNAL / 20×20</text>
+<text x="1460" y="390" text-anchor="end" class="m" font-size="10" letter-spacing="2.6" fill="#4E4F53">NOISE 0.14</text>
 <rect x="0" y="0" width="1600" height="2" fill="url(#scan)" opacity=".75"><animateTransform attributeName="transform" type="translate" values="0 -10;0 470" dur="10s" repeatCount="indefinite"/></rect>
 <rect width="1600" height="460" fill="url(#vig)"/>
 </g>
