@@ -22,7 +22,7 @@ Currently: autonomous security agents, AI red teaming, attack surface intelligen
 
 ### Activity
 
-108 contributions · 3 public repositories · 2 stars — [view profile →](https://github.com/T-HITESH-CHOW)
+3 public repositories · 2 stars · building in public — [view profile →](https://github.com/T-HITESH-CHOW)
 
 ### Contact
 
