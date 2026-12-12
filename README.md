@@ -37,6 +37,5 @@ Currently: autonomous security agents, AI red teaming, attack surface intelligen
 
 <img src="assets/stats.svg" alt="128 contributions, 4 public repositories, 2 stars, 1 follower. Python 65%, C 35%." width="100%">
 
-<img src="assets/streak.svg" alt="Contribution streak: 1 current day, 3 longest, 24 active days." width="100%">
 
 <img src="assets/quotes.svg" alt="Mr. Robot quotes" width="100%">
