@@ -18,6 +18,7 @@ Currently: autonomous security agents, AI red teaming, attack surface intelligen
 
 | PROJECT | WHAT IT IS | STATUS |
 | :-- | :-- | :-- |
+| **[RECONX](https://github.com/T-HITESH-CHOW/RECONX)** | Scope-checked reconnaissance and attack surface intelligence framework | In development |
 | **REDFENCE** | Autonomous AI security platform | In development |
 | **ReconForge** | Attack surface intelligence | In development |
 | **SentinelLLM** | LLM security research | In development |
