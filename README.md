@@ -37,7 +37,7 @@ Currently: autonomous security agents, AI red teaming, attack surface intelligen
 
 ### GitHub stats
 
-<img src="assets/stats.svg" alt="128 contributions, 4 public repositories, 2 stars, 1 follower. Python 65%, C 35%." width="100%">
+<img src="assets/stats.svg" alt="172 contributions, 4 public repositories, 2 stars, 1 follower. Python 65%, C 35%." width="100%">
 
 
 <img src="assets/quotes.svg" alt="Mr. Robot quotes" width="100%">
