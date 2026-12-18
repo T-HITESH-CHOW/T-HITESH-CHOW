@@ -7,6 +7,7 @@ on:
       - "README.md"
       - "assets/**"
       - "scripts/**"
+      - "tools/**"
       - ".github/workflows/validate-profile.yml"
   pull_request:
   workflow_dispatch:
@@ -24,11 +25,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Pillow for loop-continuity checks
-        run: pip install --quiet pillow
+      - name: Install fontTools
+        run: pip install --quiet fonttools
 
-      - name: Validate assets, README references and budgets
-        run: python scripts/validate_assets.py --online
+      - name: Rebuild SVGs and confirm committed assets are up to date
+        run: |
+          python scripts/build_svg.py
+          git diff --exit-code -- assets/ || (echo "assets are stale: re-run scripts/build_svg.py" && exit 1)
 
-      - name: Inspect media and GIF loop continuity
+      - name: Inspect assets
         run: python scripts/inspect_media.py
+
+      - name: Validate README and assets
+        run: python scripts/validate_assets.py --online

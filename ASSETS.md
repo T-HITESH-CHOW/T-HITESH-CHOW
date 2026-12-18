@@ -1,16 +1,12 @@
-# THE LAST CROWN — asset pipeline
+# THE LAST CROWN — profile assets
 
-This repository renders the GitHub profile README of **Hitesh Talapanani**
-(`T-HITESH-CHOW`). The layout follows the reference profile
-(`jahanzaibmir/jahanzaibmir`): full-width hero banner, rounded social row,
-two-column project cards, tools section, technology stack strip, closing scene.
-All artwork and animation are original.
+GitHub profile README for **Hitesh Talapanani** (`T-HITESH-CHOW`).
+The layout follows the reference profile (`jahanzaibmir/jahanzaibmir`): full-width
+animated banner, rounded social pills, two-column project cards, animated tools
+marquee and a panoramic closing scene. Every asset is an original animated SVG in
+the same minimal flat-vector style, drawn with the medieval knight identity.
 
-> Story: a lone armoured knight rests beneath the crimson autumn trees and guards one
-> promise — to return with a crown. In the profile it stands for discipline, loyalty,
-> protection and the long cybersecurity path: **build, break, defend**.
-
-## Visual identity palette
+## Visual identity
 
 | Role | Hex |
 | --- | --- |
@@ -24,92 +20,67 @@ All artwork and animation are original.
 | Muted text | `#A8A09A` |
 | Primary text | `#F2EDE7` |
 
-Type: **Cinzel** for titles, **JetBrains Mono** for technical labels, **Inter** for
-descriptions (all SIL Open Font License, from Google Fonts). All SVG text is
-converted to outlines, so GitHub renders it without the fonts installed.
+Type: **Cinzel Regular** for titles, **JetBrains Mono Medium** for technical labels,
+**Inter Regular** for descriptions. Only regular weights are used — the banner has no
+bold text, no tagline and no quote; the footer has no text at all. All type is converted
+to outlines with fontTools, so GitHub shows the exact lettering without the fonts installed.
 
-## Asset generation workflow
+## Asset manifest
+
+| Asset | ViewBox | Motion |
+| --- | --- | --- |
+| `assets/banner.svg` | 1200×440 | drifting cloud, two parallax mist layers, twinkling stars, pulsing sun glow, 26 falling leaves, fading name block |
+| `assets/social-{linkedin,instagram,x,gmail,github}.svg` | h 44 | fade-in pill, brand icon, outlined label |
+| `assets/h-projects.svg`, `assets/h-tools.svg` | 1200×56 | line draw + fade-in (dark theme) |
+| `assets/h-projects-light.svg`, `assets/h-tools-light.svg` | 1200×56 | same headings in ink for light theme, selected with `<picture>` |
+| `assets/repo-reconx.svg` | 590×248 | **RECONX — The Watchtower**: rotating crimson scanning beam, pulsing signal rings, drifting mist, stars |
+| `assets/repo-honeytrace.svg` | 590×248 | **HONEYTRACE — The Forbidden Fortress**: flickering crimson lanterns and gate glow, two drifting mist layers, stars |
+| `assets/tools.svg` | 1200×118 | two counter-scrolling rows of tool chips (CSS marquee, edge fade) |
+| `assets/footer.svg` | 1200×190 | twinkling stars, two drifting mist layers, 16 falling leaves, pulsing crown glow |
+
+All loops are seamless: SMIL translate/rotate values return to their start, CSS
+keyframes repeat, and falling leaves start and end outside the frame.
+
+## Pipeline
 
 ```
-assets/keyart/*.jpg        cinematic key art plates (generated for this profile)
-tools/fonts/*.ttf          Cinzel, JetBrains Mono, Inter (OFL)
-tools/icons/*              real product marks (see licences below)
-
-scripts/build_svg.py       social pills + section headings (text → SVG paths)
-scripts/render_cinematic.py hero, RECONX, HONEYTRACE, footer loops:
-                              plate-locked framing + parallax fog & clouds + falling
-                              leaves + embers + additive light sources (sun, lanterns,
-                              crown) + sweeping watchtower beam + Cinzel/Inter overlays
-scripts/render_graphics.py tools orbit (royal crest + 12 orbiting logos, 3 speeds) and
-                              technology stack marquee (chips with brand logos)
-scripts/generate_gifs.sh   one-command rebuild of every asset
-scripts/optimize_assets.sh gifsicle `-O3 --lossy` pass over all GIFs
-scripts/inspect_media.py   dimensions, frames, fps, duration, size, GIF loop-seam metric
-scripts/validate_assets.py required files, README references, section order, budgets,
-                              SVG safety, link formats (CI: .github/workflows/validate-profile.yml)
+tools/fonts/         Cinzel-Regular, Inter-Regular, JetBrainsMono-Medium (SIL OFL)
+tools/icons/         Simple Icons SVG paths (CC0) used for platform + tool marks
+tools/icons_b64/     96 px raster marks (Nmap, Nuclei, VS Code) embedded as data URIs
+scripts/build_svg.py builds every SVG in assets/
+scripts/inspect_media.py   lists each asset with viewBox, animation count and size
+scripts/validate_assets.py checks files, README refs/order, SVG safety, motion and budgets
+.github/workflows/validate-profile.yml  rebuilds and validates on every push
 ```
 
-Rebuild everything:
+Rebuild and verify:
 
 ```bash
-bash scripts/generate_gifs.sh
-bash scripts/optimize_assets.sh        # optional second pass with gifsicle
+python3 -m venv work/.venv
+work/.venv/bin/pip install fonttools
+work/.venv/bin/python scripts/build_svg.py
+work/.venv/bin/python scripts/inspect_media.py
 python3 scripts/validate_assets.py
 ```
 
-Encoding rules (in `scripts/render_cinematic.py` and `scripts/render_graphics.py`):
+## Sourcing and licences
 
-* Key-art plates are framed with a **locked camera** in the GIFs so unchanged pixels stay
-  identical between frames; this keeps GIF inter-frame compression efficient. Depth and
-  movement come from the animated layers above the plate. The MP4 sources carry the same
-  motion at full canvas resolution and `-crf 19`.
-* Every loop is **seamless**: particle wrap counts, fog/cloud drift, light pulses and
-  orbit rotations all complete whole cycles per loop.
-* FFmpeg builds an optimal palette (`palettegen`, `paletteuse`, no dither, rectangle diff),
-  then gifsicle `-O3 --lossy` strips redundant pixels. Colours are limited per asset
-  (96–128) to keep each GIF small enough for mobile.
+* All scenes (banner, watchtower card, fortress card, footer) are original vector artwork
+  drawn in `scripts/build_svg.py`, based on the knight reference image supplied by the
+  profile owner (resting knight in silver plate beneath a crimson autumn tree).
+* No stock footage or third-party art was used.
+* Fonts: Cinzel, JetBrains Mono, Inter — SIL Open Font License 1.1 (Google Fonts).
+* Tool and platform logos: Simple Icons (CC0 1.0), VS Code mark from Devicon (MIT),
+  Nmap mark from nmap.org, Nuclei mark from projectdiscovery/nuclei (MIT). All logos stay
+  the property of their owners and are used only to identify the tools.
+* The previous GIF/MP4 artwork and its scripts were removed in this rebuild and remain in
+  git history.
 
-## Asset inventory
+## GitHub notes
 
-| Asset | Layout | Loop | Notes |
-| --- | --- | --- | --- |
-| `assets/hero/hero-loop.gif` | 1024×400 | 6.0 s @ 10 fps | Knight resting beneath the crimson tree, castle, sunset, falling leaves, drifting fog and clouds, gold title block |
-| `assets/hero/source.mp4`, `poster.png` | 1280×500 | 6.0 s @ 10 fps | H.264 source and static poster fallback |
-| `assets/projects/reconx/reconx.gif` | 590×366 | 7.0 s @ 12 fps | **RECONX — The Watchtower**: crimson scanning beam sweep, lantern pulse, valley fog, embers; card panel baked in |
-| `assets/projects/honeytrace/honeytrace.gif` | 590×366 | 7.0 s @ 12 fps | **HONEYTRACE — The Forbidden Fortress**: flickering crimson lanterns, rolling mist, embers |
-| `assets/projects/*/source.mp4`, `poster.png` | 1280×492 | 7.0 s @ 12 fps | Widescreen artwork source and poster |
-| `assets/tools/armoury.gif` | 1200×420 | 8.0 s @ 12 fps | Royal crest medallion + 12 real logos on 3 orbits (2× clockwise inner, 1× counter-clockwise middle, 1× clockwise outer), crimson/silver/gold trails, particles |
-| `assets/stack/technology-strip.gif` | 1200×78 | 14.0 s @ 10 fps | Gently scrolling technology chips with brand logos and edge fade |
-| `assets/footer/final-oath.gif` | 1024×344 | 6.0 s @ 10 fps | Knight, crimson tree, distant castle, glowing crown, leaves, mist, closing text |
-| `assets/footer/source.mp4`, `poster.png` | 1280×430 | 6.0 s @ 10 fps | Source and poster |
-| `assets/social/icons/*.svg` | h 46 | 0.7 s fade-in | LinkedIn, Instagram, X, Gmail, GitHub pills (real marks, outlined labels) |
-| `assets/headings/*.svg` | 1200×58 | 1.4 s line draw | Projects, Tools, Technology Stack headings |
-
-## Key-art sourcing and licences
-
-* **Key art (hero, RECONX, HONEYTRACE, footer)** was generated specifically for this
-  profile from written scene prompts built on the knight reference supplied by the profile
-  owner (fallen knight in battle-worn silver plate, crimson autumn tree, misty mountains,
-  dark stone castles, warm sunset, red leaves). It is original, unwatermarked and not
-  copied from the reference profile. No third-party stock footage was used.
-* **Stock sources checked and not used:** Pexels, Pixabay, Mixkit and Videvo offer free
-  stock clips, but none can keep the same knight, armour, cape and crimson-tree world
-  across five scenes, so custom key art was used instead (the brief prefers
-  custom-created assets when consistency matters). If stock clips are added later, record
-  source URL + licence here and keep the same palette.
-* **Fonts:** Cinzel, JetBrains Mono, Inter — SIL Open Font License 1.1
-  (https://github.com/google/fonts).
-* **Platform/tool logos:** Simple Icons (CC0 1.0, https://simpleicons.org), VS Code icon
-  from Devicon (MIT, https://devicon.dev), Nmap logo from nmap.org, Nuclei mark from
-  projectdiscovery/nuclei (MIT). All logos remain trademarks of their owners and are used
-  only to identify the tools.
-* **Knight reference image:** supplied by the profile owner for visual direction.
-
-## GitHub rendering notes
-
-* README uses standard `<img>` tags with GIFs (auto-loop, no JavaScript, no MP4 embedding).
-* Raw URLs point to this repository with a `?v=N` cache-buster; bump it after regenerating
-  an asset so GitHub's camo cache refreshes.
-* Every text layer is outlined; nothing depends on web fonts or scripts at render time.
-* Two project cards sit in one centred `<p>` at `width="49%"` each, matching the
-  reference layout. On narrow screens they scale down together.
+* README uses standard `<img>` tags with SVG sources (no JavaScript, no MP4, no GIF).
+* Motion is CSS/SMIL inside the SVG, matching the reference implementation, and renders in
+  GitHub's image proxy as an animated image.
+* Elements that fade or draw in are visible by default, so they still render if animation
+  is disabled.
+* `?v=N` cache-busters on the raw URLs refresh GitHub's image cache after a rebuild.
