@@ -1,0 +1,6 @@
+# local build workspace (frames, venv, temp encodes)
+work/
+.cloud-attachments/
+*.raw.gif
+__pycache__/
+*.pyc

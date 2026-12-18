@@ -1,0 +1,34 @@
+name: Validate profile
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "assets/**"
+      - "scripts/**"
+      - ".github/workflows/validate-profile.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow for loop-continuity checks
+        run: pip install --quiet pillow
+
+      - name: Validate assets, README references and budgets
+        run: python scripts/validate_assets.py --online
+
+      - name: Inspect media and GIF loop continuity
+        run: python scripts/inspect_media.py
