@@ -1,21 +1,24 @@
-# Golden Earth — profile assets
+# Crimson Maple — profile assets
 
 GitHub profile README for **Hitesh Talapanani** (`T-HITESH-CHOW`, shown as `HITESH_CHOW`).
-The design is a light Japanese editorial identity: warm ivory and antique paper,
-muted gold accents, warm brown and deep espresso ink. Every asset is an original
-animated SVG built by `scripts/build_svg.py`. Motion is CSS/SMIL only.
+The visual direction comes from the uploaded painting of a golden-armoured knight
+resting in a crimson maple tree above a misty teal valley. The README structure
+is unchanged; only the artwork and its styling changed.
 
 ## Visual identity
 
 | Role | Hex |
 | --- | --- |
-| Warm ivory | `#F5F0E6` |
-| Antique paper | `#E9DFC9` |
-| Muted gold | `#B89A5A` |
-| Warm brown | `#80664A` |
-| Deep espresso | `#332A22` |
-| Soft charcoal | `#49433B` |
-| Seal accent (small) | `#A35D3F` |
+| Warm ivory | `#F5EEE1` |
+| Antique parchment | `#EADFCB` |
+| Sandstone | `#D8C3A0` |
+| Muted gold | `#B8934F` |
+| Warm brown | `#7A5A44` |
+| Deep espresso (text) | `#33241E` |
+| Crimson maple | `#A73B43` |
+| Deep crimson | `#7C2732` |
+| Soft rose | `#CE6A6A` |
+| Misty teal | `#4F7078` |
 
 Type: **Shippori Mincho** (serif headings), **Zen Kaku Gothic New** (sans
 descriptions), **JetBrains Mono** (technical labels). All text is converted to
@@ -25,15 +28,19 @@ outlines with fontTools, so the SVGs render the same everywhere.
 
 | File | Size | Purpose | Motion |
 | --- | --- | --- | --- |
-| `hero.svg` | 1200 × 460 | Samurai silhouette under a muted gold sun, misty mountains, torii, pine, sakura; name, seal and role | Sun glow, ring spin, mist drift, pine and sakura sway, falling petals, gold particles, birds, samurai breathing, text rise |
-| `divider.svg` | 1200 × 48 | Ornamental separator with the personal crest (sun, mountain, water) | Line draw, crest breathing |
-| `social-*.svg` | variable × 44 | GitHub, LinkedIn, Gmail and Instagram pills in espresso on paper with gold rim | Staggered rise |
+| `hero.svg` | 1200 × 560 | Banner: the uploaded painting in an arched gold window, name, seal and role on warm parchment with an enso ring, teal mountains, torii, maple branch and drifting red leaves | Text rise, warm glow pulse, branch sway, falling maple leaves, gold dust, mist drift, birds |
+| `divider.svg` | 1200 × 48 | Ornamental separator with the crest (crimson sun, gold mountain, teal water) | Line draw, crest breathing |
+| `social-*.svg` | variable × 44 | GitHub, LinkedIn, Gmail and Instagram pills in espresso on parchment with gold double rim and a crimson dot | Staggered rise |
 | `h-projects.svg`, `h-tools.svg` | 1200 × 62 | Section headings with the crest and a gold rule | Rise, line draw |
-| `repo-reconx.svg` | 590 × 300 | RECONX v0.3.0 — topographic contours and connected nodes | Dashed data links, node pulse rings |
-| `repo-honeytrace.svg` | 590 × 300 | HONEYTRACE v1.0.0 — honeycomb cells and a minimal bee | Cell glow, bee hover, dashed flight path |
-| `repo-redfence.svg` | 590 × 300 | REDFENCE (in development) — shield, circuit traces and fence lines | Shield glow, trace flow, orbit ring |
-| `tools.svg` | 1200 × 110 | Two-row tool chip marquee with monochrome marks | Opposite-direction loops with soft edge fade |
-| `footer.svg` | 1200 × 210 | Closing golden-earth landscape: low sun, pine, torii, small samurai | Mist drift, pine sway, petals, particles, birds |
+| `repo-reconx.svg` | 590 × 300 | RECONX v0.3.0 — topographic contours, compass rose and connected nodes | Dashed links, node pulses, wave pattern |
+| `repo-honeytrace.svg` | 590 × 300 | HONEYTRACE v1.0.0 — honeycomb cells in honey gold and one crimson cell, with a minimal bee | Cell glow, bee hover, dashed flight path |
+| `repo-redfence.svg` | 590 × 300 | REDFENCE (in development) — crimson lacquer shield with gold rim, circuit traces and fence lines | Shield glow, trace flow, orbit ring |
+| `tools.svg` | 1200 × 110 | Two-row tool chip marquee with monochrome marks on parchment chips | Opposite-direction loops with soft edge fade |
+| `footer.svg` | 1200 × 220 | Closing landscape: crimson maple tree, low gold sun, misty teal mountains, torii and falling leaves | Mist drift, tree sway, leaves, gold dust, birds |
+
+The banner painting is stored as `tools/hero-art.jpg` (optimized from the
+uploaded PNG) and embedded in `hero.svg`. The uploaded image is used directly,
+only resized and framed.
 
 ## Build and check
 

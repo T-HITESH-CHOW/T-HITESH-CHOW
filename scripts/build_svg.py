@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Build the golden-earth Japanese editorial profile as animated SVGs.
+"""Build the crimson-maple / golden-earth profile as animated SVGs.
 
-Theme: light warm ivory and antique paper with muted gold, warm brown and deep
-espresso.  Art direction: a quiet Japanese landscape (sun, mist, mountains, a
-solitary samurai silhouette, pine, a little sakura and a torii gate).
+Visual source: the uploaded painting of a golden-armoured knight resting in a
+crimson maple tree above a misty teal valley.  Palette: warm ivory and antique
+parchment, muted gold, warm brown, soft teal, crimson maple accents and deep
+espresso text.  Light theme only.
 
 Outputs (assets/):
-  hero.svg                 main hero artwork with the name and role
-  divider.svg              ornamental separator with the personal emblem
+  hero.svg                 banner: uploaded painting in an arched frame plus the name
+  divider.svg              ornamental separator with the personal crest
   social-<key>.svg         social link pills (GitHub, LinkedIn, Gmail, Instagram)
   h-projects.svg           Projects heading
   h-tools.svg              Tools heading
   repo-reconx.svg          RECONX card (topographic map and nodes)
   repo-honeytrace.svg      HONEYTRACE card (honeycomb and bee)
-  repo-redfence.svg        REDFENCE card (shield and circuit pattern)
+  repo-redfence.svg        REDFENCE card (lacquer shield and circuit traces)
   tools.svg                two-row animated tool chip marquee
   footer.svg               closing landscape (no text)
 
@@ -22,6 +23,7 @@ Usage: work/.venv/bin/python scripts/build_svg.py
 """
 from __future__ import annotations
 
+import base64
 import math
 import pathlib
 import random
@@ -33,20 +35,27 @@ from fontTools.ttLib import TTFont
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / "tools" / "fonts"
 ICONS = ROOT / "tools" / "icons"
-ICON_B64 = ROOT / "tools" / "icons_b64"
+HERO_ART = ROOT / "tools" / "hero-art.jpg"
 OUT = ROOT / "assets"
 
-# ---- palette ---------------------------------------------------------------
-IVORY = "#F5F0E6"
-PAPER = "#E9DFC9"
-GOLD = "#B89A5A"
-GOLD_LIGHT = "#D2BB8C"
-GOLD_DEEP = "#96793F"
-BROWN = "#80664A"
-ESPRESSO = "#332A22"
-CHARCOAL = "#49433B"
-RUST = "#A35D3F"          # only for the tiny name seal and one accent line
-MUTED = "#7A6852"
+# ---- palette (extracted from the uploaded banner, lifted for a light theme) --
+IVORY = "#F5EEE1"
+PAPER = "#EADFCB"
+PARCH = "#E2D2B5"
+SAND = "#D8C3A0"
+GOLD = "#B8934F"
+GOLD_LIGHT = "#D9B978"
+GOLD_DEEP = "#8E6F38"
+BROWN = "#7A5A44"
+ESPRESSO = "#33241E"
+CHARCOAL = "#4A3A32"
+CRIMSON = "#A73B43"
+CRIMSON_DEEP = "#7C2732"
+ROSE = "#CE6A6A"
+BLUSH = "#E3B4AC"
+TEAL = "#4F7078"
+TEAL_LIGHT = "#9BB3B4"
+MUTED = "#7D6A58"
 PRIMARY = ESPRESSO
 
 FONT_FILES = {
@@ -57,6 +66,7 @@ FONT_FILES = {
 FONT_PREFIX = {"mincho": "c", "gothic": "n", "mono": "m"}
 
 _CACHE = {}
+PHOTO_URI = "data:image/jpeg;base64," + base64.b64encode(HERO_ART.read_bytes()).decode()
 
 
 def font_data(name):
@@ -204,15 +214,105 @@ def stops(pairs):
     return "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in pairs)
 
 
-def petals_layer(items, fill):
-    """items: (x, y, cls, delay, scale)."""
+MAPLE = ("M0 -10 L2.2 -4.4 L7 -6.8 L4.6 -2 L9.8 0 L4.6 1.4 L6.6 5.6 L2.2 3.6 L0 9.6 "
+         "L-2.2 3.6 L-6.6 5.6 L-4.6 1.4 L-9.8 0 L-4.6 -2 L-7 -6.8 L-2.2 -4.4 Z "
+         "M0 8 L1 13 L-1 13 Z")
+
+
+def leaves_layer(items, fill):
+    """items: (x, y, cls, delay, scale, rot)."""
     out = []
-    for x, y, cls, delay, sc in items:
-        inner = f'<path class="pt {cls}" d="M0 -4.4C2.7 -4.4 4 -.7 0 4.4C-4 -.7 -2.7 -4.4 0 -4.4Z" style="animation-delay:{delay:.1f}s"/>'
+    for x, y, cls, delay, sc, rot in items:
+        inner = (f'<path class="pt {cls}" d="{MAPLE}" '
+                 f'style="animation-delay:{delay:.1f}s" transform="rotate({rot})"/>')
         if sc != 1:
             inner = f'<g transform="scale({sc})">{inner}</g>'
         out.append(f'<g transform="translate({x} {y})">{inner}</g>')
     return f'<g fill="{fill}">' + "".join(out) + "</g>"
+
+
+def sakura_blossom(x, y, s, rot=0.0, opacity=0.95):
+    petals = "".join(
+        f'<path d="M0 -2.2 C3.2 -4.4 4.4 -8.4 0 -10.2 C-4.4 -8.4 -3.2 -4.4 0 -2.2Z" '
+        f'transform="rotate({i * 72})"/>' for i in range(5))
+    return (f'<g transform="translate({x:.1f} {y:.1f}) rotate({rot:.1f}) scale({s:.2f})" opacity="{opacity}">'
+            f'<g fill="{BLUSH}">{petals}</g>'
+            f'<circle r="1.9" fill="{GOLD}"/></g>')
+
+
+def leaf_cluster(cx, cy, r, n=12, spread=118, rot=0.0, color=GOLD_DEEP):
+    lines = []
+    for i in range(n):
+        a = math.radians(rot - spread / 2 + spread * i / (n - 1))
+        x1, y1 = cx + math.cos(a) * r, cy + math.sin(a) * r
+        mx, my = cx + math.cos(a) * r * 0.55, cy + math.sin(a) * r * 0.55
+        lines.append(f'<path d="M{cx:.1f} {cy:.1f} Q{mx + 2:.1f} {my - 1:.1f} {x1:.1f} {y1:.1f}"/>')
+    return f'<g fill="none" stroke="{color}" stroke-width="1.25" stroke-linecap="round">' + "".join(lines) + "</g>"
+
+
+def grain(seed, n, x0, x1, y0, y1, color=GOLD_DEEP, opacity=0.3, rmax=0.9):
+    rng = random.Random(seed)
+    dots = "".join(f'<circle cx="{rng.uniform(x0, x1):.0f}" cy="{rng.uniform(y0, y1):.0f}" '
+                   f'r="{rng.uniform(.35, rmax):.1f}"/>' for _ in range(n))
+    return f'<g fill="{color}" opacity="{opacity}">{dots}</g>'
+
+
+def seigaiha(x0, x1, y, r, rows, color, opacity, sw=1.1):
+    """Japanese wave pattern: overlapping rows of concentric arcs."""
+    out = []
+    for row in range(rows):
+        yy = y - row * r * 0.5
+        off = r if row % 2 else 0
+        x = x0 - r + off
+        while x < x1 + r:
+            for k in range(3):
+                rr = r * (1 - k * 0.3)
+                out.append(f'<path d="M{x - rr:.1f} {yy:.1f} A{rr:.1f} {rr:.1f} 0 0 1 {x + rr:.1f} {yy:.1f}"/>')
+            x += 2 * r
+    return f'<g fill="none" stroke="{color}" stroke-opacity="{opacity}" stroke-width="{sw}">' + "".join(out) + "</g>"
+
+
+def asanoha(cx, cy, r, color=GOLD_DEEP, opacity=0.14, sw=1.0):
+    """Subtle hemp-leaf star lattice used as a background pattern."""
+    lines = []
+    for i in range(6):
+        a = math.radians(i * 60)
+        x1, y1 = cx + math.cos(a) * r, cy + math.sin(a) * r
+        x2, y2 = cx + math.cos(a + math.pi / 3) * r, cy + math.sin(a + math.pi / 3) * r
+        lines.append(f'<path d="M{cx:.1f} {cy:.1f} L{x1:.1f} {y1:.1f}"/>')
+        lines.append(f'<path d="M{x1:.1f} {y1:.1f} L{x2:.1f} {y2:.1f}"/>')
+    return (f'<g fill="none" stroke="{color}" stroke-opacity="{opacity}" stroke-width="{sw}" '
+            f'stroke-linejoin="round">' + "".join(lines) + "</g>")
+
+
+def torii(x, y, s, color=BROWN, opacity=0.9):
+    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({s:.3f})" fill="{color}" opacity="{opacity}">'
+            '<path d="M-42 -78 C-26 -73 26 -73 42 -78 L44 -68 C26 -63 -26 -63 -44 -68 Z"/>'
+            '<rect x="-34" y="-64" width="68" height="6" rx="2"/>'
+            '<rect x="-29" y="-58" width="6" height="58"/>'
+            '<rect x="23" y="-58" width="6" height="58"/>'
+            '<rect x="-36" y="-42" width="72" height="5" rx="1.5"/>'
+            '<rect x="-15" y="-58" width="4" height="8"/>'
+            '<rect x="11" y="-58" width="4" height="8"/></g>')
+
+
+def emblem(cx, cy, r, ring=True):
+    """Circular crest: crimson sun, golden mountain and teal water."""
+    cid = f"em{int(cx)}_{int(cy)}_{int(r)}"
+    out = [f'<g transform="translate({cx:.1f} {cy:.1f})">'
+           f'<clipPath id="{cid}"><circle r="{r:.1f}"/></clipPath>'
+           f'<circle r="{r:.1f}" fill="{IVORY}"' + (f' stroke="{GOLD}" stroke-width="1.2"' if ring else "") + '/>'
+           f'<g clip-path="url(#{cid})">'
+           f'<circle cx="{r * 0.1:.1f}" cy="{-r * 0.24:.1f}" r="{r * 0.46:.1f}" fill="{CRIMSON}" opacity=".88"/>'
+           f'<path d="M{-r:.1f} {r * 0.22:.1f} L{-r * 0.36:.1f} {-r * 0.14:.1f} L{-r * 0.1:.1f} {r * 0.1:.1f} '
+           f'L{r * 0.2:.1f} {-r * 0.2:.1f} L{r * 0.46:.1f} {r * 0.04:.1f} L{r * 0.66:.1f} {-r * 0.04:.1f} L{r:.1f} {r * 0.26:.1f} Z" '
+           f'fill="{ESPRESSO}" opacity=".9"/>'
+           f'<path d="M{-r:.1f} {r * 0.4:.1f} Q{-r * 0.5:.1f} {r * 0.3:.1f} 0 {r * 0.4:.1f} T{r:.1f} {r * 0.4:.1f} '
+           f'V{r:.1f} H{-r:.1f} Z" fill="{TEAL}" opacity=".55"/>'
+           f'<path d="M{-r:.1f} {r * 0.58:.1f} q{r * 0.25:.1f} {-r * 0.1:.1f} {r * 0.5:.1f} 0 t{r * 0.5:.1f} 0" '
+           f'fill="none" stroke="{IVORY}" stroke-width="1" opacity=".7"/>'
+           '</g></g>']
+    return "".join(out)
 
 
 PETAL_CSS = """
@@ -248,262 +348,158 @@ PETAL_CSS = """
 """
 
 
-# ---- decorative motif helpers ----------------------------------------------
-def sakura_blossom(x, y, s, rot=0.0, opacity=0.95):
-    petals = "".join(
-        f'<path d="M0 -2.2 C3.2 -4.4 4.4 -8.4 0 -10.2 C-4.4 -8.4 -3.2 -4.4 0 -2.2Z" '
-        f'transform="rotate({i * 72})"/>' for i in range(5))
-    return (f'<g transform="translate({x:.1f} {y:.1f}) rotate({rot:.1f}) scale({s:.2f})" opacity="{opacity}">'
-            f'<g fill="#DDB9AC">{petals}</g>'
-            f'<circle r="1.9" fill="{GOLD}"/></g>')
-
-
-def pine_cluster(cx, cy, r, n=11, spread=118, rot=0.0, color=ESPRESSO):
-    lines = []
-    for i in range(n):
-        a = math.radians(rot - spread / 2 + spread * i / (n - 1))
-        x1, y1 = cx + math.cos(a) * r, cy + math.sin(a) * r
-        mx, my = cx + math.cos(a) * r * 0.55, cy + math.sin(a) * r * 0.55
-        lines.append(f'<path d="M{cx:.1f} {cy:.1f} Q{mx + 2:.1f} {my - 1:.1f} {x1:.1f} {y1:.1f}"/>')
-    return f'<g fill="none" stroke="{color}" stroke-width="1.25" stroke-linecap="round">' + "".join(lines) + "</g>"
-
-
-def torii(x, y, s, color=BROWN, opacity=0.9):
-    """Minimal torii gate silhouette, base centred at (x, y)."""
-    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({s:.3f})" fill="{color}" opacity="{opacity}">'
-            # top curved lintel
-            '<path d="M-42 -78 C-26 -73 26 -73 42 -78 L44 -68 C26 -63 -26 -63 -44 -68 Z"/>'
-            '<rect x="-34" y="-64" width="68" height="6" rx="2"/>'
-            '<rect x="-29" y="-58" width="6" height="58"/>'
-            '<rect x="23" y="-58" width="6" height="58"/>'
-            '<rect x="-36" y="-42" width="72" height="5" rx="1.5"/>'
-            '<rect x="-15" y="-58" width="4" height="8"/>'
-            '<rect x="11" y="-58" width="4" height="8"/>'
-            '</g>')
-
-
-def samurai(x, y, s, color=ESPRESSO, cls="sam"):
-    """Calm standing samurai silhouette, facing left. Feet at (x, y), about 122 tall."""
-    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({s:.3f})" fill="{color}">'
-            f'<g class="{cls}">'
-            # shadow-not shadow: hakama
-            '<path d="M-27 0 L-17 -53 L17 -53 L27 0 L10 0 L0 -29 L-10 0 Z"/>'
-            # torso
-            '<path d="M-16 -52 L-18 -86 C-18 -95 -9 -102 0 -102 C9 -102 18 -95 18 -86 L16 -52 Z"/>'
-            # haori sleeves
-            '<g class="sleeve">'
-            '<path d="M-16 -92 C-28 -80 -32 -64 -28 -47 L-14 -51 L-13 -75 Z"/>'
-            '<path d="M16 -92 C27 -82 32 -67 28 -51 L15 -54 L14 -77 Z"/>'
-            '</g>'
-            # head and topknot
-            '<circle cx="0" cy="-113" r="10.4"/>'
-            '<path d="M3 -122 C7 -128 13 -128 15 -124 C12 -122 8 -121 4 -119 Z"/>'
-            '<path d="M-10 -114 L-13 -112 L-10 -110 Z"/>'
-            # sheathed katana at the left hip
-            '<path d="M-10 -57 L27 -29" fill="none" stroke="' + color + '" stroke-width="2.6" stroke-linecap="round"/>'
-            '<path d="M-11 -58 L-27 -67" fill="none" stroke="' + color + '" stroke-width="3.2" stroke-linecap="round"/>'
-            '<path d="M-11 -53 L-8 -62" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linecap="round"/>'
-            '</g></g>')
-
-
-def emblem(cx, cy, r, ring=True):
-    """Circular crest: sun, mountain and water inside a fine ring."""
-    cid = f"em{int(cx)}_{int(cy)}_{int(r)}"
-    out = [f'<g transform="translate({cx:.1f} {cy:.1f})">'
-           f'<clipPath id="{cid}"><circle r="{r:.1f}"/></clipPath>'
-           f'<circle r="{r:.1f}" fill="{IVORY}"' + (f' stroke="{GOLD}" stroke-width="1.2"' if ring else "") + '/>'
-           f'<g clip-path="url(#{cid})">'
-           f'<circle cx="{r * 0.08:.1f}" cy="{-r * 0.2:.1f}" r="{r * 0.4:.1f}" fill="{GOLD}" opacity=".85"/>'
-           f'<path d="M{-r:.1f} {r * 0.28:.1f} L{-r * 0.32:.1f} {-r * 0.12:.1f} L{-r * 0.08:.1f} {r * 0.12:.1f} '
-           f'L{r * 0.16:.1f} {-r * 0.06:.1f} L{r:.1f} {r * 0.34:.1f} Z" fill="{ESPRESSO}" opacity=".92"/>'
-           f'<path d="M{-r:.1f} {r * 0.42:.1f} Q{-r * 0.5:.1f} {r * 0.32:.1f} 0 {r * 0.42:.1f} T{r:.1f} {r * 0.42:.1f} '
-           f'V{r:.1f} H{-r:.1f} Z" fill="{PAPER}"/>'
-           f'<path d="M{-r:.1f} {r * 0.52:.1f} q{r * 0.25:.1f} {-r * 0.1:.1f} {r * 0.5:.1f} 0 t{r * 0.5:.1f} 0" '
-           f'fill="none" stroke="{GOLD_DEEP}" stroke-width=".9" opacity=".85"/>'
-           f'<path d="M{-r:.1f} {r * 0.66:.1f} q{r * 0.25:.1f} {-r * 0.1:.1f} {r * 0.5:.1f} 0 t{r * 0.5:.1f} 0" '
-           f'fill="none" stroke="{GOLD_DEEP}" stroke-width=".9" opacity=".6"/>'
-           '</g></g>']
-    return "".join(out)
-
-
 # ---- HERO -------------------------------------------------------------------
 def build_hero():
-    W, H = 1200, 460
-    s = Svg(W, H, "Hitesh Talapanani, also known as HITESH_CHOW, cybersecurity engineer and researcher. "
-                  "A lone samurai stands under a golden sun over misty mountains and warm paper-coloured fields.")
-    sun_x, sun_y, sun_r = 880, 172, 124
+    W, H = 1200, 560
+    s = Svg(W, H, "HITESH_CHOW, Cybersecurity Engineer and Researcher. A golden-armoured knight rests "
+                  "in a crimson maple tree above a misty teal valley, framed in warm parchment with gold "
+                  "ornaments, drifting red leaves and soft paper texture.")
+    AX, AY, AW, AH = 836, 24, 330, 516
+    arch = f"M{AX} 540 V205 A{AW / 2} 176 0 0 1 {AX + AW} 205 V540 Z"
+    far = mountain_fn(470, [(120, 110, 280), (420, 62, 230), (690, 82, 240)])
+    near = mountain_fn(492, [(60, 74, 230), (350, 50, 230), (640, 44, 220)])
+    ground = lambda x: 520 - 0.018 * x - 5 * math.sin(x / 190 + .4) - 2 * math.sin(x / 58)
+
     s.css_add(PETAL_CSS + """
-.sun{transform-box:fill-box;transform-origin:center;animation:sunp 8s ease-in-out infinite}
-@keyframes sunp{50%{opacity:.8;transform:scale(1.035)}}
 .glow{animation:glowp 8s ease-in-out infinite}
 @keyframes glowp{50%{opacity:.55}}
-.ringr{transform-box:fill-box;transform-origin:center;animation:spin 120s linear infinite}
-.ringd{transform-box:fill-box;transform-origin:center;animation:spin 180s linear infinite reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-.mist{animation:mist 42s ease-in-out infinite alternate}
-@keyframes mist{from{transform:translateX(-34px)}to{transform:translateX(38px)}}
-.mist2{animation:mist2 58s ease-in-out infinite alternate}
-@keyframes mist2{from{transform:translateX(40px)}to{transform:translateX(-46px)}}
-.pine{transform-box:fill-box;transform-origin:100% 0%;animation:pinesway 9s ease-in-out infinite alternate}
-@keyframes pinesway{from{transform:rotate(-.9deg)}to{transform:rotate(1deg)}}
-.sakura{transform-box:fill-box;transform-origin:0% 0%;animation:saksway 7s ease-in-out infinite alternate}
-@keyframes saksway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.2deg)}}
-.sam{transform-box:fill-box;transform-origin:50% 100%;animation:samb 6.5s ease-in-out infinite}
-@keyframes samb{50%{transform:scaleY(1.012)}}
-.sleeve{transform-box:fill-box;transform-origin:50% 0%;animation:sleeve 5.5s ease-in-out infinite alternate}
-@keyframes sleeve{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
-.flock{animation:flock 75s linear infinite}
-@keyframes flock{0%{transform:translate(0,0)}100%{transform:translate(-1420px,26px)}}
+.mist{animation:mist 44s ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-26px)}to{transform:translateX(32px)}}
+.branch{transform-box:fill-box;transform-origin:100% 0%;animation:brsway 8s ease-in-out infinite alternate}
+@keyframes brsway{from{transform:rotate(-1deg)}to{transform:rotate(1.1deg)}}
+.flock{animation:flock 80s linear infinite}
+@keyframes flock{0%{transform:translate(0,0)}100%{transform:translate(-1420px,22px)}}
 """)
 
-    far = mountain_fn(342, [(180, 96, 260), (470, 58, 200), (760, 40, 180), (1020, 86, 250)])
-    mid = mountain_fn(354, [(90, 58, 220), (380, 40, 210), (690, 30, 190), (1140, 66, 240)])
-    ground = lambda x: (388 - 0.03 * x - 6 * math.sin(x / 210 + .6) - 2.5 * math.sin(x / 64))
-
     s.defs.append(
-        f'<linearGradient id="sky" x1="0" y1="0" x2="0" y2="{H}" gradientUnits="userSpaceOnUse">'
-        f'{stops([(0, "#F8F3E9"), (.45, "#F2EAD9"), (.78, "#EADDC3"), (1, "#E3D4B6")])}</linearGradient>'
-        f'<radialGradient id="sunfill" cx=".42" cy=".4" r=".65">'
-        f'<stop offset="0" stop-color="#EDDCB6"/><stop offset=".62" stop-color="#D3B77E"/>'
-        f'<stop offset="1" stop-color="#BE9F60"/></radialGradient>'
-        f'<radialGradient id="sunglow"><stop offset="0" stop-color="{GOLD_LIGHT}" stop-opacity=".55"/>'
-        f'<stop offset=".55" stop-color="{GOLD}" stop-opacity=".18"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>'
+        f'<linearGradient id="bg" x1="0" y1="0" x2="0" y2="{H}" gradientUnits="userSpaceOnUse">'
+        f'{stops([(0, "#F8F2E7"), (.42, "#F2E8D6"), (.78, "#EADCC3"), (1, "#E1CFB0")])}</linearGradient>'
+        f'<radialGradient id="warm"><stop offset="0" stop-color="{ROSE}" stop-opacity=".32"/>'
+        f'<stop offset=".55" stop-color="{GOLD_LIGHT}" stop-opacity=".18"/>'
+        f'<stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>'
         f'<radialGradient id="mistg"><stop offset="0" stop-color="{IVORY}" stop-opacity=".95"/>'
-        f'<stop offset=".6" stop-color="{IVORY}" stop-opacity=".55"/><stop offset="1" stop-color="{IVORY}" stop-opacity="0"/></radialGradient>'
+        f'<stop offset=".6" stop-color="{IVORY}" stop-opacity=".55"/>'
+        f'<stop offset="1" stop-color="{IVORY}" stop-opacity="0"/></radialGradient>'
         f'<linearGradient id="ground" x1="0" y1="{ground(0):.0f}" x2="0" y2="{H}" gradientUnits="userSpaceOnUse">'
-        f'{stops([(0, "#D8C49D"), (.6, "#C4AB7E"), (1, "#B29465")])}</linearGradient>'
-        f'<linearGradient id="ridgeGold" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="{GOLD}" stop-opacity="0"/><stop offset=".5" stop-color="{GOLD}" stop-opacity=".55"/>'
-        f'<stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></linearGradient>'
+        f'{stops([(0, "#DCC8A5"), (.6, "#C9B08A"), (1, "#B99B72")])}</linearGradient>'
+        f'<linearGradient id="archfade" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0" stop-color="{GOLD}" stop-opacity="0"/>'
+        f'<stop offset=".75" stop-color="{GOLD_DEEP}" stop-opacity=".16"/>'
+        f'<stop offset="1" stop-color="{ESPRESSO}" stop-opacity=".32"/></linearGradient>'
         f'<clipPath id="frame"><rect width="{W}" height="{H}" rx="18"/></clipPath>'
+        f'<clipPath id="arch"><path d="{arch}"/></clipPath>'
     )
 
     s.add('<g clip-path="url(#frame)">')
-    s.add(f'<rect width="{W}" height="{H}" fill="url(#sky)"/>')
+    s.add(f'<rect width="{W}" height="{H}" fill="url(#bg)"/>')
+    # paper grain
+    s.add(grain(7, 150, 0, W, 0, H, GOLD_DEEP, .26, .8))
+    # soft enso brush ring behind the name
+    s.add(f'<circle cx="356" cy="252" r="178" fill="none" stroke="{GOLD_DEEP}" stroke-opacity=".13" '
+          f'stroke-width="13" stroke-linecap="round" stroke-dasharray="870 260" transform="rotate(-58 356 252)"/>')
+    s.add(f'<circle cx="356" cy="252" r="192" fill="none" stroke="{CRIMSON}" stroke-opacity=".1" stroke-width="1.2"/>')
+    # faint hemp-leaf lattice at the left edge
+    for ax, ay in ((52, 86), (112, 86), (172, 86), (52, 150), (112, 150), (52, 426), (112, 426), (172, 426)):
+        s.add(asanoha(ax, ay, 26, GOLD_DEEP, .16, 1))
+    s.add(seigaiha(-20, 830, 552, 34, 4, GOLD_DEEP, .16, 1.1))
 
-    # sun with a soft glow and two slow fine rings
-    s.add(f'<circle class="glow" cx="{sun_x}" cy="{sun_y}" r="235" fill="url(#sunglow)"/>')
-    s.add(f'<circle class="sun" cx="{sun_x}" cy="{sun_y}" r="{sun_r}" fill="url(#sunfill)"/>')
-    s.add(f'<circle class="ringr" cx="{sun_x}" cy="{sun_y}" r="{sun_r + 34}" fill="none" stroke="{GOLD}" '
-          f'stroke-opacity=".42" stroke-width="1.1" stroke-dasharray="2 13" stroke-linecap="round"/>')
-    s.add(f'<circle class="ringd" cx="{sun_x}" cy="{sun_y}" r="{sun_r + 52}" fill="none" stroke="{BROWN}" '
-          f'stroke-opacity=".22" stroke-width="1"/>')
-
-    # far mountains, mist, mid mountains
-    s.add(f'<path d="{ridge(far, 372)}" fill="#DAC8A6" opacity=".88"/>')
-    s.add(f'<path d="{ridge_line(far)}" fill="none" stroke="{GOLD}" stroke-width="1.2" stroke-opacity=".35"/>')
-    s.add(f'<g class="mist"><ellipse cx="330" cy="342" rx="300" ry="26" fill="url(#mistg)"/>'
-          f'<ellipse cx="900" cy="352" rx="360" ry="24" fill="url(#mistg)"/></g>')
-    s.add(f'<path d="{ridge(mid, 380)}" fill="#C6AD84" opacity=".86"/>')
-    s.add(f'<path d="{ridge_line(mid)}" fill="none" stroke="{GOLD_DEEP}" stroke-width="1.1" stroke-opacity=".3"/>')
-    s.add(f'<g class="mist2"><ellipse cx="620" cy="350" rx="420" ry="22" fill="url(#mistg)"/>'
-          f'<ellipse cx="150" cy="368" rx="250" ry="18" fill="url(#mistg)"/>'
-          f'<ellipse cx="1110" cy="362" rx="230" ry="18" fill="url(#mistg)"/></g>')
-
-    # warm earth plain
-    s.add(f'<path d="{ridge(ground, H)}" fill="url(#ground)"/>')
-    s.add(f'<path d="{ridge_line(ground)}" fill="none" stroke="#EADBB9" stroke-width="1.6" stroke-opacity=".65"/>')
-
-    # field contour lines and terraces on the earth
-    contours = [
-        "M-10 404 C 150 388 300 404 470 398 C 640 392 800 382 980 380 C 1080 379 1150 372 1210 366",
-        "M-10 422 C 130 408 285 422 455 416 C 640 409 800 400 1000 397 C 1090 396 1160 390 1210 384",
-        "M-10 442 C 160 430 310 442 480 436 C 650 430 830 420 1020 417 C 1110 416 1170 412 1210 408",
-        "M640 460 C 700 436 830 428 980 428 C 1080 428 1150 422 1210 414",
-    ]
-    s.add(f'<g fill="none" stroke="{GOLD_DEEP}" stroke-opacity=".34" stroke-width="1.05">'
-          + "".join(f'<path d="{d}"/>' for d in contours) + "</g>")
-    # small grass tufts on the right ridge
-    rng = random.Random(21)
-    tufts = []
-    for _ in range(26):
-        x = rng.uniform(700, 1195)
-        y = ground(x) + rng.uniform(1, 4)
-        h = rng.uniform(4, 9)
-        tufts.append(f'M{x:.0f} {y:.1f} q-1.5 {-h / 2:.1f} -3 {-h:.1f} M{x:.0f} {y:.1f} q1 {-h / 2:.1f} 2.5 {-h:.1f}')
-    s.add(f'<path d="{" ".join(tufts)}" fill="none" stroke="{BROWN}" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/>')
-
-    # torii and tiny pines on the left field
-    s.add(f'<g opacity=".82">{torii(252, 392, 0.86, BROWN)}</g>')
-    s.add(f'<g fill="{BROWN}" opacity=".78">'
-          '<path d="M316 390 L310 368 L316 376 L321 366 L327 390 Z"/>'
-          '<path d="M186 392 L181 374 L186 380 L190 372 L195 392 Z"/>'
-          '<path d="M344 388 L340 372 L344 377 L348 370 L352 388 Z"/></g>')
-
-    # drifting gold particles
-    parts = []
-    for i in range(22):
-        x = rng.uniform(40, 1140)
-        y = rng.uniform(150, 430)
-        r = rng.uniform(0.9, 2.0)
-        cls = "pa" if i % 2 else "pb"
-        parts.append(f'<circle class="{cls}" cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" style="animation-delay:-{rng.uniform(0, 18):.1f}s"/>')
-    s.add(f'<g fill="{GOLD}" opacity=".62">' + "".join(parts) + "</g>")
-
-    # birds in the distance
+    # distant mountains and mist at the bottom
+    s.add(f'<path d="{ridge(far, H, -10, 840)}" fill="{TEAL}" opacity=".26"/>')
+    s.add(f'<g class="mist"><ellipse cx="300" cy="472" rx="320" ry="24" fill="url(#mistg)"/>'
+          f'<ellipse cx="700" cy="480" rx="260" ry="20" fill="url(#mistg)"/></g>')
+    s.add(f'<path d="{ridge(near, H, -10, 840)}" fill="{TEAL}" opacity=".36"/>')
+    s.add(f'<g class="mist"><ellipse cx="470" cy="500" rx="380" ry="18" fill="url(#mistg)"/></g>')
+    s.add(f'<path d="{ridge(ground, H, -10, 845)}" fill="url(#ground)"/>')
+    s.add(f'<path d="{ridge_line(ground, 0, 840)}" fill="none" stroke="{GOLD_LIGHT}" stroke-width="1.4" stroke-opacity=".6"/>')
+    s.add(f'<g fill="none" stroke="{GOLD_DEEP}" stroke-opacity=".32" stroke-width="1">'
+          '<path d="M-10 540 C 160 520 330 532 500 524 C 660 516 760 508 845 504"/>'
+          '<path d="M-10 552 C 150 536 340 548 520 540"/></g>')
+    # small torii on the left ridge and a few birds
+    s.add(f'<g opacity=".82">{torii(176, 508, 0.72, BROWN)}</g>')
     birds = []
-    for bx, by, sc, d in ((0, 0, 1.0, 0), (24, 9, .85, -.35), (44, -5, .78, -.7), (62, 11, .7, -.2)):
+    for bx, by, sc, d in ((0, 0, .95, 0), (24, 9, .82, -.35), (44, -5, .75, -.7), (62, 11, .68, -.2)):
         birds.append(f'<g transform="translate({bx} {by}) scale({sc})">'
                      f'<path class="flap" d="M-9 0 Q-4.5 -6 0 0 Q4.5 -6 9 0" fill="none" stroke="{BROWN}" '
                      f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:{d}s"/></g>')
-    s.add(f'<g class="flock" style="animation-delay:-28s"><g transform="translate(1310 146)" opacity=".72">'
+    s.add(f'<g class="flock" style="animation-delay:-30s"><g transform="translate(1310 150)" opacity=".6">'
           + "".join(birds) + "</g></g>")
 
-    # pine branch from the top-right corner
-    pine = [f'<g fill="none" stroke="{ESPRESSO}" stroke-linecap="round">'
-            '<path d="M1220 6 C1160 26 1110 34 1052 62" stroke-width="7" stroke-opacity=".9"/>'
-            '<path d="M1140 30 C1106 24 1084 34 1058 30" stroke-width="3.4" stroke-opacity=".9"/>'
-            '<path d="M1100 44 C1082 56 1066 70 1034 74" stroke-width="3.2" stroke-opacity=".9"/>'
-            '<path d="M1170 18 C1150 46 1132 62 1100 82" stroke-width="2.8" stroke-opacity=".9"/></g>']
-    for cx, cy, r, rot in ((1052, 64, 30, 196), (1058, 30, 28, 178), (1034, 76, 30, 200),
-                           (1100, 84, 24, 210), (1186, 16, 30, 164)):
-        pine.append(pine_cluster(cx, cy, r, n=13, spread=122, rot=rot))
-    s.add('<g class="pine">' + "".join(pine) + "</g>")
+    # the uploaded painting in an arched golden window
+    s.add(f'<circle class="glow" cx="{AX + AW / 2}" cy="280" r="300" fill="url(#warm)"/>')
+    s.add(f'<rect x="{AX - 12}" y="{AY - 6}" width="{AW + 24}" height="{AH + 14}" rx="174" fill="{ESPRESSO}" opacity=".12"/>')
+    s.add(f'<image href="{PHOTO_URI}" x="{AX}" y="{AY}" width="{AW}" height="{AH}" '
+          f'preserveAspectRatio="xMidYMid slice" clip-path="url(#arch)"/>')
+    s.add(f'<g clip-path="url(#arch)"><rect x="{AX}" y="{AY + AH - 150}" width="{AW}" height="150" fill="url(#archfade)"/></g>')
+    s.add(f'<path d="{arch}" fill="none" stroke="{ESPRESSO}" stroke-opacity=".35" stroke-width="6"/>')
+    s.add(f'<path d="{arch}" fill="none" stroke="{GOLD}" stroke-width="3.2"/>')
+    s.add(f'<path d="M{AX - 7} 544 V205 A{AW / 2 + 7} 183 0 0 1 {AX + AW + 7} 205 V544 Z" fill="none" '
+          f'stroke="{GOLD_DEEP}" stroke-opacity=".75" stroke-width="1.3"/>')
+    s.add(f'<path d="M{AX - 14} 548 V205 A{AW / 2 + 14} 190 0 0 1 {AX + AW + 14} 205 V548 Z" fill="none" '
+          f'stroke="{GOLD}" stroke-opacity=".45" stroke-width="1"/>')
+    # little gold corner ornaments on the window base
+    s.add(f'<path d="M{AX - 14} 536 h18 M{AX - 14} 536 v-18 M{AX + AW + 14} 536 h-18 M{AX + AW + 14} 536 v-18" '
+          f'fill="none" stroke="{GOLD_DEEP}" stroke-width="1.6" stroke-linecap="round"/>')
+    s.add(f'<circle cx="{AX - 5}" cy="548" r="2" fill="{CRIMSON}"/><circle cx="{AX + AW + 5}" cy="548" r="2" fill="{CRIMSON}"/>')
 
-    # samurai silhouette on the ridge, facing the sun
-    gx = 958
-    s.add(f'<ellipse cx="{gx}" cy="{ground(gx) + 2:.1f}" rx="34" ry="4.5" fill="{ESPRESSO}" opacity=".18"/>')
-    s.add(samurai(gx, ground(gx) + 1.5, 1.12))
+    # crimson maple branch reaching left from the window
+    br = [f'<g fill="none" stroke="{BROWN}" stroke-linecap="round">'
+          f'<path d="M{AX + 4} 126 C 800 110 756 120 706 96" stroke-width="4.2"/>'
+          f'<path d="M780 112 C 762 96 746 88 724 84" stroke-width="2.4"/>'
+          f'<path d="M744 118 C 732 132 718 142 700 146" stroke-width="2.2"/></g>']
+    for lx, ly, ls, lr, lc in ((706, 96, 1.05, -24, CRIMSON), (724, 84, .85, 18, CRIMSON_DEEP),
+                               (700, 146, .8, 42, ROSE), (760, 106, .7, -8, CRIMSON)):
+        br.append(f'<g transform="translate({lx} {ly}) rotate({lr}) scale({ls})" fill="{lc}">'
+                  f'<path d="M0 -10 L2.2 -4.4 L7 -6.8 L4.6 -2 L9.8 0 L4.6 1.4 L6.6 5.6 L2.2 3.6 L0 9.6 '
+                  f'L-2.2 3.6 L-6.6 5.6 L-4.6 1.4 L-9.8 0 L-4.6 -2 L-7 -6.8 L-2.2 -4.4 Z"/></g>')
+    s.add('<g class="branch">' + "".join(br) + "</g>")
 
-    # sakura branch from the top-left corner (kept above the name)
-    sak = ['<g fill="none" stroke="#6B5644" stroke-linecap="round">'
-           '<path d="M-8 14 C36 22 74 28 118 46" stroke-width="4.6"/>'
-           '<path d="M50 26 C62 42 72 52 76 66" stroke-width="2.4"/>'
-           '<path d="M88 36 C100 28 112 24 126 24" stroke-width="2.4"/>'
-           '<path d="M28 21 C22 34 16 42 8 48" stroke-width="2.2"/></g>']
-    for bx, by, bs, br in ((118, 47, .58, 12), (126, 26, .5, 40), (76, 67, .52, 70), (8, 49, .46, 25),
-                           (52, 24, .4, 55), (98, 32, .42, 10), (144, 28, .36, 30)):
-        sak.append(sakura_blossom(bx, by, bs, br))
-    sak.append(f'<circle cx="118" cy="47" r="2" fill="{GOLD}"/>')
-    s.add('<g class="sakura">' + "".join(sak) + "</g>")
+    # falling maple leaves and gold dust
+    leaves = [(760, 150, "p1", -2, .8, 12), (690, 120, "p2", -8, .65, -30), (640, 320, "p3", -5, .7, 20),
+              (770, 400, "p4", -12, .75, 55), (560, 160, "p2", -15, .55, -12), (700, 250, "p1", -10, .6, 38),
+              (520, 430, "p3", -3, .6, -40), (800, 300, "p4", -6, .55, 15)]
+    s.add(leaves_layer([l for l in leaves if l[0] < 800], CRIMSON))
+    s.add(leaves_layer([(x, y + 6, c, d - 2, sc, r) for x, y, c, d, sc, r in leaves[:4]], CRIMSON_DEEP))
+    s.add(leaves_layer([(x + 22, y - 18, c, d - 4, sc, r) for x, y, c, d, sc, r in leaves[4:]], ROSE))
+    s.add(leaves_layer([(112, 200, "p1", -4, .6, 20), (200, 150, "p3", -12, .5, -25)], CRIMSON))
+    rng = random.Random(13)
+    parts = []
+    for i in range(20):
+        x, y = rng.uniform(40, 810), rng.uniform(170, 520)
+        parts.append(f'<circle class="{"pa" if i % 2 else "pb"}" cx="{x:.0f}" cy="{y:.0f}" '
+                     f'r="{rng.uniform(.8, 1.9):.1f}" style="animation-delay:-{rng.uniform(0, 18):.1f}s"/>')
+    s.add(f'<g fill="{GOLD}" opacity=".58">' + "".join(parts) + "</g>")
 
-    # falling petals: a few near the sakura, a small drift across the sun side
-    p = [(118, 60, "p1", -1.5, 1.0), (86, 76, "p2", -7, .85), (132, 38, "p3", -11, .9),
-         (206, 86, "p4", -4, .8), (266, 118, "p1", -9.5, .7),
-         (760, 108, "p3", -6, .8), (1120, 120, "p2", -3, .9), (1158, 168, "p4", -12, .8),
-         (1060, 210, "p1", -14, .75), (680, 190, "p2", -16, .7), (890, 300, "p4", -8, .65)]
-    s.add(petals_layer(p, "#D6B3A5"))
-
-    # name, seal and role
+    # text block
+    s.add('<g class="in" style="animation-delay:.12s">' + emblem(86, 126, 21) + "</g>")
+    s.add('<g class="in" style="animation-delay:.2s">'
+          f'<path d="M126 126 H360" stroke="{GOLD}" stroke-opacity=".6" stroke-width="1"/>'
+          f'<circle cx="366" cy="126" r="2.4" fill="{CRIMSON}"/></g>')
     name = "HITESH_CHOW"
-    nx, ny, nsize, ntrack = 72, 186, 62, 4.0
+    nx, ny, nsize, ntrack = 74, 256, 64, 4.2
     nw = s.text_width("mincho", name, nsize, ntrack)
-    s.add('<g class="in" style="animation-delay:.18s">'
+    s.add('<g class="in" style="animation-delay:.3s">'
           + s.text("mincho", name, nx, ny, nsize, fill=ESPRESSO, tracking=ntrack) + "</g>")
-    # small seal after the name
-    sx = nx + nw + 20
+    sx = nx + nw + 22
+    s.add('<g class="in" style="animation-delay:.62s">'
+          f'<rect x="{sx:.1f}" y="{ny - 36}" width="32" height="32" rx="5" fill="{CRIMSON}"/>'
+          f'<rect x="{sx + 3.5:.1f}" y="{ny - 32.5}" width="25" height="25" rx="3" fill="none" stroke="{IVORY}" stroke-opacity=".6" stroke-width="1"/>'
+          + s.text("mincho", "H", sx + 16, ny - 12, 22, fill=IVORY, anchor="middle") + "</g>")
     s.add('<g class="in" style="animation-delay:.5s">'
-          f'<rect x="{sx:.1f}" y="{ny - 34}" width="30" height="30" rx="5" fill="{RUST}"/>'
-          f'<rect x="{sx + 3.5:.1f}" y="{ny - 30.5}" width="23" height="23" rx="3" fill="none" stroke="{IVORY}" stroke-opacity=".55" stroke-width="1"/>'
-          + s.text("mincho", "H", sx + 15, ny - 11, 21, fill=IVORY, anchor="middle") + "</g>")
-    s.add('<g class="in" style="animation-delay:.42s">'
-          f'<path d="M{nx + 2:.1f} {ny + 20:.1f} H{nx + 66:.1f}" stroke="{GOLD}" stroke-width="1.6" stroke-linecap="round"/>'
-          + s.text("gothic", "Cybersecurity Engineer and Researcher", nx + 2, ny + 50, 20.5, fill="#5C4B39", tracking=1.5)
+          f'<path d="M{nx + 2:.1f} {ny + 22:.1f} H{nx + 150:.1f}" stroke="{GOLD}" stroke-width="1.6" stroke-linecap="round"/>'
+          f'<path d="M{nx + 162:.1f} {ny + 22:.1f} l5 -5 l5 5 l-5 5 Z" fill="{IVORY}" stroke="{GOLD_DEEP}" stroke-width="1.2"/>'
+          + s.text("gothic", "Cybersecurity Engineer and Researcher", nx + 2, ny + 58, 21, fill=CHARCOAL, tracking=1.6)
+          + "</g>")
+    # small red seal mark bottom-left of the text block
+    s.add('<g class="in" style="animation-delay:.7s">'
+          + sakura_blossom(nx + 12, ny + 96, .55, 12, .8)
+          + f'<path d="M{nx + 34} {ny + 96} H{nx + 118}" stroke="{CRIMSON}" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/>'
           + "</g>")
 
     s.add("</g>")
-    s.add(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="17.5" fill="none" stroke="#D5C3A1"/>')
-    s.add(f'<rect x="7.5" y="7.5" width="{W - 15}" height="{H - 15}" rx="12" fill="none" stroke="{GOLD}" stroke-opacity=".28"/>')
+    s.add(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="17.5" fill="none" stroke="{GOLD}" stroke-opacity=".85" stroke-width="1.4"/>')
+    s.add(f'<rect x="8.5" y="8.5" width="{W - 17}" height="{H - 17}" rx="12" fill="none" stroke="{GOLD_DEEP}" stroke-opacity=".4" stroke-width="1"/>')
+    s.add(f'<path d="M10 34 V14 H30 M{W - 10} 34 V14 H{W - 30} M10 {H - 34} V{H - 14} H30 M{W - 10} {H - 34} V{H - 14} H{W - 30}" '
+          f'fill="none" stroke="{CRIMSON}" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round"/>')
     (OUT / "hero.svg").write_text(s.render())
     return "hero.svg"
 
@@ -511,7 +507,7 @@ def build_hero():
 # ---- DIVIDER ----------------------------------------------------------------
 def build_divider():
     W, H = 1200, 48
-    s = Svg(W, H, "Ornamental divider with a small sun, mountain and wave crest emblem")
+    s = Svg(W, H, "Ornamental divider with a small crimson sun, gold mountain and teal wave crest emblem")
     s.css_add(".ln{stroke-dasharray:1 1;animation:ln 1.6s cubic-bezier(.6,0,.2,1) both}"
               "@keyframes ln{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}"
               ".em{transform-box:fill-box;transform-origin:center;animation:em 6s ease-in-out infinite alternate}"
@@ -526,6 +522,8 @@ def build_divider():
     s.add(f'<path class="ln" d="M634 24 H1176" stroke="url(#dr)" stroke-width="1.1" pathLength="1"/>')
     s.add(f'<g class="em">{emblem(600, 24, 17)}</g>')
     s.add(f'<circle cx="578" cy="24" r="1.8" fill="{GOLD}"/><circle cx="622" cy="24" r="1.8" fill="{GOLD}"/>')
+    s.add(f'<path d="M540 24 l4 -4 l4 4 l-4 4 Z" fill="{CRIMSON}" opacity=".85"/>'
+          f'<path d="M648 24 l4 -4 l4 4 l-4 4 Z" fill="{CRIMSON}" opacity=".85"/>')
     (OUT / "divider.svg").write_text(s.render())
     return "divider.svg"
 
@@ -548,8 +546,8 @@ def build_heading(key, title):
           + s.text("mincho", title, 50, 43, 30, fill=ESPRESSO, tracking=3.2) + "</g>")
     lx = 50 + tw + 26
     s.add(f'<path class="ln" d="M{lx:.1f} 34 H{W - 26}" stroke="url(#hl)" stroke-width="1.3" pathLength="1"/>')
-    s.add(f'<path d="M{lx:.1f} 34 l5 -5 l5 5 l-5 5 Z" fill="{IVORY}" stroke="{GOLD}" stroke-width="1.2"/>')
-    s.add(f'<circle cx="{W - 26}" cy="34" r="2" fill="{GOLD}"/>')
+    s.add(f'<path d="M{lx:.1f} 34 l5 -5 l5 5 l-5 5 Z" fill="{IVORY}" stroke="{CRIMSON}" stroke-width="1.3"/>')
+    s.add(f'<path d="M{W - 34} 34 l4 -4 l4 4 l-4 4 Z" fill="{GOLD}" opacity=".8"/>')
     (OUT / f"h-{key}.svg").write_text(s.render())
     return f"h-{key}.svg"
 
@@ -572,10 +570,12 @@ def build_pill(key, label, index):
     W = int(round(pad + isz + gap + tw + pad)) + 1
     s.w = W
     s.add('<g class="in">')
-    s.add(f'<rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="{H / 2 - .75}" fill="#F8F3EA"/>')
+    s.add(f'<rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="{H / 2 - .75}" fill="#F9F3E7"/>')
+    s.add(f'<rect x="2.6" y="2.6" width="{W - 5.2}" height="{H - 5.2}" rx="{H / 2 - 2.6}" fill="none" '
+          f'stroke="{GOLD}" stroke-opacity=".35" stroke-width=".8"/>')
     s.add(f'<rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="{H / 2 - .75}" fill="none" '
-          f'stroke="{GOLD}" stroke-opacity=".75" stroke-width="1.3"/>')
-    s.add(f'<circle cx="{pad - 6}" cy="{H / 2}" r="1.7" fill="{GOLD}"/>')
+          f'stroke="{GOLD}" stroke-opacity=".85" stroke-width="1.3"/>')
+    s.add(f'<circle cx="{pad - 6}" cy="{H / 2}" r="1.8" fill="{CRIMSON}"/>')
     s.add(s.icon(key, pad + 3, (H - isz) / 2, isz, ESPRESSO))
     s.add(s.text("mono", label, pad + 3 + isz + gap - 2, H / 2 + 4.4, fs, fill=ESPRESSO, tracking=0.5))
     s.add("</g>")
@@ -607,15 +607,17 @@ def card_shell(title, subtitle, version, desc, art):
     s.css_add(CARD_CSS + "@keyframes in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}"
               ".in{animation:in .9s cubic-bezier(.2,.7,.2,1) both}")
     s.defs.append(
-        f'<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF7EF"/>'
+        f'<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6EC"/>'
         f'<stop offset="1" stop-color="{IVORY}"/></linearGradient>'
         f'<clipPath id="card"><rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16"/></clipPath>'
         f'<clipPath id="bandclip"><rect x=".5" y=".5" width="{W - 1}" height="{band}" rx="16"/>'
         f'<rect x=".5" y="{band - 18}" width="{W - 1}" height="18.5"/></clipPath>')
     s.add(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="url(#panel)"/>')
     s.add(f'<g clip-path="url(#bandclip)">{art}</g>')
-    s.add(f'<path d="M0 {band}.5 H{W}" stroke="#D8C8A8" stroke-width="1"/>')
-    s.add(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="#D8C8A8"/>')
+    s.add(f'<path d="M0 {band}.5 H{W}" stroke="{GOLD}" stroke-opacity=".55" stroke-width="1"/>')
+    s.add(f'<path d="M0 {band + 4}.5 H{W}" stroke="{GOLD}" stroke-opacity=".2" stroke-width=".8"/>')
+    s.add(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="{GOLD}" stroke-opacity=".75" stroke-width="1.2"/>')
+    s.add(f'<rect x="5.5" y="5.5" width="{W - 11}" height="{H - 11}" rx="12" fill="none" stroke="{GOLD_DEEP}" stroke-opacity=".22" stroke-width=".8"/>')
 
     # title
     s.add('<g class="in" style="animation-delay:.15s">'
@@ -626,8 +628,8 @@ def card_shell(title, subtitle, version, desc, art):
     pw = vtw + 26
     px = W - 30 - pw
     s.add('<g class="in" style="animation-delay:.28s">'
-          f'<rect x="{px:.1f}" y="{band + 24}" width="{pw:.1f}" height="26" rx="13" fill="{IVORY}" stroke="{GOLD}" stroke-opacity=".8" stroke-width="1.1"/>'
-          f'<circle cx="{px + 12:.1f}" cy="{band + 37}" r="2" fill="{GOLD_DEEP}"/>'
+          f'<rect x="{px:.1f}" y="{band + 24}" width="{pw:.1f}" height="26" rx="13" fill="{IVORY}" stroke="{GOLD}" stroke-opacity=".85" stroke-width="1.1"/>'
+          f'<circle cx="{px + 12:.1f}" cy="{band + 37}" r="2.1" fill="{CRIMSON}"/>'
           + s.text("mono", version, px + 19, band + 41.3, vfs, fill=BROWN, tracking=0.5) + "</g>")
     # subtitle
     s.add('<g class="in" style="animation-delay:.24s">'
@@ -639,20 +641,19 @@ def card_shell(title, subtitle, version, desc, art):
                     for i, ln in enumerate(lines)) + "</g>")
     # small gold corner ticks in the band
     ticks = (f'<path d="M18 18 h14 M18 18 v14 M{W - 18} 18 h-14 M{W - 18} 18 v14" fill="none" '
-             f'stroke="{GOLD}" stroke-opacity=".75" stroke-width="1.3" stroke-linecap="round"/>')
+             f'stroke="{GOLD_DEEP}" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round"/>')
     s.add(ticks)
     return s
 
 
 def build_reconx():
     W, band = CARD_W, BAND
-    cx, cy = 435, 76
-    art = []
-    art.append(f'<rect width="{W}" height="{band}" fill="#F7F1E5"/>')
-    art.append(f'<rect width="{W}" height="{band}" fill="url(#rxbg)"/>')
-    # sun disc behind the map
-    art.append(f'<circle cx="{cx}" cy="{cy}" r="62" fill="{GOLD}" opacity=".16"/>')
-    art.append(f'<circle cx="{cx}" cy="{cy}" r="44" fill="{GOLD}" opacity=".14"/>')
+    cx, cy = 432, 76
+    art = [f'<rect width="{W}" height="{band}" fill="url(#rxbg)"/>', grain(31, 110, 0, W, 0, band, GOLD_DEEP, .3, .8)]
+    # crimson sun behind the map
+    art.append(f'<circle cx="{cx}" cy="{cy}" r="64" fill="{CRIMSON}" opacity=".14"/>')
+    art.append(f'<circle cx="{cx}" cy="{cy}" r="64" fill="none" stroke="{CRIMSON}" stroke-opacity=".4" stroke-width="1.2"/>')
+    art.append(f'<circle class="pulse" cx="{cx}" cy="{cy}" r="74" fill="{GOLD}" opacity=".2"/>')
     # topographic contour loops
     for k in range(6):
         rx = 26 + k * 19
@@ -664,32 +665,40 @@ def build_reconx():
             px = cx + math.cos(a) * rx * wob + k * 2.2
             py = cy + math.sin(a) * ry * wob * 0.86
             pts.append(f"{'M' if i == 0 else 'L'}{px:.1f} {py:.1f}")
-        art.append(f'<path d="{" ".join(pts)} Z" fill="none" stroke="{GOLD_DEEP}" stroke-opacity="{0.5 - k * 0.05:.2f}" stroke-width="1"/>')
-    # faint grid marks / scale
-    art.append(f'<g stroke="{BROWN}" stroke-opacity=".4" stroke-width="1">'
+        col = TEAL if k in (1, 4) else GOLD_DEEP
+        art.append(f'<path d="{" ".join(pts)} Z" fill="none" stroke="{col}" stroke-opacity="{0.58 - k * 0.055:.2f}" stroke-width="1"/>')
+    # scale marks and grid
+    art.append(f'<g stroke="{BROWN}" stroke-opacity=".5" stroke-width="1">'
                '<path d="M34 114 H116 M34 109 V119 M58 111 V117 M82 111 V117 M106 109 V119"/>'
                '<path d="M30 132 H72" stroke-dasharray="2 4"/></g>')
-    art.append(f'<circle cx="34" cy="114" r="2.2" fill="{BROWN}"/>')
+    art.append(f'<circle cx="34" cy="114" r="2.2" fill="{CRIMSON}"/>')
+    art.append(seigaiha(4, 120, 148, 18, 2, TEAL, .28, .9))
+    # little compass rose
+    art.append(f'<g transform="translate(556 38)"><circle r="11" fill="none" stroke="{GOLD_DEEP}" stroke-opacity=".7" stroke-width="1"/>'
+               f'<path d="M0 -11 L2.6 -2.6 L11 0 L2.6 2.6 L0 11 L-2.6 2.6 L-11 0 L-2.6 -2.6 Z" fill="{GOLD}" opacity=".8"/>'
+               f'<circle r="1.8" fill="{CRIMSON}"/></g>')
     # network nodes and links
     nodes = [(300, 84), (340, 46), (392, 68), (418, 44), (462, 58), (510, 88),
-             (478, 112), (420, 104), (362, 104), (446, 82), (556, 60)]
+             (478, 112), (420, 104), (362, 104), (446, 82), (540, 122)]
     edges = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 0),
              (2, 7), (7, 9), (9, 4), (5, 10), (9, 6), (2, 9)]
-    for a, b in edges:
+    for i, (a, b) in enumerate(edges):
         x1, y1 = nodes[a]
         x2, y2 = nodes[b]
-        art.append(f'<path class="dash" d="M{x1} {y1} L{x2} {y2}" stroke="{BROWN}" stroke-opacity=".55" stroke-width="1.05"/>')
+        col = TEAL if i % 4 == 3 else BROWN
+        art.append(f'<path class="dash" d="M{x1} {y1} L{x2} {y2}" stroke="{col}" stroke-opacity=".6" stroke-width="1.05"/>')
     for i, (x, y) in enumerate(nodes):
-        accent = i in (4, 9)
-        art.append(f'<circle cx="{x}" cy="{y}" r="{4.6 if accent else 3.4}" fill="{"#B89A5A" if accent else ESPRESSO}"/>')
+        accent = i == 4
+        crimson = i in (2, 7)
+        fill = CRIMSON if crimson else (GOLD_DEEP if accent else ESPRESSO)
+        art.append(f'<circle cx="{x}" cy="{y}" r="{4.8 if accent or crimson else 3.4}" fill="{fill}"/>')
         if i in (4, 9, 2, 5):
-            art.append(f'<circle class="rp" cx="{x}" cy="{y}" r="11" stroke="{GOLD}" stroke-width="1.1" '
+            art.append(f'<circle class="rp" cx="{x}" cy="{y}" r="11" stroke="{CRIMSON if crimson else GOLD}" stroke-width="1.1" '
                        f'style="animation-delay:-{i * 1.3:.1f}s"/>')
-    # small crosshair marks
-    for x, y in ((268, 44), (570, 108), (316, 128)):
-        art.append(f'<path d="M{x - 4} {y} H{x + 4} M{x} {y - 4} V{y + 4}" stroke="{GOLD_DEEP}" stroke-opacity=".6" stroke-width="1"/>')
+    for x, y in ((270, 44), (566, 96), (316, 128)):
+        art.append(f'<path d="M{x - 4} {y} H{x + 4} M{x} {y - 4} V{y + 4}" stroke="{GOLD_DEEP}" stroke-opacity=".65" stroke-width="1"/>')
     art.append(f'<defs><linearGradient id="rxbg" x1="0" y1="0" x2="1" y2="1">'
-               f'<stop offset="0" stop-color="#FBF6EC"/><stop offset="1" stop-color="#EFE4CE"/></linearGradient></defs>')
+               f'<stop offset="0" stop-color="#FAF4E9"/><stop offset="1" stop-color="#EBDCC3"/></linearGradient></defs>')
     s = card_shell("RECONX", "Authorized Reconnaissance Framework", "v0.3.0",
                    "Scope-enforced reconnaissance and web security assessment framework with an "
                    "attack-surface graph.", "".join(art))
@@ -704,8 +713,9 @@ def hex_points(cx, cy, r):
 
 def build_honeytrace():
     W, band = CARD_W, BAND
-    art = []
-    art.append(f'<rect width="{W}" height="{band}" fill="url(#htbg)"/>')
+    art = [f'<rect width="{W}" height="{band}" fill="url(#htbg)"/>', grain(37, 110, 0, W, 0, band, GOLD_DEEP, .3, .8)]
+    # soft crimson sun wash behind the honeycomb
+    art.append(f'<circle cx="436" cy="76" r="72" fill="{ROSE}" opacity=".12"/>')
     cx, cy, hr = 430, 78, 26
     cells = []
     for q in range(-2, 3):
@@ -719,26 +729,29 @@ def build_honeytrace():
             if not (290 < hx < 575 and 12 < hy < band - 12):
                 continue
             cells.append((q, r, hx, hy))
-    fills = {(-1, 0): "#E8D5AE", (1, 0): "#E3CDA1", (0, -1): "#EAD9B6", (0, 1): "#DCC497",
-             (-1, -1): "#EDE0C3", (1, 1): "#EFE3C8", (-2, 1): "#F0E5CD", (2, -1): "#F0E5CD",
-             (-1, 2): "#F1E7D1"}
+    fills = {(-1, 0): "#E9CE98", (1, 0): "#E4C489", (0, -1): "#EDD7AC", (0, 1): "#DDBD85",
+             (-1, -1): "#F0E2C5", (1, 1): "#F1E5CA", (-2, 1): "#F3E9D2", (2, -1): "#F3E9D2",
+             (-1, 2): "#F4EBD6"}
     for q, r, hx, hy in cells:
-        fill = fills.get((q, r), "none")
-        op = ".9" if fill != "none" else ".55"
+        if (q, r) == (1, 0):
+            fill, op = "url(#hxred)", "1"
+        elif (q, r) == (-1, 0):
+            fill, op = "url(#hexg)", "1"
+        else:
+            fill, op = fills.get((q, r), "none"), (".9" if (q, r) in fills else ".55")
         art.append(f'<polygon points="{hex_points(hx, hy, hr - 2.2)}" fill="{fill}" fill-opacity="{op}" '
-                   f'stroke="{GOLD_DEEP}" stroke-opacity=".55" stroke-width="1.05"/>')
-    # central glowing cell
+                   f'stroke="{GOLD_DEEP}" stroke-opacity=".58" stroke-width="1.05"/>')
     art.append(f'<circle cx="{cx}" cy="{cy}" r="{hr + 12}" fill="{GOLD}" opacity=".2" class="pulse"/>')
     art.append(f'<polygon points="{hex_points(cx, cy, hr - 2.2)}" fill="url(#hexg)"/>')
     art.append(f'<polygon points="{hex_points(cx, cy, hr - 2.2)}" fill="none" stroke="{GOLD_DEEP}" stroke-width="1.3"/>')
-    art.append(f'<polygon points="{hex_points(cx, cy, hr - 10)}" fill="none" stroke="{IVORY}" stroke-opacity=".6" stroke-width="1"/>')
-    # honeycomb glow hexes on the left
+    art.append(f'<polygon points="{hex_points(cx, cy, hr - 10)}" fill="none" stroke="{IVORY}" stroke-opacity=".65" stroke-width="1"/>')
     for hx, hy, sz, d in ((70, 46, 22, -1), (98, 84, 16, -3), (48, 108, 14, -5)):
         art.append(f'<polygon class="hex" style="animation-delay:{d}s" points="{hex_points(hx, hy, sz)}" '
-                   f'fill="none" stroke="{GOLD}" stroke-opacity=".6" stroke-width="1.2"/>')
+                   f'fill="none" stroke="{GOLD_DEEP}" stroke-opacity=".55" stroke-width="1.2"/>')
+    art.append(seigaiha(4, 150, 148, 18, 2, TEAL, .26, .9))
     # dotted flight path and a minimal bee
-    art.append(f'<path class="dash" d="M118 74 C 180 34 236 96 288 62" fill="none" stroke="{BROWN}" '
-               f'stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>')
+    art.append(f'<path class="dash" d="M118 74 C 180 34 236 96 288 62" fill="none" stroke="{CRIMSON}" '
+               f'stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>')
     bee = (f'<g transform="translate(212 66)"><g class="fly">'
            f'<ellipse cx="-5" cy="-8" rx="7" ry="4.2" fill="{IVORY}" stroke="{GOLD_DEEP}" stroke-width="1" transform="rotate(-24 -5 -8)"/>'
            f'<ellipse cx="5" cy="-8" rx="7" ry="4.2" fill="{IVORY}" stroke="{GOLD_DEEP}" stroke-width="1" transform="rotate(24 5 -8)"/>'
@@ -746,47 +759,55 @@ def build_honeytrace():
            f'<path d="M-3 -5.6 v11.2 M2 -5.4 v10.8" stroke="{GOLD_LIGHT}" stroke-width="1.7"/>'
            f'<circle cx="9.5" cy="0" r="4.2" fill="{ESPRESSO}"/>'
            f'<path d="M12 -2 L17 -5 M12 2 L17 5" stroke="{ESPRESSO}" stroke-width="1" stroke-linecap="round"/>'
-           f'<path d="M-6 6 L-9 11 L-4 7 Z" fill="{ESPRESSO}"/>'
-           f'</g></g>')
+           f'<path d="M-6 6 L-9 11 L-4 7 Z" fill="{ESPRESSO}"/></g></g>')
     art.append(bee)
-    art.append(f'<g stroke="{GOLD}" stroke-opacity=".45" stroke-width="1" fill="none">'
+    # drifting blossom petals
+    art.append(f'<g fill="{BLUSH}" opacity=".85">'
+               f'<path class="pt p2" d="M322 40 C326 37 329 41 326 45 C322 46 320 43 322 40Z" style="animation-delay:-3s"/>'
+               f'<path class="pt p3" d="M536 122 C540 119 543 123 540 127 C536 128 534 125 536 122Z" style="animation-delay:-8s"/></g>')
+    art.append(f'<g stroke="{GOLD_DEEP}" stroke-opacity=".5" stroke-width="1" fill="none">'
                f'<path d="M520 26 l10 0 M525 21 l0 10"/><path d="M292 120 l8 0 M296 116 l0 8"/></g>')
-    defs = (f'<linearGradient id="htbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF5E8"/>'
-            f'<stop offset="1" stop-color="#EFE2C7"/></linearGradient>'
-            f'<linearGradient id="hexg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9BF8C"/>'
-            f'<stop offset="1" stop-color="{GOLD}"/></linearGradient>')
-    s2 = card_shell("HONEYTRACE", "AI-Powered Honeypot & Defense Platform", "v1.0.0",
-                    "Adaptive deception and attacker-intelligence platform for defensive security monitoring.",
-                    defs + "".join(art))
-    (OUT / "repo-honeytrace.svg").write_text(s2.render())
+    defs = (f'<linearGradient id="htbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF5E9"/>'
+            f'<stop offset="1" stop-color="#EDDFC4"/></linearGradient>'
+            f'<linearGradient id="hexg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2C487"/>'
+            f'<stop offset="1" stop-color="#B8934F"/></linearGradient>'
+            f'<linearGradient id="hxred" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D37B76"/>'
+            f'<stop offset="1" stop-color="{CRIMSON}"/></linearGradient>')
+    s = card_shell("HONEYTRACE", "AI-Powered Honeypot & Defense Platform", "v1.0.0",
+                   "Adaptive deception and attacker-intelligence platform for defensive security monitoring.",
+                   defs + "".join(art))
+    (OUT / "repo-honeytrace.svg").write_text(s.render())
     return "repo-honeytrace.svg"
 
 
 def build_redfence():
     W, band = CARD_W, BAND
-    art = []
-    art.append(f'<rect width="{W}" height="{band}" fill="url(#rfbg)"/>')
     cx, cy = 430, 78
-    # faint radial rings
+    art = [f'<rect width="{W}" height="{band}" fill="url(#rfbg)"/>', grain(41, 110, 0, W, 0, band, GOLD_DEEP, .3, .8)]
+    # soft teal wash and rings behind the shield
+    art.append(f'<circle cx="{cx}" cy="{cy}" r="92" fill="{TEAL}" opacity=".14"/>')
     for r in (74, 56, 38):
-        art.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{GOLD}" stroke-opacity=".35" stroke-width="1" '
+        art.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{GOLD_DEEP}" stroke-opacity=".4" stroke-width="1" '
                    f'stroke-dasharray="{"3 7" if r == 74 else "none"}"/>')
-    art.append(f'<circle class="orbit" cx="{cx}" cy="{cy}" r="88" fill="none" stroke="{BROWN}" stroke-opacity=".3" '
+    art.append(f'<circle class="orbit" cx="{cx}" cy="{cy}" r="88" fill="none" stroke="{CRIMSON}" stroke-opacity=".4" '
                f'stroke-width="1" stroke-dasharray="2 10" stroke-linecap="round"/>')
-    # side fence rails
-    art.append(f'<g stroke="{BROWN}" stroke-opacity=".5" stroke-width="1.3" fill="none">'
-               '<path d="M40 90 H330 M40 74 H330" stroke-dasharray="1 0"/>'
+    # fence rails on the left
+    art.append(f'<g stroke="{BROWN}" stroke-opacity=".6" stroke-width="1.3" fill="none">'
+               '<path d="M40 90 H330 M40 74 H330"/>'
                '<path d="M70 62 V102 M120 62 V102 M170 62 V102 M220 62 V102 M270 62 V102"/>'
                '<path d="M112 62 l16 -10 v50 l-16 -10 Z" fill="#F8F2E6" fill-opacity=".55"/>'
                '<path d="M212 62 l16 -10 v50 l-16 -10 Z" fill="#F8F2E6" fill-opacity=".55"/></g>')
-    art.append(f'<path d="M330 82 H390 M475 82 H545" stroke="{GOLD_DEEP}" stroke-opacity=".55" stroke-width="1.2"/>')
-    # shield
-    art.append(f'<circle class="shield" cx="{cx}" cy="{cy}" r="54" fill="{GOLD}" opacity=".5"/>')
-    shield = f"M{cx} {cy - 50} L{cx + 44} {cy - 34} V{cy + 2} C{cx + 44} {cy + 30} {cx + 18} {cy + 48} {cx} {cy + 56} C{cx - 18} {cy + 48} {cx - 44} {cy + 30} {cx - 44} {cy + 2} V{cy - 34} Z"
+    art.append(seigaiha(4, 150, 148, 18, 2, TEAL, .28, .9))
+    art.append(f'<path d="M330 82 H390 M475 82 H545" stroke="{GOLD_DEEP}" stroke-opacity=".65" stroke-width="1.2"/>')
+    # shield with crimson lacquer and gold rim
+    art.append(f'<circle class="shield" cx="{cx}" cy="{cy}" r="54" fill="{ROSE}" opacity=".55"/>')
+    shield = (f"M{cx} {cy - 50} L{cx + 44} {cy - 34} V{cy + 2} C{cx + 44} {cy + 30} {cx + 18} {cy + 48} {cx} {cy + 56} "
+              f"C{cx - 18} {cy + 48} {cx - 44} {cy + 30} {cx - 44} {cy + 2} V{cy - 34} Z")
     art.append(f'<defs><clipPath id="shclip"><path d="{shield}"/></clipPath></defs>')
-    art.append(f'<path d="{shield}" fill="#F8F2E6" stroke="{ESPRESSO}" stroke-width="1.8"/>')
-    art.append(f'<g clip-path="url(#shclip)">')
-    # circuit traces inside the shield
+    art.append(f'<path d="{shield}" fill="{ESPRESSO}" opacity=".2" transform="translate(2 3)"/>')
+    art.append(f'<path d="{shield}" fill="url(#lacquer)" stroke="{GOLD}" stroke-width="3"/>')
+    art.append(f'<path d="{shield}" fill="none" stroke="{ESPRESSO}" stroke-width="1" stroke-opacity=".7"/>')
+    art.append('<g clip-path="url(#shclip)">')
     traces = [
         f"M{cx - 30} {cy - 20} H{cx - 12} V{cy + 8} H{cx + 8}",
         f"M{cx + 30} {cy - 20} H{cx + 12} V{cy + 2}",
@@ -796,21 +817,24 @@ def build_redfence():
         f"M{cx} {cy - 14} V{cy + 20} H{cx + 16}",
     ]
     for d in traces:
-        art.append(f'<path class="dash" d="{d}" fill="none" stroke="{GOLD_DEEP}" stroke-width="1.5" stroke-opacity=".85"/>')
+        art.append(f'<path class="dash" d="{d}" fill="none" stroke="{GOLD_LIGHT}" stroke-width="1.5" stroke-opacity=".9"/>')
     for nx, ny in ((cx - 30, cy - 20), (cx + 30, cy - 20), (cx - 8, cy + 38), (cx + 10, cy + 36),
                    (cx + 16, cy + 20), (cx - 18, cy - 14), (cx + 8, cy + 8)):
-        art.append(f'<circle cx="{nx}" cy="{ny}" r="3" fill="{ESPRESSO}"/>')
-    art.append(f'<circle class="pulse" cx="{cx}" cy="{cy - 2}" r="11" fill="{RUST}" opacity=".85"/>')
-    art.append(f'<circle cx="{cx}" cy="{cy - 2}" r="4.2" fill="{IVORY}"/>')
-    # fence bars through the bottom of the shield
-    bars = "".join(f'<path d="M{cx - 36 + i * 12} {cy + 18} V{cy + 62}" stroke="{BROWN}" stroke-opacity=".45" stroke-width="1.2"/>' for i in range(7))
+        art.append(f'<circle cx="{nx}" cy="{ny}" r="3" fill="{GOLD_LIGHT}"/>')
+    art.append(f'<circle class="pulse" cx="{cx}" cy="{cy - 2}" r="12" fill="{GOLD_LIGHT}" opacity=".85"/>')
+    art.append(f'<circle cx="{cx}" cy="{cy - 2}" r="4.6" fill="{CRIMSON_DEEP}"/>')
+    art.append(f'<circle cx="{cx}" cy="{cy - 2}" r="2.2" fill="{IVORY}"/>')
+    bars = "".join(f'<path d="M{cx - 36 + i * 12} {cy + 18} V{cy + 62}" stroke="{GOLD}" stroke-opacity=".4" stroke-width="1.2"/>' for i in range(7))
     art.append(bars + "</g>")
-    art.append(f'<path d="{shield}" fill="none" stroke="{ESPRESSO}" stroke-width="1.8"/>')
-    art.append(f'<path d="M{cx} {cy - 50} L{cx + 44} {cy - 34} V{cy + 2} C{cx + 44} {cy + 30} {cx + 18} {cy + 48} {cx} {cy + 56}" '
-               f'fill="none" stroke="{GOLD}" stroke-width="1" stroke-opacity=".75"/>')
-    art.append(f'<circle cx="556" cy="34" r="3" fill="{GOLD}" opacity=".8"/><circle cx="556" cy="48" r="1.8" fill="{BROWN}" opacity=".6"/>')
+    art.append(f'<path d="M{cx} {cy - 44} L{cx + 38} {cy - 30} V{cy + 2} C{cx + 38} {cy + 26} {cx + 16} {cy + 42} {cx} {cy + 49} '
+               f'C{cx - 16} {cy + 42} {cx - 38} {cy + 26} {cx - 38} {cy + 2} V{cy - 30} Z" fill="none" '
+               f'stroke="{GOLD_LIGHT}" stroke-opacity=".75" stroke-width="1"/>')
+    art.append(f'<circle cx="556" cy="34" r="3" fill="{CRIMSON}" opacity=".85"/><circle cx="556" cy="48" r="1.8" fill="{GOLD_DEEP}"/>')
+    art.append(f'<defs><linearGradient id="lacquer" x1="0" y1="0" x2="1" y2="1">'
+               f'<stop offset="0" stop-color="#C15A58"/><stop offset=".55" stop-color="{CRIMSON}"/>'
+               f'<stop offset="1" stop-color="{CRIMSON_DEEP}"/></linearGradient></defs>')
     defs = (f'<linearGradient id="rfbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF4E9"/>'
-            f'<stop offset="1" stop-color="#EDE0C9"/></linearGradient>')
+            f'<stop offset="1" stop-color="#EBDCC5"/></linearGradient>')
     s = card_shell("REDFENCE", "AI Security Platform", "In Development",
                    "A protective security layer built around clear boundaries and intelligent, "
                    "calm defence.", defs + "".join(art))
@@ -864,9 +888,12 @@ def build_tools():
         for slug, label in row:
             w = chip_w(label)
             chips.append(f'<rect x="{x + .5:.1f}" y="{y + .5}" width="{w - 1}" height="{chip_h - 1}" rx="{chip_h / 2 - .5}" '
-                         f'fill="#F8F3E9" stroke="{GOLD}" stroke-opacity=".65" stroke-width="1"/>')
+                         f'fill="#F9F3E7" stroke="{GOLD}" stroke-opacity=".8" stroke-width="1.1"/>')
+            chips.append(f'<rect x="{x + 4.5:.1f}" y="{y + 4.5}" width="{w - 9}" height="{chip_h - 9}" rx="{chip_h / 2 - 4.5}" '
+                         f'fill="none" stroke="{GOLD_DEEP}" stroke-opacity=".22" stroke-width=".8"/>')
             chips.append(s.icon(slug, x + 16, y + (chip_h - isz) / 2, isz, ESPRESSO))
             chips.append(s.text("mono", label, x + 16 + isz + 10, y + chip_h / 2 + 4.4, fs, fill=ESPRESSO, tracking=0.3))
+            chips.append(f'<circle cx="{x + w - 13:.1f}" cy="{y + chip_h / 2}" r="1.7" fill="{CRIMSON}"/>')
             x += w + gap
         tid = f"tile{ri}"
         s.defs.append(f'<g id="{tid}">' + "".join(chips) + "</g>")
@@ -880,95 +907,115 @@ def build_tools():
 
 # ---- FOOTER -----------------------------------------------------------------
 def build_footer():
-    W, H = 1200, 210
-    s = Svg(W, H, "A quiet golden-earth landscape at dusk: a low sun over misty mountains and warm fields, "
-                  "a pine on the left, a torii gate and a small samurai silhouette on the ridge")
+    W, H = 1200, 220
+    s = Svg(W, H, "A crimson maple tree on a warm ridge above misty teal mountains at dusk, with a low "
+                  "golden sun, a torii gate, drifting red leaves and fine gold light")
     s.css_add(PETAL_CSS + """
 .glow{animation:glowf 9s ease-in-out infinite}
 @keyframes glowf{50%{opacity:.55}}
 .mist{animation:mistf 46s ease-in-out infinite alternate}
 @keyframes mistf{from{transform:translateX(-36px)}to{transform:translateX(40px)}}
-.pine{transform-box:fill-box;transform-origin:0% 100%;animation:pin 10s ease-in-out infinite alternate}
-@keyframes pin{from{transform:rotate(-.8deg)}to{transform:rotate(.9deg)}}
+.tree{transform-box:fill-box;transform-origin:50% 100%;animation:tree 9s ease-in-out infinite alternate}
+@keyframes tree{from{transform:rotate(-.5deg)}to{transform:rotate(.6deg)}}
 .flock{animation:flockf 80s linear infinite}
 @keyframes flockf{0%{transform:translate(0,0)}100%{transform:translate(-1420px,18px)}}
 """)
-    sun_x, sun_y = 610, 130
-    far = mountain_fn(150, [(150, 56, 260), (430, 34, 200), (760, 44, 240), (1040, 60, 230)])
-    mid = mountain_fn(162, [(60, 34, 200), (330, 26, 200), (700, 24, 190), (1160, 40, 220)])
-    ground = lambda x: 172 - 0.022 * x - 5 * math.sin(x / 180 + .4) - 2 * math.sin(x / 55)
+    sun_x, sun_y = 560, 136
+    far = mountain_fn(156, [(150, 62, 260), (430, 38, 200), (760, 48, 240), (1040, 64, 230)])
+    mid = mountain_fn(168, [(60, 36, 200), (330, 28, 200), (700, 26, 190), (1160, 42, 220)])
+    ground = lambda x: 180 - 0.02 * x - 5 * math.sin(x / 180 + .4) - 2 * math.sin(x / 55)
     s.defs.append(
         f'<linearGradient id="fsky" x1="0" y1="0" x2="0" y2="{H}" gradientUnits="userSpaceOnUse">'
-        f'{stops([(0, "#F7F1E5"), (.5, "#F0E6D1"), (1, "#E6D7BA")])}</linearGradient>'
-        f'<radialGradient id="fsun" cx=".42" cy=".4" r=".65"><stop offset="0" stop-color="#EDDCB6"/>'
-        f'<stop offset=".62" stop-color="#D3B77E"/><stop offset="1" stop-color="#BE9F60"/></radialGradient>'
-        f'<radialGradient id="fglow"><stop offset="0" stop-color="{GOLD_LIGHT}" stop-opacity=".6"/>'
-        f'<stop offset=".55" stop-color="{GOLD}" stop-opacity=".2"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>'
+        f'{stops([(0, "#F8F2E7"), (.5, "#F1E7D3"), (1, "#E6D6B9")])}</linearGradient>'
+        f'<radialGradient id="fsun" cx=".42" cy=".4" r=".65"><stop offset="0" stop-color="#F0DBB0"/>'
+        f'<stop offset=".6" stop-color="#D8B26C"/><stop offset="1" stop-color="#BE944E"/></radialGradient>'
+        f'<radialGradient id="fglow"><stop offset="0" stop-color="{ROSE}" stop-opacity=".42"/>'
+        f'<stop offset=".5" stop-color="{GOLD_LIGHT}" stop-opacity=".28"/>'
+        f'<stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>'
         f'<radialGradient id="fmist"><stop offset="0" stop-color="{IVORY}" stop-opacity=".95"/>'
-        f'<stop offset=".6" stop-color="{IVORY}" stop-opacity=".55"/><stop offset="1" stop-color="{IVORY}" stop-opacity="0"/></radialGradient>'
-        f'<linearGradient id="fground" x1="0" y1="160" x2="0" y2="{H}" gradientUnits="userSpaceOnUse">'
-        f'{stops([(0, "#D8C49D"), (.6, "#C1A77A"), (1, "#AD8F60")])}</linearGradient>'
+        f'<stop offset=".6" stop-color="{IVORY}" stop-opacity=".55"/>'
+        f'<stop offset="1" stop-color="{IVORY}" stop-opacity="0"/></radialGradient>'
+        f'<linearGradient id="fground" x1="0" y1="165" x2="0" y2="{H}" gradientUnits="userSpaceOnUse">'
+        f'{stops([(0, "#DCC8A5"), (.6, "#C6AD85"), (1, "#B2936A")])}</linearGradient>'
         f'<clipPath id="frame"><rect width="{W}" height="{H}" rx="18"/></clipPath>'
     )
     s.add('<g clip-path="url(#frame)">')
     s.add(f'<rect width="{W}" height="{H}" fill="url(#fsky)"/>')
-    s.add(f'<circle class="glow" cx="{sun_x}" cy="{sun_y}" r="190" fill="url(#fglow)"/>')
-    s.add(f'<circle cx="{sun_x}" cy="{sun_y}" r="78" fill="url(#fsun)"/>')
-    s.add(f'<circle cx="{sun_x}" cy="{sun_y}" r="98" fill="none" stroke="{GOLD}" stroke-opacity=".35" stroke-width="1.1" '
+    s.add(grain(53, 130, 0, W, 0, H, GOLD_DEEP, .25, .8))
+    s.add(f'<circle class="glow" cx="{sun_x}" cy="{sun_y}" r="205" fill="url(#fglow)"/>')
+    s.add(f'<circle cx="{sun_x}" cy="{sun_y}" r="76" fill="url(#fsun)"/>')
+    s.add(f'<circle cx="{sun_x}" cy="{sun_y}" r="96" fill="none" stroke="{GOLD}" stroke-opacity=".45" stroke-width="1.1" '
           f'stroke-dasharray="2 12" stroke-linecap="round"/>')
-    s.add(f'<path d="{ridge(far, 190)}" fill="#DAC8A6" opacity=".85"/>')
-    s.add(f'<g class="mist"><ellipse cx="300" cy="152" rx="270" ry="20" fill="url(#fmist)"/>'
-          f'<ellipse cx="900" cy="158" rx="300" ry="18" fill="url(#fmist)"/></g>')
-    s.add(f'<path d="{ridge(mid, 190)}" fill="#C6AD84" opacity=".85"/>')
-    s.add(f'<g class="mist"><ellipse cx="640" cy="160" rx="360" ry="16" fill="url(#fmist)"/></g>')
+    s.add(f'<path d="{ridge(far, 200)}" fill="{TEAL}" opacity=".3"/>')
+    s.add(f'<g class="mist"><ellipse cx="300" cy="158" rx="280" ry="20" fill="url(#fmist)"/>'
+          f'<ellipse cx="900" cy="164" rx="310" ry="18" fill="url(#fmist)"/></g>')
+    s.add(f'<path d="{ridge(mid, 200)}" fill="{TEAL}" opacity=".42"/>')
+    s.add(f'<g class="mist"><ellipse cx="640" cy="166" rx="380" ry="16" fill="url(#fmist)"/></g>')
     s.add(f'<path d="{ridge(ground, H)}" fill="url(#fground)"/>')
-    s.add(f'<path d="{ridge_line(ground)}" fill="none" stroke="#EADBB9" stroke-width="1.5" stroke-opacity=".6"/>')
-    for d in ("M-10 190 C 180 176 330 190 520 184 C 700 178 880 170 1060 168 C 1130 167 1180 164 1210 160",
-              "M-10 202 C 170 192 350 204 540 198 C 730 192 900 184 1100 181"):
-        s.add(f'<path d="{d}" fill="none" stroke="{GOLD_DEEP}" stroke-opacity=".32" stroke-width="1"/>')
-    # torii and pines on the far ridge
-    s.add(f'<g opacity=".82">{torii(420, 166, 0.62, BROWN)}</g>')
+    s.add(f'<path d="{ridge_line(ground)}" fill="none" stroke="{GOLD_LIGHT}" stroke-width="1.5" stroke-opacity=".65"/>')
+    for d in ("M-10 200 C 180 186 330 200 520 194 C 700 188 880 180 1060 178 C 1130 177 1180 174 1210 170",
+              "M-10 212 C 170 202 350 214 540 208 C 730 202 900 194 1100 191"):
+        s.add(f'<path d="{d}" fill="none" stroke="{GOLD_DEEP}" stroke-opacity=".36" stroke-width="1"/>')
+    # torii and small pines on the left ridge
+    s.add(f'<g opacity=".84">{torii(300, 172, 0.66, BROWN)}</g>')
     s.add(f'<g fill="{BROWN}" opacity=".78">'
-          '<path d="M468 166 L463 149 L468 155 L472 147 L477 166 Z"/>'
-          '<path d="M366 168 L362 153 L366 158 L370 151 L374 168 Z"/></g>')
+          '<path d="M352 174 L347 156 L352 162 L356 154 L361 174 Z"/>'
+          '<path d="M246 176 L242 160 L246 165 L250 158 L254 176 Z"/>'
+          '<path d="M392 172 L388 158 L392 163 L395 156 L399 172 Z"/></g>')
     # birds
     birds = []
     for bx, by, sc, d in ((0, 0, .9, 0), (22, 8, .78, -.3), (40, -4, .7, -.6)):
         birds.append(f'<g transform="translate({bx} {by}) scale({sc})">'
                      f'<path class="flap" d="M-9 0 Q-4.5 -6 0 0 Q4.5 -6 9 0" fill="none" stroke="{BROWN}" '
                      f'stroke-width="1.6" stroke-linecap="round" style="animation-delay:{d}s"/></g>')
-    s.add(f'<g class="flock" style="animation-delay:-40s"><g transform="translate(1310 78)" opacity=".7">'
+    s.add(f'<g class="flock" style="animation-delay:-40s"><g transform="translate(1310 92)" opacity=".7">'
           + "".join(birds) + "</g></g>")
-    # pine tree on the left
-    gxl, gyl = 148, ground(148) + 2
-    s.add(f'<g transform="translate({gxl} {gyl})"><g class="pine">'
-          f'<path d="M0 0 C-3 -34 4 -64 0 -102 C-2 -116 -8 -124 -16 -132" fill="none" stroke="{ESPRESSO}" '
-          f'stroke-width="6.5" stroke-linecap="round"/>'
-          f'<path d="M0 -46 C-18 -54 -30 -66 -40 -82 M0 -62 C16 -70 30 -84 38 -100 M-1 -84 C-14 -94 -22 -104 -28 -116" '
-          f'fill="none" stroke="{ESPRESSO}" stroke-width="3.4" stroke-linecap="round"/>')
-    for cx, cy, r, rot in ((-40, -84, 26, 200), (-14, -132, 28, 190), (38, -102, 26, 168),
-                           (-28, -116, 24, 198), (8, -104, 24, 170)):
-        s.add(pine_cluster(cx, cy, r, n=12, spread=122, rot=rot))
+
+    # crimson maple tree on the right
+    tx, ty = 968, ground(968) + 2
+    s.add(f'<ellipse cx="{tx + 12}" cy="{ty + 1:.1f}" rx="86" ry="7" fill="{ESPRESSO}" opacity=".16"/>')
+    s.add(f'<g transform="translate({tx} {ty})"><g class="tree">')
+    s.add(f'<path d="M6 0 C0 -34 -4 -62 6 -92 C12 -110 4 -126 18 -150" fill="none" stroke="{ESPRESSO}" '
+          f'stroke-width="12" stroke-linecap="round"/>')
+    s.add(f'<path d="M4 -58 C-30 -76 -50 -98 -62 -126 M4 -74 C38 -88 62 -112 76 -142 M2 -98 C-18 -114 -32 -128 -40 -148" '
+          f'fill="none" stroke="{ESPRESSO}" stroke-width="6" stroke-linecap="round"/>')
+    # layered crimson maple foliage in several tones (echoes the banner tree)
+    rng = random.Random(77)
+    canopy_pts = []
+    for cx0, cy0, rx, ry, n in ((10, -132, 100, 58, 130), (-58, -122, 54, 40, 70),
+                                (76, -140, 60, 42, 80), (24, -166, 62, 38, 66)):
+        for _ in range(n):
+            a = rng.uniform(0, 2 * math.pi)
+            d = math.sqrt(rng.uniform(0, 1))
+            canopy_pts.append((cx0 + math.cos(a) * d * rx, cy0 + math.sin(a) * d * ry, rng.uniform(6, 13)))
+    s.add(f'<g fill="{CRIMSON_DEEP}">' + "".join(f'<circle cx="{x:.1f}" cy="{y + 4:.1f}" r="{r * 1.18:.1f}"/>' for x, y, r in canopy_pts) + "</g>")
+    s.add(f'<g fill="{CRIMSON}">' + "".join(f'<circle cx="{x - 1.5:.1f}" cy="{y:.1f}" r="{r:.1f}"/>' for x, y, r in canopy_pts) + "</g>")
+    s.add(f'<g fill="{ROSE}" opacity=".9">' + "".join(f'<circle cx="{x - 3.5:.1f}" cy="{y - 3.5:.1f}" r="{r * 0.6:.1f}"/>'
+                                                       for x, y, r in canopy_pts[::2]) + "</g>")
+    s.add(f'<g fill="{BLUSH}" opacity=".8">' +
+          "".join(f'<circle cx="{x - 4.5:.1f}" cy="{y - 5:.1f}" r="{r * 0.34:.1f}"/>' for x, y, r in canopy_pts[::4]) + "</g>")
+    # a few maple leaves breaking the outline
+    for lx, ly, lr, ls in ((-96, -104, 24, .85), (-84, -146, -18, .75), (128, -118, 20, .8),
+                           (40, -192, -26, .8), (-8, -96, 12, .7), (110, -164, 34, .72)):
+        s.add(f'<g transform="translate({lx} {ly}) rotate({lr}) scale({ls})" fill="{CRIMSON}"><path d="{MAPLE}"/></g>')
     s.add("</g></g>")
-    # small samurai on the right ridge
-    sgx = 878
-    s.add(f'<ellipse cx="{sgx}" cy="{ground(sgx) + 1:.1f}" rx="24" ry="3.2" fill="{ESPRESSO}" opacity=".16"/>')
-    s.add(samurai(sgx, ground(sgx) + 1, .8))
-    # gold particles and petals
-    rng = random.Random(5)
+
+    # gold dust and falling maple leaves
     parts = []
-    for i in range(16):
-        x = rng.uniform(30, 1170)
-        y = rng.uniform(80, 198)
-        r = rng.uniform(.8, 1.7)
-        parts.append(f'<circle class="{"pa" if i % 2 else "pb"}" cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" '
-                     f'style="animation-delay:-{rng.uniform(0, 18):.1f}s"/>')
+    for i in range(18):
+        x, y = rng.uniform(30, 1170), rng.uniform(60, 205)
+        parts.append(f'<circle class="{"pa" if i % 2 else "pb"}" cx="{x:.0f}" cy="{y:.0f}" '
+                     f'r="{rng.uniform(.8, 1.8):.1f}" style="animation-delay:-{rng.uniform(0, 18):.1f}s"/>')
     s.add(f'<g fill="{GOLD}" opacity=".58">' + "".join(parts) + "</g>")
-    p = [(1180, 84, "p1", -3, .85), (1130, 46, "p2", -9, .75), (1060, 96, "p3", -5, .8),
-         (980, 62, "p4", -13, .7), (1204, 130, "p2", -15, .75), (760, 84, "p1", -11, .65)]
-    s.add(petals_layer(p, "#D6B3A5"))
+    leaves = [(1076, 98, "p1", -3, .8, 12), (1010, 60, "p2", -9, .7, -28), (920, 104, "p3", -5, .75, 22),
+              (850, 72, "p4", -13, .65, -12), (1080, 140, "p2", -15, .7, 40), (760, 120, "p1", -11, .6, 5),
+              (620, 88, "p3", -6, .55, -35)]
+    s.add(leaves_layer(leaves, CRIMSON))
+    s.add(leaves_layer([(x + 16, y - 12, c, d - 3, sc, r) for x, y, c, d, sc, r in leaves[:4]], CRIMSON_DEEP))
+
     s.add("</g>")
-    s.add(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="17.5" fill="none" stroke="#D5C3A1"/>')
+    s.add(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="17.5" fill="none" stroke="{GOLD}" stroke-opacity=".85" stroke-width="1.3"/>')
+    s.add(f'<rect x="7.5" y="7.5" width="{W - 15}" height="{H - 15}" rx="12" fill="none" stroke="{GOLD_DEEP}" stroke-opacity=".35" stroke-width="1"/>')
     (OUT / "footer.svg").write_text(s.render())
     return "footer.svg"
 

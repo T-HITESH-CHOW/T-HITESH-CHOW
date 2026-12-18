@@ -25,21 +25,21 @@ ASSETS = ROOT / "assets"
 RAW = "https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/"
 
 REQUIRED = {
-    "assets/hero.svg": 110,
+    "assets/hero.svg": 190,
     "assets/divider.svg": 10,
-    "assets/footer.svg": 80,
+    "assets/footer.svg": 90,
     "assets/h-projects.svg": 20,
     "assets/h-tools.svg": 20,
     "assets/repo-reconx.svg": 80,
     "assets/repo-honeytrace.svg": 80,
     "assets/repo-redfence.svg": 80,
-    "assets/tools.svg": 140,
+    "assets/tools.svg": 90,
     "assets/social-github.svg": 16,
     "assets/social-linkedin.svg": 16,
     "assets/social-gmail.svg": 16,
     "assets/social-instagram.svg": 20,
 }
-TOTAL_MAX_KB = 400
+TOTAL_MAX_KB = 500
 DARK_FILLS = ("#0B0A0A", "#151313", "#211C1B", "#16151A", "#121017")
 
 errors, checks = [], []
@@ -119,6 +119,11 @@ def main():
         if not m:
             err(f"{rel} has no viewBox")
     ok(f"all SVGs parse, have titles, animation, light fills and no scripts")
+    if "assets/hero.svg" in files and (ROOT / "tools" / "hero-art.jpg").exists() \
+            and "data:image/jpeg;base64" in files["assets/hero.svg"].read_text():
+        ok("hero embeds the uploaded banner image (tools/hero-art.jpg)")
+    else:
+        err("hero banner image is not embedded from tools/hero-art.jpg")
     if total_kb <= TOTAL_MAX_KB:
         ok(f"total asset size {total_kb:.1f} KB is under {TOTAL_MAX_KB} KB")
     else:
