@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Inspect every asset: SVG viewBox, size, motion elements, text/icon usage.
 
-Prints one line per file under assets/ and fails if a GIF or MP4 is still present.
+Prints one line per file under assets/ and fails if a non-SVG asset is not one
+of the generated image banners.
 Usage: python scripts/inspect_media.py [--json]
 """
 from __future__ import annotations
@@ -13,6 +14,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+IMAGE_ASSETS = {"banner.jpg", "repo-reconx.jpg", "repo-honeytrace.jpg"}
 
 
 def svg_info(path: pathlib.Path):
@@ -42,11 +44,15 @@ def main():
             print(f"{rel:<36} {info['viewBox']:<14} {info['kb']:>6.1f} KB  "
                   f"motion={moving:<2} (smil {info['smil']}, css {info['css_keyframes']})  "
                   f"text={info['text_glyphs']:<3} icons={info['icons']} images={info['images']}")
+        elif path.name in IMAGE_ASSETS:
+            kb = round(path.stat().st_size / 1024, 1)
+            rows.append({"path": rel, "kb": kb})
+            print(f"{rel:<36} {'image':<14} {kb:>6.1f} KB")
         else:
             rows.append({"path": rel, "stale": True})
-            print(f"{rel:<36} STALE non-SVG asset ({path.stat().st_size / 1024:.1f} KB)")
+            print(f"{rel:<36} STALE unexpected asset ({path.stat().st_size / 1024:.1f} KB)")
     if any(r.get("stale") for r in rows):
-        print("ERROR: only SVG assets should remain")
+        print("ERROR: unexpected non-SVG assets found")
         sys.exit(1)
     if "--json" in sys.argv:
         print(json.dumps(rows, indent=2))

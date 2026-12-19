@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Validate the golden-earth profile README and its animated SVG assets.
+"""Validate the golden-earth profile README and its assets.
 
 Checks (stdlib only, safe for GitHub Actions):
-  1. Every required SVG exists and is non-empty.
+  1. Every required asset exists and is non-empty.
   2. Every asset referenced by README.md exists locally and uses a raw URL.
   3. SVGs parse as XML, contain a <title>, and have no scripts or external loads.
   4. Motion checks: every SVG contains CSS or SMIL animation.
-  5. Light-theme check: no dark background fills in the assets.
+  5. Light-theme check: no dark background fills in the SVG assets.
   6. Per-file and total size budgets pass.
   7. Optional --online link checks.
 Usage: python scripts/validate_assets.py [--online]
@@ -25,13 +25,13 @@ ASSETS = ROOT / "assets"
 RAW = "https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/"
 
 REQUIRED = {
-    "assets/hero.svg": 190,
+    "assets/banner.jpg": 400,
     "assets/divider.svg": 10,
     "assets/footer.svg": 90,
     "assets/h-projects.svg": 20,
     "assets/h-tools.svg": 20,
-    "assets/repo-reconx.svg": 80,
-    "assets/repo-honeytrace.svg": 80,
+    "assets/repo-reconx.jpg": 330,
+    "assets/repo-honeytrace.jpg": 360,
     "assets/repo-redfence.svg": 80,
     "assets/tools.svg": 90,
     "assets/social-github.svg": 16,
@@ -39,7 +39,13 @@ REQUIRED = {
     "assets/social-gmail.svg": 16,
     "assets/social-instagram.svg": 20,
 }
-TOTAL_MAX_KB = 500
+# SVG artwork that the generated images replaced; kept for the build history.
+LEGACY = {
+    "assets/hero.svg",
+    "assets/repo-reconx.svg",
+    "assets/repo-honeytrace.svg",
+}
+TOTAL_MAX_KB = 4800
 DARK_FILLS = ("#0B0A0A", "#151313", "#211C1B", "#16151A", "#121017")
 
 errors, checks = [], []
@@ -58,23 +64,27 @@ def err(msg):
 def main():
     online = "--online" in sys.argv
 
-    files = {str(p.relative_to(ROOT)): p for p in sorted(ASSETS.glob("*.svg"))}
-    extra = set(files) - set(REQUIRED)
+    files = {str(p.relative_to(ROOT)): p for p in sorted(ASSETS.iterdir()) if p.is_file()}
     missing = set(REQUIRED) - set(files)
     if missing:
         err(f"missing assets: {sorted(missing)}")
     else:
-        ok(f"all {len(REQUIRED)} required SVG assets exist")
+        ok(f"all {len(REQUIRED)} required assets exist")
+    extra = set(files) - set(REQUIRED) - LEGACY
     if extra:
         err(f"unexpected extra assets: {sorted(extra)}")
     else:
-        ok("no stale or extra assets")
+        ok("no unexpected assets")
 
     readme = README.read_text()
-    urls = re.findall(r"assets/([a-z0-9-]+\.svg)", readme)
-    ref_urls = set(re.findall(r"https://raw\.githubusercontent\.com/T-HITESH-CHOW/T-HITESH-CHOW/main/(assets/[a-z0-9-]+\.svg)", readme))
-    if all(f"assets/{u}" in files for u in urls) and len(set(urls)) == len(REQUIRED) and len(ref_urls) == len(REQUIRED):
-        ok(f"README references all {len(REQUIRED)} assets by full raw URL")
+    urls = re.findall(r"assets/([a-z0-9-]+\.(?:svg|gif|jpg|jpeg|png))", readme)
+    ref_urls = set(re.findall(
+        r"https://raw\.githubusercontent\.com/T-HITESH-CHOW/T-HITESH-CHOW/main/(assets/[a-z0-9-]+\.(?:svg|gif|jpg|jpeg|png))",
+        readme))
+    want = set(REQUIRED)
+    if all(f"assets/{u}" in files for u in urls) and len(set(urls)) == len(want) \
+            and ref_urls == want:
+        ok(f"README references all {len(want)} assets by full raw URL")
     else:
         err(f"README asset references incomplete or not raw URLs: {sorted(set(urls))}")
     for label, url in (("LinkedIn", "https://www.linkedin.com/in/hitesh-talapanani-976890384/"),
@@ -95,11 +105,13 @@ def main():
         if rel not in files:
             continue
         p = files[rel]
-        src = p.read_text()
         kb = p.stat().st_size / 1024
         total_kb += kb
         if kb > budget:
             err(f"{rel} is {kb:.1f} KB (limit {budget} KB)")
+        if p.suffix.lower() != ".svg":
+            continue
+        src = p.read_text()
         try:
             root = ET.fromstring(src)
         except ET.ParseError as e:
@@ -118,12 +130,12 @@ def main():
         m = re.search(r'viewBox="0 0 (\d+) (\d+)"', src)
         if not m:
             err(f"{rel} has no viewBox")
-    ok(f"all SVGs parse, have titles, animation, light fills and no scripts")
-    if "assets/hero.svg" in files and (ROOT / "tools" / "hero-art.jpg").exists() \
-            and "data:image/jpeg;base64" in files["assets/hero.svg"].read_text():
-        ok("hero embeds the uploaded banner image (tools/hero-art.jpg)")
+    ok("all SVGs parse, have titles, animation, light fills and no scripts")
+    banner = ASSETS / "banner.jpg"
+    if banner.exists() and "assets/banner.jpg" in readme and banner.read_bytes()[:3] == b"\xff\xd8\xff":
+        ok("banner is the provided static banner image (JPEG) referenced by README")
     else:
-        err("hero banner image is not embedded from tools/hero-art.jpg")
+        err("banner.jpg is missing, not JPEG data or not referenced by README")
     if total_kb <= TOTAL_MAX_KB:
         ok(f"total asset size {total_kb:.1f} KB is under {TOTAL_MAX_KB} KB")
     else:

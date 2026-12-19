@@ -1,7 +1,7 @@
 <!-- Minimal samurai / golden-earth profile for Hitesh Talapanani (HITESH_CHOW).
      All artwork is original animated SVG, built by scripts/build_svg.py. Light theme only. -->
 
-<p align="center"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/hero.svg?v=2" alt="HITESH_CHOW, Cybersecurity Engineer and Researcher. A golden-armoured knight rests in a crimson maple tree above a misty teal valley, framed in warm parchment with gold ornaments and drifting red leaves." width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/banner.jpg" alt="HITESH_CHOW, Cybersecurity Engineer and Researcher. A golden-armoured knight rests in a crimson maple tree above a misty teal valley, framed in warm parchment with gold ornaments and drifting red leaves." width="100%"></p>
 
 <p align="center">
   <a href="https://github.com/T-HITESH-CHOW"><img alt="GitHub" src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-github.svg?v=2" height="40"></a>
@@ -17,8 +17,8 @@
 <p align="center"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/h-projects.svg?v=2" alt="Projects" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/T-HITESH-CHOW/RECONX"><img alt="RECONX v0.3.0: Authorized Reconnaissance Framework. Abstract topographic contour lines and connected network nodes." src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/repo-reconx.svg?v=2" width="49%"></a>
-  <a href="https://github.com/T-HITESH-CHOW/HONEYTRACE"><img alt="HONEYTRACE v1.0.0: AI-Powered Honeypot & Defense Platform. Minimal honeycomb geometry and a small bee emblem." src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/repo-honeytrace.svg?v=2" width="49%"></a>
+  <a href="https://github.com/T-HITESH-CHOW/RECONX"><img alt="RECONX v0.3.0: Authorized Reconnaissance Framework. Abstract topographic contour lines and connected network nodes." src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/repo-reconx.jpg" width="49%"></a>
+  <a href="https://github.com/T-HITESH-CHOW/HONEYTRACE"><img alt="HONEYTRACE v1.0.0: AI-Powered Honeypot & Defense Platform. Minimal honeycomb geometry and a small bee emblem." src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/repo-honeytrace.jpg" width="49%"></a>
 </p>
 
 <p align="center">
