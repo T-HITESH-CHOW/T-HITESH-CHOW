@@ -32,4 +32,4 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/divider.svg?v=2" alt="" width="100%"></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/footer.svg?v=2" alt="A quiet golden-earth landscape at dusk: a low golden sun over misty teal mountains and warm fields, a crimson maple tree on the right, a torii gate and drifting red leaves." width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/footer.jpg" alt="A quiet golden-earth landscape at dusk: a low golden sun over misty teal mountains and warm fields, a crimson maple tree on the right, a torii gate and drifting red leaves." width="100%"></p>

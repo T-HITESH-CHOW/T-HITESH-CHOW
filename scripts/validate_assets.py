@@ -27,7 +27,7 @@ RAW = "https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/"
 REQUIRED = {
     "assets/banner.jpg": 400,
     "assets/divider.svg": 10,
-    "assets/footer.svg": 90,
+    "assets/footer.jpg": 800,
     "assets/h-projects.svg": 20,
     "assets/h-tools.svg": 20,
     "assets/repo-reconx.jpg": 330,
@@ -46,6 +46,7 @@ LEGACY = {
     "assets/repo-reconx.svg",
     "assets/repo-honeytrace.svg",
     "assets/repo-redfence.svg",
+    "assets/footer.svg",
 }
 TOTAL_MAX_KB = 4800
 DARK_FILLS = ("#0B0A0A", "#151313", "#211C1B", "#16151A", "#121017")

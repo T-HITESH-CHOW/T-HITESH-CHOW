@@ -14,7 +14,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
-IMAGE_ASSETS = {"banner.jpg", "repo-reconx.jpg", "repo-honeytrace.jpg", "repo-vibecheck.jpg", "repo-cse101.jpg"}
+IMAGE_ASSETS = {"banner.jpg", "footer.jpg", "repo-reconx.jpg", "repo-honeytrace.jpg", "repo-vibecheck.jpg", "repo-cse101.jpg"}
 
 
 def svg_info(path: pathlib.Path):
