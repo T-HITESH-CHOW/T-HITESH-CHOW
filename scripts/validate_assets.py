@@ -32,7 +32,8 @@ REQUIRED = {
     "assets/h-tools.svg": 20,
     "assets/repo-reconx.jpg": 330,
     "assets/repo-honeytrace.jpg": 360,
-    "assets/repo-redfence.svg": 80,
+    "assets/repo-vibecheck.jpg": 400,
+    "assets/repo-cse101.jpg": 400,
     "assets/tools.svg": 90,
     "assets/social-github.svg": 16,
     "assets/social-linkedin.svg": 16,
@@ -44,6 +45,7 @@ LEGACY = {
     "assets/hero.svg",
     "assets/repo-reconx.svg",
     "assets/repo-honeytrace.svg",
+    "assets/repo-redfence.svg",
 }
 TOTAL_MAX_KB = 4800
 DARK_FILLS = ("#0B0A0A", "#151313", "#211C1B", "#16151A", "#121017")

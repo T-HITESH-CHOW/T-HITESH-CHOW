@@ -22,7 +22,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/T-HITESH-CHOW/REDFENCE"><img alt="REDFENCE: AI Security Platform, in development. Minimal geometric shield with calm circuit traces and fence lines." src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/repo-redfence.svg?v=2" width="49%"></a>
+  <a href="https://github.com/T-HITESH-CHOW/vibecheck"><img alt="VIBECHECK: Security verification for AI-built software." src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/repo-vibecheck.jpg" width="49%"></a>
+  <a href="https://github.com/T-HITESH-CHOW/CSE101-C-Programming-Challenges"><img alt="CSE101: C Programming Challenges. Algorithms, data structures and system logic trials." src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/repo-cse101.jpg" width="49%"></a>
 </p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/h-tools.svg?v=2" alt="Tools" width="100%"></p>
