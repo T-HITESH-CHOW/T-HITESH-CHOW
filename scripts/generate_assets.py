@@ -468,6 +468,15 @@ def build_work_card(project: dict, idx: int, total: int) -> str:
         '<stop offset="0%" stop-color="#1A1B20"/><stop offset="100%" stop-color="#0B0C0E"/></linearGradient>'
     )
     glow_x = 430 + (idx % 3) * 55
+    particles = "".join(
+        f'<circle cx="{60 + ((idx * 53 + k * 107) % 480)}" cy="{12 + ((idx * 29 + k * 23) % 42)}" '
+        f'r="{1.6 if k == 0 else 1.1}" fill="{CRIMSON if k == 0 else INK}" opacity=".35">'
+        f'<animate attributeName="opacity" values=".12;.6;.12" dur="{5.5 + k * 0.9:.1f}s" '
+        f'begin="{-(idx * 0.6 + k * 0.9) % 9:.1f}s" repeatCount="indefinite"/>'
+        f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" '
+        f'dur="{7.0 + k * 0.8:.1f}s" begin="{-(idx * 0.5 + k * 0.8) % 9:.1f}s" repeatCount="indefinite"/></circle>'
+        for k in range(5)
+    )
     body = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(aria)}">',
         common_defs(w, h, extra),
@@ -479,9 +488,13 @@ def build_work_card(project: dict, idx: int, total: int) -> str:
         f'<polygon points="{glow_x - 60},0 {w},0 {w},34 {glow_x + 40},{band}" fill="#FFFFFF" fill-opacity=".028"/>',
         f'<polygon points="0,{band} 180,0 250,0 70,{band}" fill="#FFFFFF" fill-opacity=".02"/>',
         f'<ellipse cx="{glow_x}" cy="0" rx="190" ry="86" fill="url(#cglow)" opacity=".55">'
-        f'<animate attributeName="opacity" values=".3;.7;.3" dur="9s" repeatCount="indefinite"/></ellipse>',
-        f'<path d="M{glow_x - 60} 0 L{glow_x + 40} {band} M{glow_x + 10} 0 L{glow_x + 110} {band} M{glow_x + 80} 0 L{glow_x + 170} {band}" stroke="#FFFFFF" stroke-opacity=".05" stroke-width="1"/>',
-        f'<path d="M0 {band} H140" stroke="{CRIMSON}" stroke-width="2"/>',
+        f'<animate attributeName="opacity" values=".3;.7;.3" dur="{8.5 + (idx % 3):.1f}s" repeatCount="indefinite"/></ellipse>',
+        f'<g><animateTransform attributeName="transform" type="translate" values="0 0;18 0;0 0" dur="{12 + (idx % 3):.1f}s" repeatCount="indefinite"/>'
+        f'<path d="M{glow_x - 60} 0 L{glow_x + 40} {band} M{glow_x + 10} 0 L{glow_x + 110} {band} M{glow_x + 80} 0 L{glow_x + 170} {band}" stroke="#FFFFFF" stroke-opacity=".05" stroke-width="1"/></g>',
+        particles,
+        f'<rect x="-180" y="0" width="180" height="{band}" fill="url(#sweep)" opacity=".2">'
+        f'<animateTransform attributeName="transform" type="translate" values="-180 0;760 0" dur="{7.5 + (idx % 3):.1f}s" repeatCount="indefinite"/></rect>',
+        f'<rect x="0" y="{band - 2}" width="140" height="2" fill="{CRIMSON}"><animate attributeName="width" values="0;0;140" keyTimes="0;.25;1" dur="1.1s" fill="freeze"/></rect>',
         f'<line x1="0" y1="{band}.5" x2="{w}" y2="{band}.5" stroke="{LINE}"/>',
         f'</g>',
         f'<path d="M576 0 H590 V14" fill="none" stroke="{CRIMSON}" stroke-width="2" opacity=".55"/>',
@@ -616,8 +629,8 @@ def build_live_stats(live: dict) -> str:
     weeks = contrib.get("weeks") if contrib else None
     total_contrib = contrib.get("total") if contrib else totals.get("contributions")
     body.append(
-        f'<text x="48" y="202" class="m" font-size="10" letter-spacing="2.4" fill="{MUTED}">CONTRIBUTION ACTIVITY / LAST 12 MONTHS</text>'
-        f'<text x="1152" y="202" text-anchor="end" class="m" font-size="10" letter-spacing="2" fill="{INK}">{num(total_contrib)} CONTRIBUTIONS</text>'
+        f'<text x="48" y="202" class="m" font-size="10" letter-spacing="2.4" fill="{MUTED}">CONTRIBUTION ACTIVITY / LAST YEAR</text>'
+        f'<text x="1152" y="202" text-anchor="end" class="m" font-size="10" letter-spacing="2" fill="{INK}">{num(total_contrib)} CONTRIBUTIONS IN THE LAST YEAR</text>'
     )
     if weeks:
         gx, gy, step, cell = 48, 244, 15.0, 11.5
