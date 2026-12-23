@@ -44,8 +44,10 @@ in `scripts/icons.json`.
   status or numbers.
 - On API errors or rate limits, each failed part reuses the last good data in
   `data/live.json`. If no data exists, the SVG shows an unavailable message.
-- `.github/workflows/update-profile.yml` runs every 12 hours and on manual
-  dispatch, then commits changed `data/live.json` and `assets/*.svg`.
+- `.github/workflows/update-profile.yml` runs on every push to `main`, on a
+  15-minute schedule (for commits in other repositories) and on manual
+  dispatch. It commits changed `data/live.json` and `assets/*.svg` only; when
+  the data is the same it keeps the old sync time and makes no commit.
 - `.github/workflows/validate-profile.yml` checks the README, asset set,
   fixed banner hashes, SVG safety, size budgets and data files.
 

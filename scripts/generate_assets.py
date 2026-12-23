@@ -148,9 +148,10 @@ def build_heading(title: str, kicker: str, right: str) -> str:
         f'<rect width="{w}" height="{h}" fill="url(#grid)"/>'
         f'<line x1="0" y1="91.5" x2="{w}" y2="91.5" stroke="#1D1E21"/>'
         f'<rect x="80" y="30" width="5" height="34" fill="{CRIMSON}"/>'
-        f'<text x="104" y="58" class="s" font-size="36" font-weight="bold" letter-spacing=".6" fill="url(#inkg)">{esc(title)}<animate attributeName="opacity" values="0;0;1" keyTimes="0;.22;1" dur=".9s" fill="freeze"/></text>'
-        f'<text x="1520" y="53" text-anchor="end" class="m" font-size="11" letter-spacing="2.6" fill="{MUTED}">{esc(right)}</text>'
-        f'<text x="1520" y="72" text-anchor="end" class="m" font-size="9.5" letter-spacing="2.6" fill="#44454A">{esc(kicker)}</text>'
+        f'<g><animateTransform attributeName="transform" type="translate" values="0 12;0 12;0 0" keyTimes="0;.22;1" dur=".95s" fill="freeze"/>'
+        f'<text x="104" y="58" class="s" font-size="36" font-weight="bold" letter-spacing=".6" fill="url(#inkg)">{esc(title)}<animate attributeName="opacity" values="0;0;1" keyTimes="0;.25;1" dur=".95s" fill="freeze"/></text></g>'
+        f'<text x="1520" y="53" text-anchor="end" class="m" font-size="11" letter-spacing="2.6" fill="{MUTED}">{esc(right)}<animate attributeName="opacity" values="0;0;1" keyTimes="0;.4;1" dur="1.1s" fill="freeze"/></text>'
+        f'<text x="1520" y="72" text-anchor="end" class="m" font-size="9.5" letter-spacing="2.6" fill="#44454A">{esc(kicker)}<animate attributeName="opacity" values="0;0;1" keyTimes="0;.45;1" dur="1.2s" fill="freeze"/></text>'
         f'<rect x="80" y="82" width="120" height="2" fill="{CRIMSON}"><animate attributeName="width" values="0;0;120" keyTimes="0;.3;1" dur="1.1s" fill="freeze"/></rect>'
         f'<rect x="200" y="82" width="1320" height="1" fill="#FFFFFF" fill-opacity=".06"/>'
         f'</svg>'
@@ -353,9 +354,10 @@ def build_stack() -> str:
             for k in range(copies)
         )
         row_markup.append(
-            f'<text x="28" y="{ry + row_h / 2 + 3.5:.1f}" class="m" font-size="10" letter-spacing="2" fill="{MUTED}">{esc(category)}</text>'
+            f'<text x="28" y="{ry + row_h / 2 + 3.5:.1f}" class="m" font-size="10" letter-spacing="2" fill="{MUTED}">{esc(category)}<animate attributeName="opacity" values="0;0;1" keyTimes="0;{0.15 + i * 0.05:.2f};1" dur="1.1s" fill="freeze"/></text>'
             f'<line x1="176" y1="{ry + 8}" x2="176" y2="{ry + row_h - 8}" stroke="#FFFFFF" stroke-opacity=".07"/>'
-            f'<g mask="url(#mrow{i})"><g transform="translate({vx} 0)"><g>'
+            f'<g mask="url(#mrow{i})"><animate attributeName="opacity" values="0;0;1" keyTimes="0;{0.12 + i * 0.07:.2f};1" dur="1.2s" fill="freeze"/>'
+            f'<g transform="translate({vx} 0)"><g>'
             f'<animateTransform attributeName="transform" type="translate" values="{values}" '
             f'dur="{dur:.1f}s" repeatCount="indefinite"/>{uses}</g></g></g>'
         )
@@ -483,11 +485,18 @@ def build_work_card(project: dict, idx: int, total: int) -> str:
         f'<line x1="0" y1="{band}.5" x2="{w}" y2="{band}.5" stroke="{LINE}"/>',
         f'</g>',
         f'<path d="M576 0 H590 V14" fill="none" stroke="{CRIMSON}" stroke-width="2" opacity=".55"/>',
-        f'<text x="28" y="114" class="s" font-size="26" font-weight="bold" letter-spacing=".3" fill="url(#inkg)">{esc(name.upper())}</text>',
+        f'<g><animateTransform attributeName="transform" type="translate" values="0 12;0 12;0 0" keyTimes="0;.2;1" dur=".95s" fill="freeze"/>'
+        f'<text x="28" y="114" class="s" font-size="26" font-weight="bold" letter-spacing=".3" fill="url(#inkg)">{esc(name.upper())}<animate attributeName="opacity" values="0;0;1" keyTimes="0;.24;1" dur=".95s" fill="freeze"/></text></g>',
     ]
-    for i, line in enumerate(wrap_text(desc, w - 56, 15.5)):
-        body.append(
+    desc_lines = wrap_text(desc, w - 56, 15.5)
+    if desc_lines:
+        desc_svg = "".join(
             f'<text x="28" y="{146 + i * 22}" class="s" font-size="15.5" fill="#9A9B9F">{esc(line)}</text>'
+            for i, line in enumerate(desc_lines)
+        )
+        body.append(
+            f'<g><animateTransform attributeName="transform" type="translate" values="0 10;0 10;0 0" keyTimes="0;.22;1" dur="1s" fill="freeze"/>'
+            f'<animate attributeName="opacity" values="0;0;1" keyTimes="0;.28;1" dur="1s" fill="freeze"/>{desc_svg}</g>'
         )
     body.append(f'<line x1="28" y1="204" x2="562" y2="204" stroke="#FFFFFF" stroke-opacity=".06"/>')
     foot = []
@@ -505,11 +514,13 @@ def build_work_card(project: dict, idx: int, total: int) -> str:
             foot.append(f'<text x="{foot_x + 2:.1f}" y="226" class="s" font-size="13.5" fill="#B8B3AB">{esc(language)}</text>')
     else:
         foot.append(f'<text x="28" y="226" class="m" font-size="9.5" letter-spacing="1.8" fill="{DIM}">NOT LISTED ON GITHUB</text>')
-    body.append("".join(foot))
-    body.append(halo)
-    body.append(f'<circle cx="{dot_cx:.1f}" cy="221" r="3.4" fill="{dot_color}">{active_anim}</circle>')
-    body.append(
+    foot.append(halo)
+    foot.append(f'<circle cx="{dot_cx:.1f}" cy="221" r="3.4" fill="{dot_color}">{active_anim}</circle>')
+    foot.append(
         f'<text x="562" y="226" text-anchor="end" class="m" font-size="9.5" letter-spacing="1.2" fill="{INK if state == "active" else MUTED}">{esc(status)}</text>'
+    )
+    body.append(
+        f'<g><animate attributeName="opacity" values="0;0;1" keyTimes="0;.45;1" dur="1.2s" fill="freeze"/>{"".join(foot)}</g>'
     )
     body += [
         f'<path d="{plate_path(0.5, 0.5, w - 1, h - 1, 14)}" fill="none" stroke="{LINE}"/>',

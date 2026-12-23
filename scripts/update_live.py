@@ -333,6 +333,18 @@ def main() -> int:
         "totals": totals,
         "projects": projects,
     }
+    # If nothing in the public data changed, keep the old sync time so the
+    # scheduled run does not create a commit just for a new timestamp.
+    skip_keys = ("generated_at", "generated_label", "warnings", "partial")
+    if old:
+        old_data = {k: v for k, v in old.items() if k not in skip_keys}
+        new_data = {k: v for k, v in live.items() if k not in skip_keys}
+        if new_data == old_data:
+            for key in skip_keys:
+                if key in old:
+                    live[key] = old[key]
+            log("No new public GitHub changes; keeping cached data and sync time.")
+
     LIVE_PATH.write_text(json.dumps(live, indent=1, ensure_ascii=False) + "\n")
     log(f"Wrote data/live.json ({LIVE_PATH.stat().st_size / 1024:.1f} KB) at {live['generated_at']}")
 
