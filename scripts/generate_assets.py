@@ -215,29 +215,33 @@ def plate_path(x: float, y: float, w: float, h: float, cut: float = 16) -> str:
 
 
 def build_social(icon_key: str, label: str, idx: int) -> str:
-    w, h = 220, 264
-    px, py, pw, ph = 18, 12, 184, 196
-    aria = f"{label} social icon. Graphite metal badge with off-white mark and crimson light."
+    """Horizontal social pill, like the reference profile: icon left, label right."""
+    text = label.upper()
+    fs = 13.0
+    tw = len(text) * (fs * 0.66 + 1.3) + 2
+    w = int(math.ceil(14 + 22 + 10 + tw + 18))
+    h = 46
+    aria = f"{label} link. Graphite metal pill with off-white mark and crimson highlight."
+    extra = icon_defs([icon_key]) + (
+        f'<clipPath id="pill"><path d="{plate_path(0.5, 0.5, w - 1, h - 1, 10)}"/></clipPath>'
+    )
     body = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(aria)}">',
-        common_defs(w, h, icon_defs([icon_key])),
-        f'<ellipse cx="110" cy="216" rx="86" ry="18" fill="url(#cglow)" opacity=".55">'
-        f'<animate attributeName="opacity" values=".3;.65;.3" dur="{8.2 + idx * 0.4:.1f}s" repeatCount="indefinite"/></ellipse>',
+        common_defs(w, h, extra),
+        f'<ellipse cx="{w / 2:.1f}" cy="{h - 1:.1f}" rx="{w * 0.42:.1f}" ry="{h * 0.22:.1f}" fill="url(#cglow)" opacity=".45">'
+        f'<animate attributeName="opacity" values=".25;.62;.25" dur="{7.6 + idx * 0.5:.1f}s" repeatCount="indefinite"/></ellipse>',
     ]
-    # extrusion layers for the plate
-    for dy, color in ((10, "#020203"), (7.5, "#050506"), (5, "#08090A"), (2.5, "#0C0D0F")):
-        body.append(f'<path d="{plate_path(px, py + dy, pw, ph)}" fill="{color}"/>')
+    for dy, color in ((4, "#020203"), (2.5, "#060607"), (1.2, "#0B0C0E")):
+        body.append(f'<path d="{plate_path(0.5, 0.5 + dy, w - 1, h - 1, 10)}" fill="{color}"/>')
     body += [
-        f'<path d="{plate_path(px, py, pw, ph)}" fill="url(#plate)" stroke="url(#edge)" stroke-width="1.4"/>',
-        f'<path d="{plate_path(px + 7, py + 7, pw - 14, ph - 14, 12)}" fill="none" stroke="#FFFFFF" stroke-opacity=".06"/>',
-        f'<path d="{plate_path(px + 2, py + 2, pw - 4, ph - 4, 15)}" fill="url(#sheen)"/>',
-        f'<ellipse cx="158" cy="40" rx="80" ry="64" fill="url(#cglow)" opacity=".55"/>',
-        # crimson corner ticks
-        f'<path d="M{px + 24} {py + 1.5} H{px + 62}" stroke="{CRIMSON}" stroke-width="2"/>',
-        f'<path d="M{px + pw - 1.5} {py + ph - 62} V{py + ph - 24}" stroke="{CRIMSON}" stroke-width="2" opacity=".7"/>',
-        icon_art(icon_key, 110, 106, 92, idx, amp=2.6, dur=8.0 + idx * 0.6),
-        f'<text x="110" y="240" text-anchor="middle" class="s" font-size="16" font-weight="bold" letter-spacing="2.6" fill="{INK}">{esc(label.upper())}</text>',
-        f'<text x="110" y="256" text-anchor="middle" class="m" font-size="8.5" letter-spacing="2.4" fill="#55565A">0{idx + 1} / CHANNEL</text>',
+        f'<path d="{plate_path(0.5, 0.5, w - 1, h - 1, 10)}" fill="url(#plate)" stroke="url(#edge)" stroke-width="1.3"/>',
+        f'<g clip-path="url(#pill)">',
+        f'<path d="{plate_path(0.5, 0.5, w - 1, h - 1, 10)}" fill="url(#sheen)"/>',
+        f'<ellipse cx="{w - 26}" cy="0" rx="54" ry="30" fill="url(#cglow)" opacity=".5"/>',
+        f'</g>',
+        f'<path d="M14 2 H36" stroke="{CRIMSON}" stroke-width="1.8"/>',
+        mini_icon(icon_key, 25, 23, 22),
+        f'<text x="47" y="27.5" class="s" font-size="{fs}" font-weight="bold" letter-spacing="1.3" fill="{INK}">{esc(text)}</text>',
         "</svg>",
     ]
     return "".join(body)
@@ -415,33 +419,32 @@ def wrap_text(text: str, max_width: float, font_size: float) -> list[str]:
             cur = word
     if cur:
         lines.append(cur)
-    if len(lines) > 2:
-        lines = lines[:2]
-        lines[1] = truncate(lines[1] + " …", 90)
+    if len(lines) > 3:
+        lines = lines[:3]
+        lines[2] = truncate(lines[2] + " …", 90)
     return lines
 
 
 def build_work_card(project: dict, idx: int, total: int) -> str:
-    """Two-column project card: art band, name, description, live footer."""
+    """Project card like the reference: art band, name, description, footer stats and status."""
     w, h, band = 590, 248, 66
     name = str(project.get("name") or "PROJECT")
     desc = " ".join(str(project.get("description") or "").split())
-    status = truncate(project.get("status") or "STATUS UNAVAILABLE", 30).upper()
+    status = truncate(project.get("status") or "STATUS UNAVAILABLE", 28).upper()
     state = project.get("status_state") or "unknown"
     language = str(project.get("language") or "").upper()
     stars = project.get("stars")
     forks = project.get("forks")
-    pushed = str(project.get("pushed_at") or "")
     has_stats = stars is not None or forks is not None or bool(language)
     aria = f"{name}: {desc}. Status: {status}."
     dot_color = CRIMSON if state in ("active", "manual") else (MUTED if state == "muted" else DIM)
-    est_status_w = len(status) * 7.4 + 4
-    dot_cx = 566 - est_status_w - 12
+    est_status_w = len(status) * 6.9 + 4
+    dot_cx = 562 - est_status_w - 12
     active_anim = ""
     halo = ""
     if state == "active":
         halo = (
-            f'<circle cx="{dot_cx:.1f}" cy="36" r="9" fill="{CRIMSON}" opacity=".18">'
+            f'<circle cx="{dot_cx:.1f}" cy="221" r="8" fill="{CRIMSON}" opacity=".18">'
             f'<animate attributeName="opacity" values=".08;.28;.08" dur="4.8s" repeatCount="indefinite"/></circle>'
         )
         active_anim = (
@@ -453,6 +456,7 @@ def build_work_card(project: dict, idx: int, total: int) -> str:
         '<linearGradient id="bandg" x1="0" y1="0" x2="0" y2="1">'
         '<stop offset="0%" stop-color="#1A1B20"/><stop offset="100%" stop-color="#0B0C0E"/></linearGradient>'
     )
+    glow_x = 430 + (idx % 3) * 55
     body = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(aria)}">',
         common_defs(w, h, extra),
@@ -461,48 +465,43 @@ def build_work_card(project: dict, idx: int, total: int) -> str:
         f'<g clip-path="url(#cardclip)">',
         f'<rect width="{w}" height="{band}" fill="url(#bandg)"/>',
         f'<rect width="{w}" height="{band}" fill="url(#grid)"/>',
-        f'<ellipse cx="520" cy="0" rx="190" ry="86" fill="url(#cglow)" opacity=".55">'
+        f'<polygon points="{glow_x - 60},0 {w},0 {w},34 {glow_x + 40},{band}" fill="#FFFFFF" fill-opacity=".028"/>',
+        f'<polygon points="0,{band} 180,0 250,0 70,{band}" fill="#FFFFFF" fill-opacity=".02"/>',
+        f'<ellipse cx="{glow_x}" cy="0" rx="190" ry="86" fill="url(#cglow)" opacity=".55">'
         f'<animate attributeName="opacity" values=".3;.7;.3" dur="9s" repeatCount="indefinite"/></ellipse>',
-        f'<path d="M352 0 L442 {band} M422 0 L512 {band} M492 0 L582 {band}" stroke="#FFFFFF" stroke-opacity=".045" stroke-width="1"/>',
+        f'<path d="M{glow_x - 60} 0 L{glow_x + 40} {band} M{glow_x + 10} 0 L{glow_x + 110} {band} M{glow_x + 80} 0 L{glow_x + 170} {band}" stroke="#FFFFFF" stroke-opacity=".05" stroke-width="1"/>',
         f'<path d="M0 {band} H140" stroke="{CRIMSON}" stroke-width="2"/>',
         f'<line x1="0" y1="{band}.5" x2="{w}" y2="{band}.5" stroke="{LINE}"/>',
         f'</g>',
         f'<path d="M576 0 H590 V14" fill="none" stroke="{CRIMSON}" stroke-width="2" opacity=".55"/>',
-        f'<text x="28" y="39" class="m" font-size="9.5" letter-spacing="2" fill="{DIM}">PROJECT {idx + 1:02d} / {total:02d}</text>',
-        halo,
-        f'<circle cx="{dot_cx:.1f}" cy="36" r="4" fill="{dot_color}">{active_anim}</circle>',
-        f'<text x="566" y="39" text-anchor="end" class="m" font-size="10" letter-spacing="1.2" fill="{INK if state == "active" else MUTED}">{esc(status)}</text>',
         f'<text x="28" y="114" class="s" font-size="26" font-weight="bold" letter-spacing=".3" fill="url(#inkg)">{esc(name.upper())}</text>',
     ]
     for i, line in enumerate(wrap_text(desc, w - 56, 15.5)):
         body.append(
-            f'<text x="28" y="{145 + i * 23}" class="s" font-size="15.5" fill="#9A9B9F">{esc(line)}</text>'
+            f'<text x="28" y="{146 + i * 22}" class="s" font-size="15.5" fill="#9A9B9F">{esc(line)}</text>'
         )
-    body.append(f'<line x1="28" y1="196" x2="562" y2="196" stroke="#FFFFFF" stroke-opacity=".06"/>')
+    body.append(f'<line x1="28" y1="204" x2="562" y2="204" stroke="#FFFFFF" stroke-opacity=".06"/>')
+    foot = []
     if has_stats:
         foot_x = 28.0
-        foot = []
         if stars is not None:
-            foot.append(f'<path d="{STAR_PATH}" transform="translate({foot_x:.1f} 211) scale(.62)" fill="{MUTED}"/>')
-            foot.append(f'<text x="{foot_x + 20:.1f}" y="224" class="s" font-size="13.5" fill="#B8B3AB">{esc(num(stars))}</text>')
+            foot.append(f'<path d="{STAR_PATH}" transform="translate({foot_x:.1f} 213) scale(.62)" fill="{MUTED}"/>')
+            foot.append(f'<text x="{foot_x + 20:.1f}" y="226" class="s" font-size="13.5" fill="#B8B3AB">{esc(num(stars))}</text>')
             foot_x += 20 + len(num(stars)) * 7.4 + 16
         if forks is not None:
-            foot.append(f'<path d="{FORK_PATH}" transform="translate({foot_x:.1f} 211) scale(.62)" fill="none" stroke="{MUTED}" stroke-width="2.2" stroke-linecap="round"/>')
-            foot.append(f'<text x="{foot_x + 20:.1f}" y="224" class="s" font-size="13.5" fill="#B8B3AB">{esc(num(forks))}</text>')
+            foot.append(f'<path d="{FORK_PATH}" transform="translate({foot_x:.1f} 213) scale(.62)" fill="none" stroke="{MUTED}" stroke-width="2.2" stroke-linecap="round"/>')
+            foot.append(f'<text x="{foot_x + 20:.1f}" y="226" class="s" font-size="13.5" fill="#B8B3AB">{esc(num(forks))}</text>')
             foot_x += 20 + len(num(forks)) * 7.4 + 16
         if language:
-            foot.append(f'<text x="{foot_x + 2:.1f}" y="224" class="s" font-size="13.5" fill="#B8B3AB">{esc(language)}</text>')
-        if pushed:
-            try:
-                d = dt.date.fromisoformat(pushed[:10])
-                pushed_txt = f"PUSHED {MONTHS[d.month - 1]} {d.year}"
-            except ValueError:
-                pushed_txt = ""
-            if pushed_txt:
-                foot.append(f'<text x="562" y="224" text-anchor="end" class="m" font-size="9.5" letter-spacing="1.2" fill="{DIM}">{esc(pushed_txt)}</text>')
-        body.append("".join(foot))
+            foot.append(f'<text x="{foot_x + 2:.1f}" y="226" class="s" font-size="13.5" fill="#B8B3AB">{esc(language)}</text>')
     else:
-        body.append(f'<text x="28" y="224" class="m" font-size="9.5" letter-spacing="1.8" fill="{DIM}">NOT LISTED ON GITHUB</text>')
+        foot.append(f'<text x="28" y="226" class="m" font-size="9.5" letter-spacing="1.8" fill="{DIM}">NOT LISTED ON GITHUB</text>')
+    body.append("".join(foot))
+    body.append(halo)
+    body.append(f'<circle cx="{dot_cx:.1f}" cy="221" r="3.4" fill="{dot_color}">{active_anim}</circle>')
+    body.append(
+        f'<text x="562" y="226" text-anchor="end" class="m" font-size="9.5" letter-spacing="1.2" fill="{INK if state == "active" else MUTED}">{esc(status)}</text>'
+    )
     body += [
         f'<path d="{plate_path(0.5, 0.5, w - 1, h - 1, 14)}" fill="none" stroke="{LINE}"/>',
         "</svg>",

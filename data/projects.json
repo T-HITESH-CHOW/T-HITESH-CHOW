@@ -1,28 +1,10 @@
 {
-  "_comment": "Order and descriptions for the Selected work cards. Status comes from live GitHub data. Set manual_status only when a project has no public repository and the automatic status cannot be found.",
+  "_comment": "Order and descriptions for the Selected work cards. Only projects that are actually built and public are listed. Status comes from live GitHub data. Set manual_status only when a project has no public repository and the automatic status cannot be found.",
   "projects": [
     {
       "name": "RECONX",
       "repo": "RECONX",
       "description": "Scope-checked reconnaissance and attack surface intelligence framework",
-      "manual_status": null
-    },
-    {
-      "name": "REDFENCE",
-      "repo": null,
-      "description": "Autonomous AI security platform",
-      "manual_status": null
-    },
-    {
-      "name": "ReconForge",
-      "repo": null,
-      "description": "Attack surface intelligence",
-      "manual_status": null
-    },
-    {
-      "name": "SentinelLLM",
-      "repo": null,
-      "description": "LLM security research",
       "manual_status": null
     },
     {

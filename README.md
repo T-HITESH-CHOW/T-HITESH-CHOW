@@ -15,13 +15,10 @@ Currently: autonomous security agents, AI red teaming, attack surface intelligen
 <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/h-socials.svg" alt="Socials" width="100%">
 
 <p align="center">
-  <a href="https://github.com/T-HITESH-CHOW"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-github.svg" alt="GitHub" width="140"></a>
-  &nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/hitesh-talapanani-976890384/"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-linkedin.svg" alt="LinkedIn" width="140"></a>
-  &nbsp;&nbsp;
-  <a href="https://www.instagram.com/hitesh_chow/"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-instagram.svg" alt="Instagram" width="140"></a>
-  &nbsp;&nbsp;
-  <a href="mailto:talapanani.hitesh.chowdhury@gmail.com"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-email.svg" alt="Email" width="140"></a>
+  <a href="https://github.com/T-HITESH-CHOW"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-github.svg" alt="GitHub" height="46"></a>
+  <a href="https://www.linkedin.com/in/hitesh-talapanani-976890384/"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-linkedin.svg" alt="LinkedIn" height="46"></a>
+  <a href="https://www.instagram.com/hitesh_chow/"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-instagram.svg" alt="Instagram" height="46"></a>
+  <a href="mailto:talapanani.hitesh.chowdhury@gmail.com"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-email.svg" alt="Email" height="46"></a>
 </p>
 
 <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/divider.svg" alt="" width="100%">
@@ -30,16 +27,10 @@ Currently: autonomous security agents, AI red teaming, attack surface intelligen
 
 <p align="center">
   <a href="https://github.com/T-HITESH-CHOW/RECONX"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-reconx.svg" alt="RECONX project card" width="49%"></a>
-  <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-redfence.svg" alt="REDFENCE project card" width="49%">
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-reconforge.svg" alt="ReconForge project card" width="49%">
-  <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-sentinelllm.svg" alt="SentinelLLM project card" width="49%">
-</p>
-
-<p align="center">
   <a href="https://github.com/T-HITESH-CHOW/webscannerv01"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-webscannerv01.svg" alt="WebScannerV01 project card" width="49%"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/T-HITESH-CHOW/vibecheck"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-vibecheck.svg" alt="VibeCheck project card" width="49%"></a>
 </p>
 

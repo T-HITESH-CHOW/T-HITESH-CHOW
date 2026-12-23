@@ -17,9 +17,9 @@ panels and slow SMIL motion.
 | `h-about.svg`, `h-socials.svg`, `h-work.svg`, `h-stack.svg`, `h-live.svg` | 1600 x 92 | Section headings |
 | `intro.svg` | 1600 x 218 | Animated short introduction |
 | `divider.svg` | 1600 x 30 | Divider with a slow crimson light pass |
-| `social-*.svg` | 220 x 264 | 3D graphite-metal GitHub, LinkedIn, Instagram and Email badges |
+| `social-*.svg` | variable x 46 | Horizontal graphite pills: 3D metal icon on the left and label on the right |
 | `stack.svg` | 1200 x 300 | Compact stack board: five category labels with scrolling tool-chip rows |
-| `work-*.svg` | 590 x 248 | Project cards generated from live GitHub data, shown in a two-column grid |
+| `work-*.svg` | 590 x 248 | Project cards in a two-column grid: art band, name, description, footer stats and live status |
 | `live-stats.svg` | 1200 x 680 | Live statistics, contribution heatmap, languages and recent commits |
 
 All motion uses SMIL inside local SVG files. When an animation is not
