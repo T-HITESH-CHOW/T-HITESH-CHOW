@@ -288,6 +288,7 @@ def main() -> int:
             status, state = (str(manual), "manual") if manual else ("STATUS UNAVAILABLE", "unknown")
         else:
             status, state = project_status(info, manual, now)
+        pushed = parse_iso(info.get("pushed_at")) if info else None
         projects.append({
             "name": name,
             "repo": repo_key or None,
@@ -296,6 +297,10 @@ def main() -> int:
             "status": status,
             "status_state": state,
             "meta": project_meta(info) if info else ("MANUAL STATUS" if state == "manual" else ""),
+            "language": info.get("language") if info else None,
+            "stars": int(info.get("stargazers_count") or 0) if info else None,
+            "forks": int(info.get("forks_count") or 0) if info else None,
+            "pushed_at": pushed.date().isoformat() if pushed else None,
         })
 
     if repos is not None:

@@ -12,6 +12,7 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
+import math
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -242,76 +243,122 @@ def build_social(icon_key: str, label: str, idx: int) -> str:
     return "".join(body)
 
 
-# --------------------------------------------------------------------------- skills
+# --------------------------------------------------------------------------- stack
 
-STACK_PANELS = [
-    ("skills-programming.svg", "01", "PROGRAMMING", [
+STACK_ROWS = [
+    ("PROGRAMMING", [
         ("Python", "python"), ("C", "c"), ("Bash", "bash"),
     ]),
-    ("skills-ai-development.svg", "02", "AI DEVELOPMENT", [
+    ("AI DEVELOPMENT", [
         ("Vibe Coding", "openai"), ("AI Agents", "probot"),
         ("Multi-Tool Workflows", "githubactions"), ("Prompt Engineering", "googlegemini"),
     ]),
-    ("skills-offensive.svg", "03", "OFFENSIVE SECURITY", [
+    ("OFFENSIVE SECURITY", [
         ("Kali Linux", "kalilinux"), ("Nmap", "emblem-nmap"), ("Burp Suite", "burpsuite"),
         ("Metasploit", "metasploit"), ("OWASP ZAP", "owasp"), ("Wireshark", "wireshark"),
         ("SQLmap", "emblem-sqlmap"), ("Nuclei", "emblem-nuclei"), ("Subfinder", "emblem-subfinder"),
         ("FFUF", "emblem-ffuf"), ("Gobuster", "emblem-gobuster"),
     ]),
-    ("skills-ai-security.svg", "04", "AI & AI SECURITY", [
+    ("AI & AI SECURITY", [
         ("OpenRouter", "openrouter"), ("LangChain", "langchain"), ("LangGraph", "langgraph"),
         ("PyTorch", "pytorch"), ("Hugging Face", "huggingface"), ("FastAPI", "fastapi"),
         ("OWASP LLM Top 10", "owasp"),
     ]),
-    ("skills-infrastructure.svg", "05", "INFRASTRUCTURE", [
+    ("INFRASTRUCTURE", [
         ("Git", "git"), ("GitHub", "github"), ("Docker", "docker"), ("Linux", "linux"),
         ("PostgreSQL", "postgresql"), ("SQLite", "sqlite"), ("VS Code", "vscode"), ("Postman", "postman"),
     ]),
 ]
 
+STAR_PATH = "M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.6l-5.3 2.9 1.1-5.9L3.4 9.5l6-.8z"
+FORK_PATH = ("M6 3.5a2 2 0 1 0 0 4a2 2 0 1 0 0-4zM18 3.5a2 2 0 1 0 0 4a2 2 0 1 0 0-4z"
+             "M12 16.5a2 2 0 1 0 0 4a2 2 0 1 0 0-4zM6 7.5v1.5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7.5M12 12v4.5")
 
-def build_skills(filename: str, kicker: str, title: str, items, idx_offset: int) -> str:
+
+def mini_icon(key: str, cx: float, cy: float, size: float) -> str:
+    s = size / 24.0
+    uses = "".join(
+        f'<use href="#ic-{key}" transform="translate({dx:.2f} {dy:.2f})" fill="{color}"/>'
+        for dx, dy, color in EXTRUSION[:3]
+    )
+    return (
+        f'<ellipse cx="{cx:.1f}" cy="{cy + size * 0.45:.1f}" rx="{size * 0.36:.1f}" ry="{size * 0.10:.1f}" fill="url(#drop)"/>'
+        f'<g transform="translate({cx:.1f} {cy:.1f})"><g transform="scale({s:.3f}) translate(-12 -12)">'
+        f'{uses}<use href="#ic-{key}" fill="url(#metal)"/></g></g>'
+    )
+
+
+def build_stack() -> str:
+    """Compact stack board: category labels on the left, chip rows sliding slowly."""
     w = 1200
-    cols = 6
-    tile_w, tile_h, gap = 176, 158, 12
-    x0, top = 42, 112
-    rows = (len(items) + cols - 1) // cols
-    h = top + rows * tile_h + max(0, rows - 1) * gap + 26
-    labels = ", ".join(label for label, _ in items)
-    aria = f"{title}: {labels}."
+    row_h, gap, pad = 44, 10, 20
+    rows = len(STACK_ROWS)
+    h = pad * 2 + rows * row_h + (rows - 1) * gap
+    vx, vw = 190, 1000
+    all_keys = [key for _, items in STACK_ROWS for _, key in items]
+    aria = "Stack: " + "; ".join(
+        f"{category}: " + ", ".join(label for label, _ in items)
+        for category, items in STACK_ROWS
+    ) + "."
+    extra = icon_defs(all_keys) + (
+        '<linearGradient id="edgefade" x1="0" y1="0" x2="1" y2="0">'
+        '<stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="9%" stop-color="#fff"/>'
+        '<stop offset="91%" stop-color="#fff"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+    )
+    for i in range(rows):
+        ry = pad + i * (row_h + gap)
+        extra += (
+            f'<mask id="mrow{i}" maskUnits="userSpaceOnUse" x="{vx}" y="{ry}" width="{vw}" height="{row_h}">'
+            f'<rect x="{vx}" y="{ry}" width="{vw}" height="{row_h}" fill="url(#edgefade)"/></mask>'
+        )
+    row_defs = []
+    row_markup = []
+    for i, (category, items) in enumerate(STACK_ROWS):
+        ry = pad + i * (row_h + gap)
+        chips = []
+        x = 0.0
+        for label, key in items:
+            fs = 12.0
+            tw = len(label) * (fs * 0.63 + 0.8) + 2
+            cw = float(math.ceil(12 + 20 + 8 + tw + 14))
+            chip_y = ry + (row_h - 40) / 2
+            chips.append(
+                f'<path d="{plate_path(x, chip_y + 2, cw, 40, 8)}" fill="#030304"/>'
+                f'<path d="{plate_path(x, chip_y, cw, 40, 8)}" fill="url(#tile)" stroke="#2A2B30" stroke-width="1"/>'
+                f'<path d="M{x + 9:.1f} {chip_y + 1.5:.1f} H{x + 23:.1f}" stroke="{CRIMSON}" stroke-width="1.6"/>'
+                + mini_icon(key, x + 22, chip_y + 20, 20)
+                + f'<text x="{x + 42:.1f}" y="{chip_y + 25:.1f}" class="s" font-size="{fs}" font-weight="bold" letter-spacing=".8" fill="#D9D4CC">{esc(label.upper())}</text>'
+            )
+            x += cw + 10
+        row_w = x
+        copies = int(math.ceil((vw + row_w) / row_w)) + 1
+        dur = max(18.0, row_w / 24.0)
+        values = f"0 0;-{row_w:.1f} 0" if i % 2 == 0 else f"-{row_w:.1f} 0;0 0"
+        row_defs.append(f'<g id="srow{i}">{"".join(chips)}</g>')
+        uses = "".join(
+            f'<use href="#srow{i}" transform="translate({k * row_w:.1f} 0)"/>'
+            for k in range(copies)
+        )
+        row_markup.append(
+            f'<text x="28" y="{ry + row_h / 2 + 3.5:.1f}" class="m" font-size="10" letter-spacing="2" fill="{MUTED}">{esc(category)}</text>'
+            f'<line x1="176" y1="{ry + 8}" x2="176" y2="{ry + row_h - 8}" stroke="#FFFFFF" stroke-opacity=".07"/>'
+            f'<g mask="url(#mrow{i})"><g transform="translate({vx} 0)"><g>'
+            f'<animateTransform attributeName="transform" type="translate" values="{values}" '
+            f'dur="{dur:.1f}s" repeatCount="indefinite"/>{uses}</g></g></g>'
+        )
+    extra += "".join(row_defs)
     body = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(aria)}">',
-        common_defs(w, h, icon_defs([key for _, key in items])),
+        common_defs(w, h, extra),
         f'<rect width="{w}" height="{h}" fill="{BG}"/>',
         f'<rect width="{w}" height="{h}" fill="url(#grid)"/>',
-        f'<ellipse cx="1090" cy="10" rx="280" ry="170" fill="url(#cglow)" opacity=".5">'
-        f'<animate attributeName="opacity" values=".3;.7;.3" dur="10s" repeatCount="indefinite"/></ellipse>',
+        f'<ellipse cx="1090" cy="0" rx="300" ry="170" fill="url(#cglow)" opacity=".45">'
+        f'<animate attributeName="opacity" values=".25;.62;.25" dur="10s" repeatCount="indefinite"/></ellipse>',
         f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" fill="none" stroke="{LINE}"/>',
         f'<rect x="0" y="0" width="3" height="{h}" fill="{CRIMSON}"/>',
-        f'<text x="42" y="38" class="m" font-size="10.5" letter-spacing="3" fill="{MUTED}">STACK / {esc(kicker)}</text>',
-        f'<text x="42" y="76" class="s" font-size="33" font-weight="bold" letter-spacing=".4" fill="url(#inkg)">{esc(title)}<animate attributeName="opacity" values="0;0;1" keyTimes="0;.2;1" dur=".9s" fill="freeze"/></text>',
-        f'<text x="1158" y="42" text-anchor="end" class="m" font-size="10" letter-spacing="2.4" fill="#44454A">{len(items):02d} TOOLS</text>',
-        f'<line x1="42" y1="96" x2="1158" y2="96" stroke="#FFFFFF" stroke-opacity=".08"/>',
-        f'<rect x="42" y="95" width="64" height="2" fill="{CRIMSON}"/>',
+        *row_markup,
+        "</svg>",
     ]
-    for i, (label, key) in enumerate(items):
-        row, col = divmod(i, cols)
-        x = x0 + col * (tile_w + gap)
-        y = top + row * (tile_h + gap)
-        idx = idx_offset + i
-        body.append(
-            f'<g>'
-            f'<path d="{plate_path(x, y + 4, tile_w, tile_h, 9)}" fill="#030304"/>'
-            f'<path d="{plate_path(x, y, tile_w, tile_h, 9)}" fill="url(#tile)" stroke="#2A2B30" stroke-width="1"/>'
-            f'<path d="{plate_path(x + 4, y + 4, tile_w - 8, tile_h - 8, 7)}" fill="url(#sheen)"/>'
-            f'<path d="M{x + 10} {y + 1.5} H{x + 34}" stroke="{CRIMSON}" stroke-width="2"/>'
-            + icon_art(key, x + tile_w / 2, y + 62, 58, idx, amp=2.0, dur=7.2 + (idx % 4) * 0.8)
-            + f'<text x="{x + tile_w / 2:.1f}" y="{y + 131}" text-anchor="middle" class="s" '
-              f'font-size="{11.4 if len(label) > 17 else 12.6}" font-weight="bold" '
-              f'letter-spacing="{0.4 if len(label) > 17 else 0.7}" fill="#D9D4CC">{esc(label.upper())}</text>'
-            f'</g>'
-        )
-    body.append("</svg>")
     return "".join(body)
 
 
@@ -338,6 +385,10 @@ def load_projects(live: dict) -> list[dict]:
             "status_state": "manual" if p.get("manual_status") else "unknown",
             "href": None,
             "meta": "",
+            "language": None,
+            "stars": None,
+            "forks": None,
+            "pushed_at": None,
         })
     return out
 
@@ -349,44 +400,111 @@ def truncate(text: str, limit: int) -> str:
     return text[: limit - 1].rstrip() + "…"
 
 
+def wrap_text(text: str, max_width: float, font_size: float) -> list[str]:
+    words = str(text).split()
+    if not words:
+        return []
+    lines: list[str] = []
+    cur = ""
+    for word in words:
+        cand = word if not cur else cur + " " + word
+        if len(cand) * font_size * 0.53 <= max_width or not cur:
+            cur = cand
+        else:
+            lines.append(cur)
+            cur = word
+    if cur:
+        lines.append(cur)
+    if len(lines) > 2:
+        lines = lines[:2]
+        lines[1] = truncate(lines[1] + " …", 90)
+    return lines
+
+
 def build_work_card(project: dict, idx: int, total: int) -> str:
-    w, h = 1200, 112
+    """Two-column project card: art band, name, description, live footer."""
+    w, h, band = 590, 248, 66
     name = str(project.get("name") or "PROJECT")
-    desc = truncate(project.get("description") or "", 84)
-    status = truncate(project.get("status") or "STATUS UNAVAILABLE", 34).upper()
+    desc = " ".join(str(project.get("description") or "").split())
+    status = truncate(project.get("status") or "STATUS UNAVAILABLE", 30).upper()
     state = project.get("status_state") or "unknown"
-    meta = truncate(project.get("meta") or "", 46).upper()
+    language = str(project.get("language") or "").upper()
+    stars = project.get("stars")
+    forks = project.get("forks")
+    pushed = str(project.get("pushed_at") or "")
+    has_stats = stars is not None or forks is not None or bool(language)
     aria = f"{name}: {desc}. Status: {status}."
     dot_color = CRIMSON if state in ("active", "manual") else (MUTED if state == "muted" else DIM)
-    est_status_w = len(status) * 8.2 + 4
-    dot_cx = 1160 - est_status_w - 14
+    est_status_w = len(status) * 7.4 + 4
+    dot_cx = 566 - est_status_w - 12
     active_anim = ""
     halo = ""
     if state == "active":
         halo = (
-            f'<circle cx="{dot_cx:.1f}" cy="40" r="9" fill="{CRIMSON}" opacity=".18">'
+            f'<circle cx="{dot_cx:.1f}" cy="36" r="9" fill="{CRIMSON}" opacity=".18">'
             f'<animate attributeName="opacity" values=".08;.28;.08" dur="4.8s" repeatCount="indefinite"/></circle>'
         )
         active_anim = (
             f'<animate attributeName="opacity" values=".5;1;.5" dur="4.8s" '
             f'begin="{-(idx * 0.7) % 4.8:.2f}s" repeatCount="indefinite"/>'
         )
+    extra = (
+        f'<clipPath id="cardclip"><path d="{plate_path(0.5, 0.5, w - 1, h - 1, 14)}"/></clipPath>'
+        '<linearGradient id="bandg" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0%" stop-color="#1A1B20"/><stop offset="100%" stop-color="#0B0C0E"/></linearGradient>'
+    )
     body = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(aria)}">',
-        common_defs(w, h),
+        common_defs(w, h, extra),
         f'<rect width="{w}" height="{h}" fill="{BG}"/>',
         f'<rect width="{w}" height="{h}" fill="url(#grid)"/>',
-        f'<ellipse cx="1100" cy="0" rx="240" ry="120" fill="url(#cglow)" opacity=".35"/>',
-        f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" fill="none" stroke="{LINE}"/>',
-        f'<rect x="0" y="0" width="3" height="{h}" fill="{CRIMSON}"/>',
-        f'<path d="M1182 0 H1200 V18" fill="none" stroke="{CRIMSON}" stroke-width="2" opacity=".55"/>',
-        f'<text x="36" y="45" class="s" font-size="28" font-weight="bold" letter-spacing=".4" fill="url(#inkg)">{esc(name.upper())}</text>',
-        f'<text x="36" y="76" class="s" font-size="16.5" fill="#9A9B9F">{esc(desc)}</text>',
+        f'<g clip-path="url(#cardclip)">',
+        f'<rect width="{w}" height="{band}" fill="url(#bandg)"/>',
+        f'<rect width="{w}" height="{band}" fill="url(#grid)"/>',
+        f'<ellipse cx="520" cy="0" rx="190" ry="86" fill="url(#cglow)" opacity=".55">'
+        f'<animate attributeName="opacity" values=".3;.7;.3" dur="9s" repeatCount="indefinite"/></ellipse>',
+        f'<path d="M352 0 L442 {band} M422 0 L512 {band} M492 0 L582 {band}" stroke="#FFFFFF" stroke-opacity=".045" stroke-width="1"/>',
+        f'<path d="M0 {band} H140" stroke="{CRIMSON}" stroke-width="2"/>',
+        f'<line x1="0" y1="{band}.5" x2="{w}" y2="{band}.5" stroke="{LINE}"/>',
+        f'</g>',
+        f'<path d="M576 0 H590 V14" fill="none" stroke="{CRIMSON}" stroke-width="2" opacity=".55"/>',
+        f'<text x="28" y="39" class="m" font-size="9.5" letter-spacing="2" fill="{DIM}">PROJECT {idx + 1:02d} / {total:02d}</text>',
         halo,
-        f'<circle cx="{dot_cx:.1f}" cy="40" r="4" fill="{dot_color}">{active_anim}</circle>',
-        f'<text x="1160" y="44" text-anchor="end" class="m" font-size="11" letter-spacing="1.3" fill="{INK if state == "active" else MUTED}">{esc(status)}</text>',
-        f'<text x="1160" y="74" text-anchor="end" class="m" font-size="10.3" letter-spacing="1.1" fill="{DIM}">{esc(meta)}</text>',
-        f'<text x="1160" y="97" text-anchor="end" class="m" font-size="9" letter-spacing="1.8" fill="#3E3F44">PROJECT {idx + 1:02d} / {total:02d}</text>',
+        f'<circle cx="{dot_cx:.1f}" cy="36" r="4" fill="{dot_color}">{active_anim}</circle>',
+        f'<text x="566" y="39" text-anchor="end" class="m" font-size="10" letter-spacing="1.2" fill="{INK if state == "active" else MUTED}">{esc(status)}</text>',
+        f'<text x="28" y="114" class="s" font-size="26" font-weight="bold" letter-spacing=".3" fill="url(#inkg)">{esc(name.upper())}</text>',
+    ]
+    for i, line in enumerate(wrap_text(desc, w - 56, 15.5)):
+        body.append(
+            f'<text x="28" y="{145 + i * 23}" class="s" font-size="15.5" fill="#9A9B9F">{esc(line)}</text>'
+        )
+    body.append(f'<line x1="28" y1="196" x2="562" y2="196" stroke="#FFFFFF" stroke-opacity=".06"/>')
+    if has_stats:
+        foot_x = 28.0
+        foot = []
+        if stars is not None:
+            foot.append(f'<path d="{STAR_PATH}" transform="translate({foot_x:.1f} 211) scale(.62)" fill="{MUTED}"/>')
+            foot.append(f'<text x="{foot_x + 20:.1f}" y="224" class="s" font-size="13.5" fill="#B8B3AB">{esc(num(stars))}</text>')
+            foot_x += 20 + len(num(stars)) * 7.4 + 16
+        if forks is not None:
+            foot.append(f'<path d="{FORK_PATH}" transform="translate({foot_x:.1f} 211) scale(.62)" fill="none" stroke="{MUTED}" stroke-width="2.2" stroke-linecap="round"/>')
+            foot.append(f'<text x="{foot_x + 20:.1f}" y="224" class="s" font-size="13.5" fill="#B8B3AB">{esc(num(forks))}</text>')
+            foot_x += 20 + len(num(forks)) * 7.4 + 16
+        if language:
+            foot.append(f'<text x="{foot_x + 2:.1f}" y="224" class="s" font-size="13.5" fill="#B8B3AB">{esc(language)}</text>')
+        if pushed:
+            try:
+                d = dt.date.fromisoformat(pushed[:10])
+                pushed_txt = f"PUSHED {MONTHS[d.month - 1]} {d.year}"
+            except ValueError:
+                pushed_txt = ""
+            if pushed_txt:
+                foot.append(f'<text x="562" y="224" text-anchor="end" class="m" font-size="9.5" letter-spacing="1.2" fill="{DIM}">{esc(pushed_txt)}</text>')
+        body.append("".join(foot))
+    else:
+        body.append(f'<text x="28" y="224" class="m" font-size="9.5" letter-spacing="1.8" fill="{DIM}">NOT LISTED ON GITHUB</text>')
+    body += [
+        f'<path d="{plate_path(0.5, 0.5, w - 1, h - 1, 14)}" fill="none" stroke="{LINE}"/>',
         "</svg>",
     ]
     return "".join(body)
@@ -652,10 +770,7 @@ def generate_all() -> None:
     for idx, (icon_key, label, filename) in enumerate(SOCIALS):
         write_asset(filename, build_social(icon_key, label, idx))
 
-    idx_offset = 0
-    for filename, kicker, title, items in STACK_PANELS:
-        write_asset(filename, build_skills(filename, kicker, title, items, idx_offset))
-        idx_offset += len(items)
+    write_asset("stack.svg", build_stack())
 
     projects = load_projects(live)
     for idx, project in enumerate(projects):

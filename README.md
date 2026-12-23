@@ -1,4 +1,4 @@
-<p align="left">
+<p align="center">
   <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/hero.svg?v=3" alt="Hitesh. Think like an attacker. Engineer like a defender." width="100%">
 </p>
 
@@ -28,43 +28,26 @@ Currently: autonomous security agents, AI red teaming, attack surface intelligen
 
 <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/h-work.svg" alt="Selected work" width="100%">
 
-<p align="left">
-  <a href="https://github.com/T-HITESH-CHOW/RECONX"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-reconx.svg" alt="RECONX project card" width="100%"></a>
+<p align="center">
+  <a href="https://github.com/T-HITESH-CHOW/RECONX"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-reconx.svg" alt="RECONX project card" width="49%"></a>
+  <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-redfence.svg" alt="REDFENCE project card" width="49%">
 </p>
 
-<p align="left">
-  <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-redfence.svg" alt="REDFENCE project card" width="100%">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-reconforge.svg" alt="ReconForge project card" width="49%">
+  <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-sentinelllm.svg" alt="SentinelLLM project card" width="49%">
 </p>
 
-<p align="left">
-  <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-reconforge.svg" alt="ReconForge project card" width="100%">
+<p align="center">
+  <a href="https://github.com/T-HITESH-CHOW/webscannerv01"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-webscannerv01.svg" alt="WebScannerV01 project card" width="49%"></a>
+  <a href="https://github.com/T-HITESH-CHOW/vibecheck"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-vibecheck.svg" alt="VibeCheck project card" width="49%"></a>
 </p>
-
-<p align="left">
-  <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-sentinelllm.svg" alt="SentinelLLM project card" width="100%">
-</p>
-
-<p align="left">
-  <a href="https://github.com/T-HITESH-CHOW/webscannerv01"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-webscannerv01.svg" alt="WebScannerV01 project card" width="100%"></a>
-</p>
-
-<p align="left">
-  <a href="https://github.com/T-HITESH-CHOW/vibecheck"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/work-vibecheck.svg" alt="VibeCheck project card" width="100%"></a>
-</p>
-
-<img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/divider.svg" alt="" width="100%">
 
 <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/h-stack.svg" alt="Stack" width="100%">
 
-<img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/skills-programming.svg" alt="Programming: Python, C, Bash" width="100%">
-
-<img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/skills-ai-development.svg" alt="AI development: Vibe Coding, AI Agents, Multi-Tool Workflows, Prompt Engineering" width="100%">
-
-<img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/skills-offensive.svg" alt="Offensive security: Kali Linux, Nmap, Burp Suite, Metasploit, OWASP ZAP, Wireshark, SQLmap, Nuclei, Subfinder, FFUF, Gobuster" width="100%">
-
-<img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/skills-ai-security.svg" alt="AI and AI security: OpenRouter, LangChain, LangGraph, PyTorch, Hugging Face, FastAPI, OWASP LLM Top 10" width="100%">
-
-<img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/skills-infrastructure.svg" alt="Infrastructure: Git, GitHub, Docker, Linux, PostgreSQL, SQLite, VS Code, Postman" width="100%">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/stack.svg" alt="Stack: Programming - Python, C, Bash; AI Development - Vibe Coding, AI Agents, Multi-Tool Workflows, Prompt Engineering; Offensive security - Kali Linux, Nmap, Burp Suite, Metasploit, OWASP ZAP, Wireshark, SQLmap, Nuclei, Subfinder, FFUF, Gobuster; AI and AI security - OpenRouter, LangChain, LangGraph, PyTorch, Hugging Face, FastAPI, OWASP LLM Top 10; Infrastructure - Git, GitHub, Docker, Linux, PostgreSQL, SQLite, VS Code, Postman" width="100%">
+</p>
 
 <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/divider.svg" alt="" width="100%">
 

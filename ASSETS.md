@@ -18,8 +18,8 @@ panels and slow SMIL motion.
 | `intro.svg` | 1600 x 218 | Animated short introduction |
 | `divider.svg` | 1600 x 30 | Divider with a slow crimson light pass |
 | `social-*.svg` | 220 x 264 | 3D graphite-metal GitHub, LinkedIn, Instagram and Email badges |
-| `skills-*.svg` | 1200 wide | 3D graphite-metal technology tiles in five categories |
-| `work-*.svg` | 1200 x 112 | Project cards generated from live GitHub data |
+| `stack.svg` | 1200 x 300 | Compact stack board: five category labels with scrolling tool-chip rows |
+| `work-*.svg` | 590 x 248 | Project cards generated from live GitHub data, shown in a two-column grid |
 | `live-stats.svg` | 1200 x 680 | Live statistics, contribution heatmap, languages and recent commits |
 
 All motion uses SMIL inside local SVG files. When an animation is not
@@ -34,7 +34,8 @@ in `scripts/icons.json`.
 ## Live updates
 
 - `data/projects.json` holds project order, descriptions and optional
-  `manual_status` for projects without a public repository.
+  `manual_status` for projects without a public repository. The generated
+  `data/live.json` stores repo language, stars, forks and push date for the cards.
 - `scripts/update_live.py` fetches the public GitHub profile, repositories,
   repository languages, recent commits and the contribution calendar
   (GraphQL). It writes `data/live.json` and rebuilds all SVGs.
