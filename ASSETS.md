@@ -14,8 +14,8 @@ panels and slow SMIL motion.
 | --- | --- | --- |
 | `hero.svg` | 1600 x 460 | Uploaded banner, unchanged |
 | `quotes.svg` | 1600 x 626 | Uploaded closing statement, unchanged |
-| `h-about.svg`, `h-socials.svg`, `h-work.svg`, `h-stack.svg`, `h-live.svg` | 1600 x 92 | Section headings |
-| `intro.svg` | 1600 x 218 | Animated short introduction |
+| `h-socials.svg`, `h-work.svg`, `h-stack.svg`, `h-live.svg` | 1600 x 92 | Section headings |
+| `about.svg` | 1600 x 360 | One banner-style About block with heading, intro, paragraphs and current focus |
 | `divider.svg` | 1600 x 30 | Divider with a slow crimson light pass |
 | `social-*.svg` | variable x 46 | Horizontal graphite pills: 3D metal icon on the left and label on the right |
 | `stack.svg` | 1200 x 300 | Compact stack board: five category labels with scrolling tool-chip rows |

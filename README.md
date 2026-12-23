@@ -2,23 +2,17 @@
   <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/hero.svg?v=3" alt="Hitesh. Think like an attacker. Engineer like a defender." width="100%">
 </p>
 
-<img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/h-about.svg" alt="About" width="100%">
-
-<img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/intro.svg" alt="Cybersecurity engineer and researcher." width="100%">
-
-Cybersecurity engineer and researcher. I explore the intersection of offensive security, artificial intelligence and security engineering.
-
-Currently: autonomous security agents, AI red teaming, attack surface intelligence, vulnerability research.
+<img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/about.svg" alt="About: Cybersecurity engineer and researcher. I explore the intersection of offensive security, artificial intelligence and security engineering. Currently: autonomous security agents, AI red teaming, attack surface intelligence, vulnerability research." width="100%">
 
 <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/divider.svg" alt="" width="100%">
 
 <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/h-socials.svg" alt="Socials" width="100%">
 
 <p align="center">
-  <a href="https://github.com/T-HITESH-CHOW"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-github.svg" alt="GitHub" height="46"></a>
-  <a href="https://www.linkedin.com/in/hitesh-talapanani-976890384/"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-linkedin.svg" alt="LinkedIn" height="46"></a>
-  <a href="https://www.instagram.com/hitesh_chow/"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-instagram.svg" alt="Instagram" height="46"></a>
-  <a href="mailto:talapanani.hitesh.chowdhury@gmail.com"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-email.svg" alt="Email" height="46"></a>
+  <a href="https://github.com/T-HITESH-CHOW"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-github.svg" alt="GitHub" height="53"></a>
+  <a href="https://www.linkedin.com/in/hitesh-talapanani-976890384/"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-linkedin.svg" alt="LinkedIn" height="53"></a>
+  <a href="https://www.instagram.com/hitesh_chow/"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-instagram.svg" alt="Instagram" height="53"></a>
+  <a href="mailto:talapanani.hitesh.chowdhury@gmail.com"><img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/social-email.svg" alt="Email" height="53"></a>
 </p>
 
 <img src="https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/assets/divider.svg" alt="" width="100%">

@@ -131,7 +131,6 @@ def icon_art(key: str, cx: float, cy: float, size: float, idx: int,
 # --------------------------------------------------------------------------- headings
 
 HEADINGS = {
-    "h-about.svg": ("ABOUT", "01 / PROFILE", "CYBERSECURITY ENGINEER & RESEARCHER"),
     "h-socials.svg": ("SOCIALS", "02 / CHANNELS", "DIRECT LINKS"),
     "h-work.svg": ("SELECTED WORK", "03 / PROJECTS", "LIVE STATUS"),
     "h-stack.svg": ("STACK", "04 / TOOLKIT", "TOOLS / SYSTEMS"),
@@ -172,26 +171,36 @@ def build_divider() -> str:
     )
 
 
-# --------------------------------------------------------------------------- intro
+# --------------------------------------------------------------------------- about
 
-def build_intro() -> str:
-    w, h = 1600, 218
-    label = "Cybersecurity engineer and researcher."
+def build_about() -> str:
+    """One banner-style About block: heading, intro and both paragraphs together."""
+    w, h = 1600, 360
+    p1a = "Cybersecurity engineer and researcher. I explore the intersection of offensive security,"
+    p1b = "artificial intelligence and security engineering."
+    current = "autonomous security agents, AI red teaming, attack surface intelligence, vulnerability research."
+    label = f"About: {p1a} {p1b} Currently: {current}"
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(label)}">'
         + common_defs(w, h)
         + f'<rect width="{w}" height="{h}" fill="{BG}"/>'
         f'<rect width="{w}" height="{h}" fill="url(#grid)"/>'
-        f'<ellipse cx="1320" cy="60" rx="300" ry="170" fill="url(#cglow)" opacity=".55">'
-        f'<animate attributeName="opacity" values=".35;.7;.35" dur="9s" repeatCount="indefinite"/></ellipse>'
-        f'<line x1="0" y1="217.5" x2="{w}" y2="217.5" stroke="#1D1E21"/>'
-        f'<text x="80" y="58" class="m" font-size="12" letter-spacing="3.2" fill="{MUTED}">PROFILE / CYBERSECURITY ENGINEER &amp; RESEARCHER</text>'
-        f'<rect x="80" y="88" width="6" height="90" fill="{CRIMSON}"/>'
-        f'<g><animateTransform attributeName="transform" type="translate" values="0 14;0 14;0 0" keyTimes="0;.25;1" dur="1.1s" fill="freeze"/>'
-        f'<text x="112" y="128" class="s" font-size="56" font-weight="bold" letter-spacing="-1.4" fill="url(#inkg)">CYBERSECURITY ENGINEER.<animate attributeName="opacity" values="0;0;1" keyTimes="0;.3;1" dur="1.1s" fill="freeze"/></text></g>'
-        f'<g><animateTransform attributeName="transform" type="translate" values="0 10;0 10;0 0" keyTimes="0;.45;1" dur="1.5s" fill="freeze"/>'
-        f'<text x="114" y="172" class="s" font-size="28" font-weight="bold" letter-spacing="1.2" fill="{CRIMSON}">AND RESEARCHER.<animate attributeName="opacity" values="0;0;1" keyTimes="0;.5;1" dur="1.5s" fill="freeze"/></text></g>'
-        f'<text x="80" y="202" class="m" font-size="10" letter-spacing="2.6" fill="#4E4F53">OFFENSIVE SECURITY  /  AI SECURITY  /  ENGINEERING</text>'
+        f'<ellipse cx="1340" cy="40" rx="320" ry="190" fill="url(#cglow)" opacity=".55">'
+        f'<animate attributeName="opacity" values=".3;.68;.3" dur="9s" repeatCount="indefinite"/></ellipse>'
+        f'<line x1="0" y1="{h - 0.5}" x2="{w}" y2="{h - 0.5}" stroke="#1D1E21"/>'
+        f'<text x="80" y="54" class="m" font-size="12" letter-spacing="3.2" fill="{MUTED}">ABOUT / 01 / PROFILE</text>'
+        f'<text x="1520" y="54" text-anchor="end" class="m" font-size="10.5" letter-spacing="2.4" fill="#44454A">T-HITESH-CHOW / PROFILE</text>'
+        f'<rect x="80" y="88" width="6" height="92" fill="{CRIMSON}"/>'
+        f'<g><animateTransform attributeName="transform" type="translate" values="0 14;0 14;0 0" keyTimes="0;.22;1" dur="1.1s" fill="freeze"/>'
+        f'<text x="112" y="130" class="s" font-size="56" font-weight="bold" letter-spacing="-1.4" fill="url(#inkg)">CYBERSECURITY ENGINEER.<animate attributeName="opacity" values="0;0;1" keyTimes="0;.28;1" dur="1.1s" fill="freeze"/></text></g>'
+        f'<g><animateTransform attributeName="transform" type="translate" values="0 10;0 10;0 0" keyTimes="0;.4;1" dur="1.5s" fill="freeze"/>'
+        f'<text x="114" y="174" class="s" font-size="28" font-weight="bold" letter-spacing="1.2" fill="{CRIMSON}">AND RESEARCHER.<animate attributeName="opacity" values="0;0;1" keyTimes="0;.45;1" dur="1.5s" fill="freeze"/></text></g>'
+        f'<line x1="80" y1="204" x2="1520" y2="204" stroke="#FFFFFF" stroke-opacity=".1"/>'
+        f'<rect x="80" y="203" width="120" height="2" fill="{CRIMSON}"><animate attributeName="width" values="0;0;120" keyTimes="0;.35;1" dur="1.2s" fill="freeze"/></rect>'
+        f'<text x="80" y="244" class="s" font-size="24" fill="#D8D3CB">{esc(p1a)}<animate attributeName="opacity" values="0;0;1" keyTimes="0;.5;1" dur="1.5s" fill="freeze"/></text>'
+        f'<text x="80" y="276" class="s" font-size="24" fill="#D8D3CB">{esc(p1b)}<animate attributeName="opacity" values="0;0;1" keyTimes="0;.55;1" dur="1.5s" fill="freeze"/></text>'
+        f'<text x="80" y="324" class="m" font-size="11" letter-spacing="2.4" fill="{CRIMSON}">CURRENTLY</text>'
+        f'<text x="196" y="324" class="s" font-size="20" fill="#D8D3CB">{esc(current)}<animate attributeName="opacity" values="0;0;1" keyTimes="0;.62;1" dur="1.7s" fill="freeze"/></text>'
         f'</svg>'
     )
 
@@ -764,7 +773,7 @@ def generate_all() -> None:
     for filename, (title, kicker, right) in HEADINGS.items():
         write_asset(filename, build_heading(title, kicker, right))
     write_asset("divider.svg", build_divider())
-    write_asset("intro.svg", build_intro())
+    write_asset("about.svg", build_about())
 
     for idx, (icon_key, label, filename) in enumerate(SOCIALS):
         write_asset(filename, build_social(icon_key, label, idx))
