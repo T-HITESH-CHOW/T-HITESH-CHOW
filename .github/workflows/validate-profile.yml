@@ -7,7 +7,6 @@ on:
       - "README.md"
       - "assets/**"
       - "scripts/**"
-      - "tools/**"
       - ".github/workflows/validate-profile.yml"
   pull_request:
   workflow_dispatch:
@@ -24,14 +23,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Install fontTools
-        run: pip install --quiet fonttools
-
-      - name: Rebuild SVGs and confirm committed assets are up to date
-        run: |
-          python scripts/build_svg.py
-          git diff --exit-code -- assets/ || (echo "assets are stale: re-run scripts/build_svg.py" && exit 1)
 
       - name: Inspect assets
         run: python scripts/inspect_media.py

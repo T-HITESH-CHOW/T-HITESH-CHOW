@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Validate the golden-earth profile README and its assets.
+"""Validate the profile README and its SVG assets.
 
 Checks (stdlib only, safe for GitHub Actions):
-  1. Every required asset exists and is non-empty.
-  2. Every asset referenced by README.md exists locally and uses a raw URL.
-  3. SVGs parse as XML, contain a <title>, and have no scripts or external loads.
-  4. Motion checks: every SVG contains CSS or SMIL animation.
-  5. Light-theme check: no dark background fills in the SVG assets.
-  6. Per-file and total size budgets pass.
-  7. Optional --online link checks.
+  1. Every required asset exists and is non-empty, and no other asset is present.
+  2. Every image referenced by README.md uses the full raw URL of a local asset.
+  3. Social links are present.
+  4. SVGs parse as XML, carry an accessible label, and have no scripts or external loads.
+  5. Per-file and total size budgets pass.
+  6. Optional --online link checks.
 Usage: python scripts/validate_assets.py [--online]
 """
 from __future__ import annotations
@@ -25,31 +24,11 @@ ASSETS = ROOT / "assets"
 RAW = "https://raw.githubusercontent.com/T-HITESH-CHOW/T-HITESH-CHOW/main/"
 
 REQUIRED = {
-    "assets/banner.jpg": 400,
-    "assets/divider.svg": 10,
-    "assets/footer.jpg": 800,
-    "assets/h-projects.svg": 20,
-    "assets/h-tools.svg": 20,
-    "assets/repo-reconx.jpg": 330,
-    "assets/repo-honeytrace.jpg": 360,
-    "assets/repo-vibecheck.jpg": 400,
-    "assets/repo-cse101.jpg": 400,
-    "assets/tools.svg": 90,
-    "assets/social-github.svg": 16,
-    "assets/social-linkedin.svg": 16,
-    "assets/social-gmail.svg": 16,
-    "assets/social-instagram.svg": 20,
+    "assets/hero.svg": 40,
+    "assets/quotes.svg": 20,
+    "assets/stats.svg": 20,
 }
-# SVG artwork that the generated images replaced; kept for the build history.
-LEGACY = {
-    "assets/hero.svg",
-    "assets/repo-reconx.svg",
-    "assets/repo-honeytrace.svg",
-    "assets/repo-redfence.svg",
-    "assets/footer.svg",
-}
-TOTAL_MAX_KB = 4800
-DARK_FILLS = ("#0B0A0A", "#151313", "#211C1B", "#16151A", "#121017")
+TOTAL_MAX_KB = 100
 
 errors, checks = [], []
 
@@ -73,37 +52,32 @@ def main():
         err(f"missing assets: {sorted(missing)}")
     else:
         ok(f"all {len(REQUIRED)} required assets exist")
-    extra = set(files) - set(REQUIRED) - LEGACY
+    extra = set(files) - set(REQUIRED)
     if extra:
         err(f"unexpected extra assets: {sorted(extra)}")
     else:
         ok("no unexpected assets")
 
     readme = README.read_text()
-    urls = re.findall(r"assets/([a-z0-9-]+\.(?:svg|gif|jpg|jpeg|png))", readme)
+    urls = set(re.findall(r"assets/([a-z0-9-]+\.(?:svg|gif|jpg|jpeg|png))", readme))
     ref_urls = set(re.findall(
         r"https://raw\.githubusercontent\.com/T-HITESH-CHOW/T-HITESH-CHOW/main/(assets/[a-z0-9-]+\.(?:svg|gif|jpg|jpeg|png))",
         readme))
     want = set(REQUIRED)
-    if all(f"assets/{u}" in files for u in urls) and len(set(urls)) == len(want) \
-            and ref_urls == want:
+    if ref_urls == want and {f"assets/{u}" for u in urls} == want:
         ok(f"README references all {len(want)} assets by full raw URL")
     else:
-        err(f"README asset references incomplete or not raw URLs: {sorted(set(urls))}")
+        err(f"README asset references incomplete or not raw URLs: {sorted(urls)}")
     for label, url in (("LinkedIn", "https://www.linkedin.com/in/hitesh-talapanani-976890384/"),
                        ("Gmail", "mailto:talapanani.hitesh.chowdhury@gmail.com"),
-                       ("Instagram", "https://www.instagram.com/hitesh_chow/"),
-                       ("GitHub", "https://github.com/T-HITESH-CHOW")):
+                       ("Instagram", "https://www.instagram.com/hitesh_chow/")):
         if url in readme:
             ok(f"{label} link is present")
         else:
             err(f"{label} link is missing")
-    if "prefers-color-scheme" in readme:
-        err("README should stay light-theme only (found a dark theme source)")
-    else:
-        ok("light theme only")
 
     total_kb = 0.0
+    svg_ok = True
     for rel, budget in REQUIRED.items():
         if rel not in files:
             continue
@@ -112,33 +86,24 @@ def main():
         total_kb += kb
         if kb > budget:
             err(f"{rel} is {kb:.1f} KB (limit {budget} KB)")
-        if p.suffix.lower() != ".svg":
-            continue
         src = p.read_text()
         try:
             root = ET.fromstring(src)
         except ET.ParseError as e:
             err(f"{rel} is not valid XML: {e}")
+            svg_ok = False
             continue
-        ns = "{http://www.w3.org/2000/svg}"
-        title = root.find(f"{ns}title")
-        if title is None or not (title.text or "").strip():
-            err(f"{rel} has no <title>")
+        if not (root.get("aria-label") or root.find("{http://www.w3.org/2000/svg}title") is not None):
+            err(f"{rel} has no accessible label")
+            svg_ok = False
         if re.search(r"<script|javascript:|xlink:href=\"http|<image href=\"http", src):
             err(f"{rel} has a script or external load")
-        if not (("animation" in src or "<animate" in src or "@keyframes" in src)):
-            err(f"{rel} has no animation")
-        if any(fill.lower() in src.lower() for fill in DARK_FILLS):
-            err(f"{rel} uses a dark background fill")
-        m = re.search(r'viewBox="0 0 (\d+) (\d+)"', src)
-        if not m:
+            svg_ok = False
+        if not re.search(r'viewBox="0 0 \d+ \d+"', src):
             err(f"{rel} has no viewBox")
-    ok("all SVGs parse, have titles, animation, light fills and no scripts")
-    banner = ASSETS / "banner.jpg"
-    if banner.exists() and "assets/banner.jpg" in readme and banner.read_bytes()[:3] == b"\xff\xd8\xff":
-        ok("banner is the provided static banner image (JPEG) referenced by README")
-    else:
-        err("banner.jpg is missing, not JPEG data or not referenced by README")
+            svg_ok = False
+    if svg_ok and not missing:
+        ok("all SVGs parse, have labels, no scripts and a viewBox")
     if total_kb <= TOTAL_MAX_KB:
         ok(f"total asset size {total_kb:.1f} KB is under {TOTAL_MAX_KB} KB")
     else:

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 626" width="1600" height="626" role="img" aria-label="Mr. Robot quotes">
+<defs><style>.s{font-family:'Helvetica Neue',Helvetica,Arial,'Liberation Sans',sans-serif}.m{font-family:'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace}</style><linearGradient id="scan" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D3122C" stop-opacity="0"/><stop offset="50%" stop-color="#D3122C" stop-opacity=".5"/><stop offset="100%" stop-color="#D3122C" stop-opacity="0"/></linearGradient><clipPath id="box"><rect width="1600" height="626"/></clipPath></defs>
+<rect width="1600" height="626" fill="#08080A"/>
+<g clip-path="url(#box)">
+<line x1="0" y1="0" x2="0" y2="626" stroke="#FFFFFF" stroke-opacity=".05"/>
+<line x1="800" y1="0" x2="800" y2="626" stroke="#FFFFFF" stroke-opacity=".03"/>
+<rect x="0" y="0" width="1600" height="2" fill="url(#scan)" opacity=".7"><animateTransform attributeName="transform" type="translate" values="0 -10;0 636" dur="11s" repeatCount="indefinite"/></rect>
+</g>
+<text x="80" y="62" class="m" font-size="11" letter-spacing="5" fill="#8A8B8F">TRANSMISSIONS</text>
+<text x="1520" y="62" text-anchor="end" class="m" font-size="10" letter-spacing="2.6" fill="#55565A">MR. ROBOT / STATIC TEXT</text>
+<rect x="80" y="120" width="4" height="72" fill="#D3122C"/>
+<text x="112" y="150" class="s" font-size="29" fill="#EDE7DE">Control is an illusion.</text>
+<text x="112" y="190" class="m" font-size="10" letter-spacing="2.6" fill="#D3122C">— ELLIOT ALDERSON</text>
+<line x1="80" y1="214" x2="1520" y2="214" stroke="#FFFFFF" stroke-opacity=".08"/>
+<rect x="80" y="230" width="4" height="110" fill="#D3122C"/>
+<text x="112" y="260" class="s" font-size="29" fill="#EDE7DE">A bug is never just a mistake. It represents something bigger. An error of thinking. That</text>
+<text x="112" y="298" class="s" font-size="29" fill="#EDE7DE">makes you who you are.</text>
+<text x="112" y="338" class="m" font-size="10" letter-spacing="2.6" fill="#D3122C">— MR. ROBOT</text>
+<line x1="80" y1="362" x2="1520" y2="362" stroke="#FFFFFF" stroke-opacity=".08"/>
+<rect x="80" y="378" width="4" height="148" fill="#D3122C"/>
+<text x="112" y="408" class="s" font-size="29" fill="#EDE7DE">What if changing the world was just about being here, by showing up no matter how</text>
+<text x="112" y="446" class="s" font-size="29" fill="#EDE7DE">many times we get told we don't belong, by staying true even when we're shamed into</text>
+<text x="112" y="484" class="s" font-size="29" fill="#EDE7DE">being false...</text>
+<text x="112" y="524" class="m" font-size="10" letter-spacing="2.6" fill="#D3122C">— ELLIOT ALDERSON</text>
+<line x1="80" y1="570" x2="1520" y2="570" stroke="#FFFFFF" stroke-opacity=".14"/>
+<line x1="80" y1="570" x2="240" y2="570" stroke="#D3122C" stroke-width="2"/>
+<text x="80" y="596" class="m" font-size="10" letter-spacing="2.8" fill="#8A8B8F">HELLO, FRIEND</text>
+<text x="1520" y="596" text-anchor="end" class="m" font-size="10" letter-spacing="2.8" fill="#55565A">AUTHORISED TESTING ONLY</text>
+</svg>
